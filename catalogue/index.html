@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"InterX";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+@font-face{font-family:"InterX";font-weight:700;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"Play";font-weight:500;src:url("assets/fonts/playfair-display-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Play";font-weight:700;src:url("assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Play";font-weight:400;font-style:italic;src:url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a120d}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"InterX",sans-serif}
+/* la table en bois sombre et la pièce floue derrière */
+#room{position:absolute;inset:0;background:
+  radial-gradient(60% 18% at 30% 6%,rgba(255,196,128,.35),rgba(0,0,0,0) 70%),
+  radial-gradient(50% 14% at 78% 9%,rgba(255,220,170,.22),rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#3a2a1f 0%,#22170f 16%,#2b1c12 17%,#3b281a 40%,#2a1b11 100%)}
+#grain{position:absolute;left:0;top:300px;width:1080px;height:1620px;opacity:.35;background:repeating-linear-gradient(178deg,rgba(0,0,0,.18) 0 3px,rgba(255,255,255,.03) 3px 9px,rgba(0,0,0,.08) 9px 17px)}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#book{position:absolute;left:120px;top:330px;width:860px;height:1260px;perspective:2600px}
+#stack{position:absolute;left:-26px;top:10px;width:40px;height:1250px;border-radius:6px 0 0 6px;background:repeating-linear-gradient(90deg,#efe7da 0 3px,#d9cfbf 3px 4px);box-shadow:-20px 30px 60px rgba(0,0,0,.55)}
+#shadow{position:absolute;left:-30px;top:30px;width:900px;height:1250px;background:rgba(0,0,0,.5);filter:blur(30px)}
+.page{position:absolute;inset:0;transform-origin:0% 50%;transform-style:preserve-3d}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;background:#F7F2EA;overflow:hidden;border-radius:2px 8px 8px 2px}
+.face{box-shadow:inset 28px 0 40px -20px rgba(80,55,30,.35)}
+.back{transform:rotateY(180deg);background:linear-gradient(90deg,#efe8dc,#f6f1e8)}
+.hd{position:absolute;left:70px;right:70px;top:56px;display:flex;align-items:center;justify-content:space-between;color:#2C2420}
+.hd .b{display:flex;align-items:center;gap:16px;font:700 23px/1 "InterX";letter-spacing:.22em}
+.hd img{width:46px;height:46px}
+.hd .n{font:500 24px/1 "Play"}
+.tt{position:absolute;left:70px;right:70px;top:150px;text-align:center;color:#2C2420}
+.tt h1{font:700 78px/1 "Play";letter-spacing:.02em;text-transform:uppercase}
+.tt h2{margin-top:16px;font:700 22px/1 "InterX";letter-spacing:.24em;text-transform:uppercase;color:#8a6a4c}
+.tt p{margin-top:16px;font:italic 400 33px/1.3 "Play";color:#4a3b31}
+.ph{position:absolute;left:90px;top:400px;width:680px;height:560px;overflow:hidden}
+.ph div{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply}
+.rule{position:absolute;left:70px;right:70px;top:990px;height:2px;background:#2C2420;opacity:.25}
+.gr{position:absolute;left:70px;right:70px;top:1020px;display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:26px;color:#2C2420}
+.gr .k{font:700 19px/1 "InterX";letter-spacing:.2em;text-transform:uppercase;color:#8a6a4c;margin-bottom:12px}
+.gr .v{font:500 30px/1.25 "Play"}
+.gr .p{font:700 50px/1 "Play"}
+.sw{display:flex;gap:10px;margin-bottom:12px}
+.sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid rgba(44,36,32,.25)}
+/* couverture */
+.cov{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2C2420}
+.cov img{width:150px;height:150px;margin-bottom:46px}
+.cov .s{font:700 24px/1 "InterX";letter-spacing:.3em}
+.cov h1{font:700 104px/1.02 "Play";margin:30px 0 26px}
+.cov p{font:italic 400 34px/1 "Play";color:#8a6a4c}
+#end{position:absolute;inset:0;background:#2C2420;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F5F0E8;text-align:center}
+#end img{width:200px;height:200px;margin-bottom:50px}
+#end h1{font:700 92px/1 "Play"}
+#end p{margin-top:40px;font:700 46px/1 "InterX";background:#C8A27C;color:#2C2420;padding:16px 36px 22px;border-radius:24px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15.6" data-width="1080" data-height="1920">
+  <div id="room"></div><div id="grain"></div>
+  <div id="cam"><div id="book"><div id="shadow"></div><div id="stack"></div></div></div>
+  <div id="end"><img src="assets/img/logo.png" alt="" /><h1>Étagères Murales</h1><p>etageres-murales.fr</p></div>
+  <audio id="sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="15.6" data-track-index="5"></audio>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* une page par produit ; tous les chiffres viennent des fiches (produits/<dossier>/fiche.md) */
+var P=[
+ {n:"L'Arche",t:"Étagère murale · 1 ou 2 niveaux",d:"Une arche rainurée, un plateau qui s'emboîte.",img:"arche",dim:"30&nbsp;×&nbsp;19,8&nbsp;cm<br>prof.&nbsp;8,5&nbsp;cm (1 niveau)",mat:"Bois",sw:["#d9b98c"],prix:"34,90&nbsp;€"},
+ {n:"Les Triangles",t:"Étagères murales · lot de 2",d:"Bois massif posé sur des triangles en fer noir.",img:"triangles",dim:"Planches 40&nbsp;×&nbsp;17,5&nbsp;cm<br>29&nbsp;cm de haut",mat:"Bois massif · fer",sw:["#8a5a35","#1b1b1b"],prix:"59,90&nbsp;€"},
+ {n:"Les Géométriques",t:"Étagères murales · lot de 4",d:"Un trait d'acier noir, quatre formats.",img:"geo",dim:"43&nbsp;×&nbsp;32 · 40,5&nbsp;×&nbsp;15<br>2&nbsp;×&nbsp;15&nbsp;×&nbsp;20&nbsp;cm · prof.&nbsp;12",mat:"Acier · MDF noir",sw:["#1b1b1b"],prix:"59,90&nbsp;€"},
+ {n:"Le Zigzag",t:"Étagère d'angle · 5 niveaux",d:"Elle monte dans l'angle, niveau après niveau.",img:"zigzag",dim:"126&nbsp;cm de haut<br>20&nbsp;×&nbsp;20&nbsp;cm",mat:"Panneau, finition chêne",sw:["#cfa977"],prix:"54,90&nbsp;€"},
+ {n:"Les 9 Cases",t:"Étagère murale industrielle",d:"Métal noir soudé, dos ouvert sur le mur.",img:"cases",dim:"87,5&nbsp;×&nbsp;100&nbsp;cm<br>prof.&nbsp;18&nbsp;cm",mat:"Métal noir",sw:["#1b1b1b"],prix:"89,90&nbsp;€"},
+ {n:"Les 80&nbsp;cm",t:"Étagères murales · lot de 2",d:"Une tablette bois sur un fond blanc.",img:"ligne",dim:"80&nbsp;×&nbsp;20&nbsp;cm<br>prof.&nbsp;16,5&nbsp;cm",mat:"Mélamine · finition bois",sw:["#f2f0ea","#d2b48c"],prix:"59,90&nbsp;€"},
+ {n:"Les 5 Cubes",t:"Étagère murale HOMCOM",d:"Cinq cubes, à poser debout ou à plat.",img:"cubes",dim:"86&nbsp;×&nbsp;49,5&nbsp;cm<br>prof.&nbsp;10,2&nbsp;cm",mat:"Laque blanche",sw:["#f4f4f2"],prix:"99,90&nbsp;€"}];
+var book=$("book");
+function page(html,i){var p=document.createElement("div");p.className="page";p.style.zIndex=100-i;p.innerHTML='<div class="face'+(i==0?' cov':'')+'">'+html+'</div><div class="back"></div>';book.appendChild(p);return p}
+var pages=[page('<img src="assets/img/logo.png" alt=""/><div class="s">ÉTAGÈRES MURALES</div><h1>La<br>collection</h1><p>Sept étagères, page après page.</p>',0)];
+P.forEach(function(o,i){
+ pages.push(page('<div class="hd"><div class="b"><img src="assets/img/logo.png" alt=""/>ÉTAGÈRES MURALES</div><div class="n">'+(i+1)+' / 7</div></div>'+
+  '<div class="tt"><h1>'+o.n+'</h1><h2>'+o.t+'</h2><p>'+o.d+'</p></div>'+
+  '<div class="ph"><div style="background-image:url(assets/img/'+o.img+'.jpg)"></div></div><div class="rule"></div>'+
+  '<div class="gr"><div><div class="k">Dimensions</div><div class="v">'+o.dim+'</div></div>'+
+  '<div><div class="k">Matière</div><div class="sw">'+o.sw.map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</div><div class="v">'+o.mat+'</div></div>'+
+  '<div><div class="k">Prix</div><div class="p">'+o.prix+'</div></div></div>',i+1))});
+var tl=gsap.timeline({paused:true});tl.to({},{duration:15.6},0);
+/* caméra : poussée lente et légère dérive pendant tout le feuilletage */
+tl.fromTo("#cam",{scale:1.13,x:0,y:0},{scale:1.21,x:-10,y:-24,duration:13.9,ease:"none",immediateRender:false},0);
+/* chaque page tourne autour de la reliure (bord gauche) */
+var FLIP=[1.25];for(var k=1;k<=6;k++)FLIP.push(1.25+k*1.75);
+FLIP.forEach(function(t,i){
+ tl.fromTo(pages[i],{rotationY:0},{rotationY:-178,duration:.62,ease:"power2.inOut",immediateRender:false},t);
+ tl.set(pages[i],{opacity:0},t+.62)});
+/* la photo de chaque page vit légèrement pendant qu'on la regarde */
+pages.forEach(function(p,i){var ph=p.querySelector(".ph div");if(!ph)return;var t0=FLIP[i-1],t1=i<FLIP.length?FLIP[i]+.6:13.9;
+ tl.fromTo(ph,{scale:1.0},{scale:1.06,duration:t1-t0,ease:"none",immediateRender:false},t0)});
+/* fin : la marque */
+tl.to("#cam",{scale:1.5,opacity:0,duration:.45,ease:"power2.in"},13.9);
+tl.fromTo("#end",{opacity:0},{opacity:1,duration:.4,ease:"none",immediateRender:false},14.05);
+tl.fromTo("#end img",{scale:.6},{scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},14.15);
+tl.fromTo("#end p",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power3.out",immediateRender:false},14.6);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+window.__FLIP=FLIP;
+})();
+</script>
+</body>
+</html>
