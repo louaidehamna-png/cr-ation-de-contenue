@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"I";font-weight:300;src:url("assets/fonts/Inter-Light.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:500;src:url("assets/fonts/Inter-Medium.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#2C2420}
+#cam{position:absolute;left:0;top:0;width:3600px;height:1920px;transform-origin:0 0}
+#wall{position:absolute;left:-800px;top:-400px;width:3800px;height:2800px;
+  background:radial-gradient(40% 30% at 50% 40%,#FBF7F0,#F5F0E8 60%,#EDE5D8)}
+#floorline{position:absolute;left:-800px;top:1760px;width:3800px;height:600px;background:#E6DCCD}
+.abs{position:absolute}
+#shelf{left:0;top:1150px;width:2200px;height:34px;background:linear-gradient(#DDBF96,#C9A27A);border-radius:3px;
+  box-shadow:0 26px 30px -12px rgba(44,36,32,.35);transform-origin:0 50%}
+.book{border-radius:5px 5px 2px 2px;transform-origin:50% 100%}
+.book:after{content:"";position:absolute;left:18%;right:18%;top:14%;height:6px;background:rgba(255,255,255,.35);border-radius:3px}
+.flat{border-radius:4px;transform-origin:50% 100%}
+.guide{height:0;border-top:4px dashed #C8A27C;transform-origin:0 50%}
+.tag{font:600 34px/1 "I";color:#8a6a4c;letter-spacing:.04em}
+#bracket{left:1380px;top:1060px;width:330px;height:46px;border:5px solid #2C2420;border-bottom:none;border-radius:10px 10px 0 0;transform-origin:50% 100%}
+#ghost{left:1470px;top:800px;width:150px;height:150px;border:5px dashed #8a6a4c;border-radius:10px}
+.x{left:1455px;top:871px;width:180px;height:8px;background:#2C2420;border-radius:4px;transform-origin:50% 50%}
+#pot{left:1945px;top:1000px;width:150px;height:150px;background:#C9825E;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+#potrim{left:1935px;top:990px;width:170px;height:34px;background:#B5714F;border-radius:6px}
+.leaf{left:2007px;top:780px;width:26px;height:230px;transform-origin:50% 100%}
+.leaf i{display:block;width:100%;height:100%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(90deg,#6F8A5B 50%,#86A06E 50%)}
+/* plan 2 : la vraie étagère */
+#shot2{position:absolute;inset:0;background:#F5F0E8;opacity:0}
+#archeWrap{position:absolute;left:254px;top:560px;width:572px;height:1100px;transform-origin:50% 14%}
+#archeWrap img{width:100%;height:100%;filter:drop-shadow(0 30px 34px rgba(44,36,32,.25))}
+.ptag{position:absolute;font:700 34px/1 "I";background:#2C2420;color:#F5F0E8;padding:14px 22px 16px;border-radius:40px}
+/* textes */
+.cap{position:absolute;left:70px;right:150px;top:290px;font:900 88px/1.04 "I";letter-spacing:-.01em}
+.cap span{display:inline-block;margin-right:.22em}
+.cap .n{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;
+  background:#C8A27C;color:#2C2420;font:900 58px/1 "I";margin-right:26px;vertical-align:middle;position:relative;top:-8px}
+.cap small{display:block;font:600 44px/1.2 "I";color:#8a6a4c;margin-top:18px}
+#end{position:absolute;inset:0;background:#2C2420;color:#F5F0E8;opacity:0}
+#endq{position:absolute;left:80px;right:120px;top:520px;font:900 104px/1.05 "I"}
+#endq span{display:inline-block;margin-right:.2em}
+#endlogo{position:absolute;left:80px;top:1080px;width:170px;height:170px}
+#endurl{position:absolute;left:280px;top:1140px;font:700 50px/1 "I";color:#C8A27C}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.8" data-width="1080" data-height="1920">
+  <div id="cam">
+    <div id="wall"></div><div id="floorline"></div>
+    <div id="shelf" class="abs"></div>
+    <!-- geste 1 : les livres debout -->
+    <div id="b1" class="abs book" style="left:280px;top:850px;width:60px;height:300px;background:#3A2F2A"></div>
+    <div id="b2" class="abs book" style="left:344px;top:800px;width:68px;height:350px;background:#C8A27C"></div>
+    <div id="b3" class="abs book" style="left:416px;top:880px;width:52px;height:270px;background:#8C9A7B"></div>
+    <div id="b4" class="abs book" style="left:472px;top:830px;width:62px;height:320px;background:#E3D5C0"></div>
+    <!-- geste 2 : trois hauteurs -->
+    <div id="f1" class="abs flat" style="left:740px;top:1108px;width:280px;height:42px;background:#3A2F2A"></div>
+    <div id="f2" class="abs flat" style="left:756px;top:1068px;width:250px;height:40px;background:#C8A27C"></div>
+    <div id="jar" class="abs" style="left:1060px;top:950px;width:110px;height:200px;background:#E8DFD2;border-radius:30px 30px 14px 14px;box-shadow:inset -14px 0 0 rgba(44,36,32,.08)"></div>
+    <div id="vase" class="abs" style="left:1210px;top:770px;width:96px;height:380px;background:#3A2F2A;border-radius:44px 44px 22px 22px/60px 60px 22px 22px"></div>
+    <div id="g1" class="abs guide" style="left:700px;top:1066px;width:560px"></div>
+    <div id="g2" class="abs guide" style="left:700px;top:948px;width:560px"></div>
+    <div id="g3" class="abs guide" style="left:700px;top:768px;width:560px"></div>
+    <div id="t1" class="abs tag" style="left:1272px;top:1046px">bas</div>
+    <div id="t2" class="abs tag" style="left:1272px;top:928px">moyen</div>
+    <div id="t3" class="abs tag" style="left:1272px;top:748px">haut</div>
+    <!-- geste 3 : le vide -->
+    <div id="bracket" class="abs"></div>
+    <div id="btag" class="abs tag" style="left:1388px;top:1000px;color:#2C2420">ce vide est voulu</div>
+    <div id="ghost" class="abs"></div>
+    <div id="x1" class="abs x" style="transform:rotate(45deg)"></div>
+    <div id="x2" class="abs x" style="transform:rotate(-45deg)"></div>
+    <!-- geste 4 : le vivant -->
+    <div id="leaves">
+      <div class="abs leaf" id="l1"><i></i></div><div class="abs leaf" id="l2"><i></i></div><div class="abs leaf" id="l3"><i></i></div>
+      <div class="abs leaf" id="l4"><i></i></div><div class="abs leaf" id="l5"><i></i></div>
+    </div>
+    <div id="pot" class="abs"></div><div id="potrim" class="abs"></div>
+  </div>
+
+  <div id="shot2"><div id="archeWrap"><img src="assets/img/arche-plante.png" alt="" /></div>
+    <div class="ptag" id="p1" style="left:640px;top:640px">du vivant</div>
+    <div class="ptag" id="p2" style="left:70px;top:1180px">des hauteurs</div>
+    <div class="ptag" id="p3" style="left:700px;top:1420px">du vide</div>
+  </div>
+
+  <div class="cap" id="c0"><span>Ton</span><span>étagère</span><span>a&nbsp;l'air</span><span>vide&nbsp;?</span></div>
+  <div class="cap" id="c1"><span class="n">1</span><span>Le</span><span>plus</span><span>grand</span><span>d'abord</span><small>Les livres debout posent la base.</small></div>
+  <div class="cap" id="c2"><span class="n">2</span><span>Varie</span><span>les</span><span>hauteurs</span><small>Bas, moyen, haut : l'œil circule.</small></div>
+  <div class="cap" id="c3"><span class="n">3</span><span>Laisse</span><span>respirer</span><small>Un espace libre, c'est du calme.</small></div>
+  <div class="cap" id="c4"><span class="n">4</span><span>Finis</span><span>par</span><span>du</span><span>vivant</span><small>Une plante réchauffe tout.</small></div>
+  <div class="cap" id="c5"><span>Et</span><span>voilà</span><span>une</span><span>étagère</span><span>pensée.</span></div>
+
+  <div id="end"><div id="endq"><span>Tu</span><span>commences</span><span>par</span><span>quel</span><span>geste&nbsp;?</span></div>
+    <img id="endlogo" src="assets/img/logo.png" alt="" /><div id="endurl">etageres-murales.fr</div></div>
+
+  <audio id="sfx" src="assets/audio/bruitages.wav" data-start="0" data-duration="16.8" data-track-index="5"></audio>
+</div>
+<script>
+(function(){
+var D=16.8, tl=gsap.timeline({paused:true}); tl.to({},{duration:D},0);
+function cam(wx,wy,s){return {x:540-wx*s,y:1080-wy*s,scale:s}}
+function hide(sel,v){gsap.set(sel,Object.assign({opacity:0},v||{}))}
+function words(id,t0,step){var s=document.querySelectorAll("#"+id+" > span");hide(s,{y:40});
+  s.forEach(function(e,i){tl.to(e,{opacity:1,y:0,duration:.28,ease:"back.out(2)"},t0+i*step)});
+  var sm=document.querySelector("#"+id+" small");if(sm){hide(sm,{y:20});tl.to(sm,{opacity:1,y:0,duration:.3,ease:"power3.out"},t0+s.length*step+.05)}}
+function capOut(id,t){tl.to("#"+id,{opacity:0,y:-60,duration:.25,ease:"power2.in"},t)}
+function drop(sel,t){hide(sel,{y:-160});tl.to(sel,{opacity:1,y:0,duration:.38,ease:"back.out(1.3)"},t)}
+function pop(sel,t){hide(sel,{scale:.4});tl.to(sel,{opacity:1,scale:1,duration:.32,ease:"back.out(2.2)"},t)}
+
+/* caméra : un seul travelling vers la droite qui pousse doucement, puis plongée dans la plante */
+gsap.set("#cam",cam(-55,993,1.38));
+tl.to("#cam",Object.assign(cam(2020,1000,1.5),{duration:11.6,ease:"none"}),0);
+tl.to("#cam",Object.assign(cam(2020,900,7.5),{duration:.9,ease:"power3.in"}),11.6);
+
+/* l'étagère se pose */
+gsap.set("#shelf",{scaleX:0});tl.to("#shelf",{scaleX:1,duration:.7,ease:"power3.out"},0.05);
+
+/* titre */
+words("c0",0.15,0.3); capOut("c0",1.55);
+/* geste 1 */
+words("c1",1.75,0.18);
+drop("#b1",2.15);drop("#b2",2.5);drop("#b3",2.85);drop("#b4",3.2);
+tl.to(["#b1","#b2","#b3","#b4"],{rotation:-2,duration:.25,ease:"sine.out",stagger:.05},3.6);
+capOut("c1",4.05);
+/* geste 2 */
+words("c2",4.25,0.2);
+drop("#f1",4.6);drop("#f2",4.9);drop("#jar",5.25);drop("#vase",5.6);
+["#g1","#g2","#g3"].forEach(function(g,i){gsap.set(g,{scaleX:0});tl.to(g,{scaleX:1,duration:.3,ease:"power2.out"},6.0+i*.3)});
+pop("#t1",6.2);pop("#t2",6.5);pop("#t3",6.8);
+capOut("c2",7.25);
+/* geste 3 */
+words("c3",7.45,0.22);
+gsap.set("#bracket",{scaleX:0});tl.to("#bracket",{scaleX:1,duration:.35,ease:"power2.out"},7.9);
+pop("#btag",8.3);
+hide("#ghost",{y:-220});tl.to("#ghost",{opacity:1,y:0,duration:.35,ease:"power2.out"},8.75);
+gsap.set(["#x1","#x2"],{opacity:0,scaleX:0});
+tl.to("#x1",{opacity:1,scaleX:1,duration:.18,ease:"power2.out"},9.2);
+tl.to("#x2",{opacity:1,scaleX:1,duration:.18,ease:"power2.out"},9.4);
+tl.to(["#ghost","#x1","#x2"],{opacity:0,y:-120,duration:.3,ease:"power2.in"},9.75);
+capOut("c3",10.0);
+/* geste 4 */
+words("c4",10.15,0.2);
+pop("#pot",10.25);pop("#potrim",10.25);
+[-56,-28,0,28,56].forEach(function(r,i){var l="#l"+(i+1);gsap.set(l,{rotation:r,scaleY:0,opacity:1});
+  tl.to(l,{scaleY:1,duration:.35,ease:"back.out(1.6)"},10.55+i*.2)});
+capOut("c4",11.55);
+/* pont : la plante dessinée devient la vraie plante */
+tl.to("#shot2",{opacity:1,duration:.3,ease:"none"},12.35);
+gsap.set("#archeWrap",{scale:3.4});
+tl.to("#archeWrap",{scale:1,duration:2.2,ease:"power3.out"},12.35);
+tl.to("#archeWrap",{scale:.94,y:-10,duration:1.7,ease:"none"},14.55);
+words("c5",12.7,0.22);
+pop("#p1",13.9);pop("#p2",14.25);pop("#p3",14.6);
+/* fin : la question */
+tl.to("#end",{opacity:1,duration:.3,ease:"none"},15.0);
+words("endq",15.1,0.17);
+pop("#endlogo",15.95);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0,duration:.3,ease:"power3.out"},16.15);
+gsap.set("#endq",{scale:1,transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:1.8,ease:"none"},15.0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
