@@ -40,7 +40,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F2EBDF}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="16.6" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.96" data-width="1080" data-height="1920">
   <div class="sc" id="A"><div class="cam" id="camA">
     <div class="dash" id="lvA" style="left:120px;top:1330px;width:840px"></div>
     <img class="pimg" id="pA" src="assets/img/ligne.png" style="left:170px;top:700px;width:740px" alt="" />
@@ -71,7 +71,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F2EBDF}
   <div class="cap" id="c2"><h1><span class="n">2</span><span>La</span><span>compo</span></h1><p>Plusieurs formats, un seul groupe.</p></div>
   <div class="cap" id="c3"><h1><span class="n">3</span><span>Le</span><span>duo</span></h1><p>Du bois massif sur des triangles noirs.</p></div>
 
-  <audio id="sfx" src="assets/audio/bruitages.wav" data-start="0" data-duration="16.6" data-track-index="5"></audio>
+  <audio id="sfx" src="assets/audio/mix.wav" data-start="0" data-duration="17.96" data-track-index="5"></audio>
 </div>
 <script>
 (function(){
@@ -135,6 +135,7 @@ pop("#endlogo",T[3]+1.35);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0
 gsap.set("#endq",{transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:D-T[3],ease:"none"},T[3]);
 tl.to("#endlogo",{rotation:-4,duration:.5,ease:"sine.inOut"},T[3]+1.9);
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+/*RECALAGE*/var K=[[0, 0], [0.15, 0.1], [1.25, 1.78], [1.9, 2.8], [5.35, 6.69], [10.25, 10.25], [14.35, 14.09], [16.6, 17.96]],M=gsap.timeline({paused:true});M.to({},{duration:17.96},0);for(var i=0;i<K.length-1;i++)M.fromTo(tl,{time:K[i][0]},{time:K[i+1][0],duration:K[i+1][1]-K[i][1],ease:"none",immediateRender:false},K[i][1]);window.__timelines.main=M;M.seek(0);/*FIN-RECALAGE*/
 })();
 </script>
 </body>

@@ -35,7 +35,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="17.2" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.1" data-width="1080" data-height="1920">
 
   <!-- 1. salle de bain -->
   <div class="sc" id="s1" style="background:#E3E9E7">
@@ -87,7 +87,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
   <div class="cap" id="c3"><h1><span>Chambre</span></h1><i class="ul"></i><p>Du bois clair et des courbes douces.</p></div>
   <div class="cap" id="c4"><h1><span>Salon</span></h1><i class="ul"></i><p>9 cases pour les livres et la déco.</p></div>
 
-  <audio id="sfx" src="assets/audio/bruitages.wav" data-start="0" data-duration="17.2" data-track-index="5"></audio>
+  <audio id="sfx" src="assets/audio/mix.wav" data-start="0" data-duration="18.1" data-track-index="5"></audio>
 </div>
 <script>
 (function(){
@@ -154,6 +154,7 @@ pop("#endlogo",T[4]+1.45);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0
 gsap.set("#endq",{transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:D-T[4],ease:"none"},T[4]);
 tl.to("#endlogo",{rotation:-4,duration:.5,ease:"sine.inOut"},T[4]+2.0);
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+/*RECALAGE*/var K=[[0, 0], [0.1, 0.1], [1.6, 2.13], [4.05, 5.33], [7.75, 8.88], [11.45, 12.1], [14.8, 15.2], [17.2, 18.1]],M=gsap.timeline({paused:true});M.to({},{duration:18.1},0);for(var i=0;i<K.length-1;i++)M.fromTo(tl,{time:K[i][0]},{time:K[i+1][0],duration:K[i+1][1]-K[i][1],ease:"none",immediateRender:false},K[i][1]);window.__timelines.main=M;M.seek(0);/*FIN-RECALAGE*/
 })();
 </script>
 </body>

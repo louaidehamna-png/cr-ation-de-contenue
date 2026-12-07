@@ -51,7 +51,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="16.8" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.7" data-width="1080" data-height="1920">
   <div id="cam">
     <div id="wall"></div><div id="floorline"></div>
     <div id="shelf" class="abs"></div>
@@ -101,7 +101,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
   <div id="end"><div id="endq"><span>Tu</span><span>commences</span><span>par</span><span>quel</span><span>geste&nbsp;?</span></div>
     <img id="endlogo" src="assets/img/logo.png" alt="" /><div id="endurl">etageres-murales.fr</div></div>
 
-  <audio id="sfx" src="assets/audio/bruitages.wav" data-start="0" data-duration="16.8" data-track-index="5"></audio>
+  <audio id="sfx" src="assets/audio/mix.wav" data-start="0" data-duration="19.7" data-track-index="5"></audio>
 </div>
 <script>
 (function(){
@@ -165,6 +165,7 @@ words("endq",15.1,0.17);
 pop("#endlogo",15.95);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0,duration:.3,ease:"power3.out"},16.15);
 gsap.set("#endq",{scale:1,transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:1.8,ease:"none"},15.0);
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+/*RECALAGE*/var K=[[0, 0], [0.15, 0.1], [1.75, 1.8], [4.25, 5.62], [6.2, 7.54], [6.8, 8.7], [7.45, 9.36], [8.3, 11.2], [10.15, 12.98], [12.7, 15.2], [15.1, 17.04], [16.8, 19.7]],M=gsap.timeline({paused:true});M.to({},{duration:19.7},0);for(var i=0;i<K.length-1;i++)M.fromTo(tl,{time:K[i][0]},{time:K[i+1][0],duration:K[i+1][1]-K[i][1],ease:"none",immediateRender:false},K[i][1]);window.__timelines.main=M;M.seek(0);/*FIN-RECALAGE*/
 })();
 </script>
 </body>
