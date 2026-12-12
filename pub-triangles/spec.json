@@ -1,0 +1,196 @@
+{
+ "offset": 0.4,
+ "duration": 19.8,
+ "end": 14.16,
+ "scenes": [
+  {
+   "t": 0,
+   "photo": "01-buffet.jpg",
+   "pan": [
+    0.05,
+    0.22
+   ],
+   "zoom": [
+    1.2,
+    1.08
+   ]
+  },
+  {
+   "t": 2.56,
+   "cut": "cut-01-buffet.png",
+   "h": 700
+  },
+  {
+   "t": 4.29,
+   "photo": "02-detail.jpg",
+   "pan": [
+    0.3,
+    0.55
+   ],
+   "zoom": [
+    1.2,
+    1.05
+   ]
+  },
+  {
+   "t": 7.28,
+   "photo": "01-buffet.jpg",
+   "pan": [
+    0.45,
+    0.3
+   ],
+   "zoom": [
+    1.25,
+    1.1
+   ]
+  },
+  {
+   "t": 10.16,
+   "photo": "02-detail.jpg",
+   "pan": [
+    0.75,
+    0.6
+   ],
+   "zoom": [
+    1.1,
+    1.0
+   ]
+  }
+ ],
+ "texts": [
+  [
+   "sub",
+   [
+    [
+     "Le",
+     0.0
+    ],
+    [
+     "mur",
+     0.28
+    ],
+    [
+     "derrière",
+     0.48
+    ],
+    [
+     "le",
+     0.76
+    ],
+    [
+     "canapé",
+     0.88
+    ],
+    [
+     "attend",
+     1.44
+    ],
+    [
+     "toujours.",
+     1.65
+    ]
+   ],
+   2.2
+  ],
+  [
+   "name",
+   "Étagères triangulaires, lot de 2",
+   2.85,
+   10.0
+  ],
+  [
+   "chip",
+   "2 étagères",
+   2.85,
+   7.1,
+   0
+  ],
+  [
+   "chip",
+   "planches en bois massif",
+   4.4,
+   7.1,
+   1
+  ],
+  [
+   "chip",
+   "triangles en fer noir",
+   5.84,
+   7.1,
+   2
+  ],
+  [
+   "chip",
+   "6 planches de 40 cm",
+   7.28,
+   10.0,
+   0
+  ],
+  [
+   "chip",
+   "visserie fournie",
+   9.04,
+   10.0,
+   1
+  ],
+  [
+   "price",
+   "le lot de 2",
+   "59,90 €",
+   11.04,
+   13.95
+  ],
+  [
+   "ship",
+   "Livraison offerte en France",
+   12.64,
+   13.95
+  ]
+ ],
+ "brand": [
+  [
+   "Des",
+   14.16
+  ],
+  [
+   "étagères",
+   14.28
+  ],
+  [
+   "murales",
+   14.72
+  ],
+  [
+   "pour",
+   15.12
+  ],
+  [
+   "sublimer",
+   15.36
+  ],
+  [
+   "vos",
+   15.84
+  ],
+  [
+   "murs",
+   16.11
+  ],
+  [
+   "et",
+   16.4
+  ],
+  [
+   "finir",
+   16.56
+  ],
+  [
+   "vos",
+   16.88
+  ],
+  [
+   "pièces.",
+   17.0
+  ]
+ ]
+}
