@@ -109,7 +109,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#FFD23F}
  <div class="h" id="t9b" style="top:460px;font-size:84px"><span>beaucoup</span><span>moins.</span></div>
  <div class="stk" id="s9" style="left:300px;top:1200px;transform:rotate(-3deg);font-size:72px">mais je bouge</div>
  <div class="h" id="t10" style="top:300px;font-size:84px"><span>on</span><span>dit&nbsp;:</span><span>le</span><span>bois</span><span>travaille.</span></div>
- <div class="h" id="t10b" style="top:1220px;color:#fff;font-size:150px"><span>moi,</span><span>je</span><span>danse.</span></div>
+ <div class="h" id="t10b" style="top:1220px;color:#fff;font-size:150px"><span>moi,</span><span>je</span><span>vibre.</span></div>
 
  <!-- fin -->
  <div id="endc">
@@ -221,24 +221,26 @@ words("#t9",[24,24.16]);words("#t9b",[25.08,25.36]);
 stk("#s9",25.96);
 tl.to(B,{scaleX:1.27,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"},V(26.2));
 out(["#t9","#t9b","#s9"],26.75);tl.to(["#bk1","#bk2"],{opacity:0,y:60,duration:.25},V(26.75));
-/* B10 : le bois travaille... moi je danse */
-words("#t10",[26.88,27.08,27.32,27.44,27.64]);
+/* B10 : le bois travaille... moi je vibre (voix refaite : voix-fin-vibre.mp3, posée à 26,8 s) */
+words("#t10",[26.88,27.12,27.36,27.48,27.72]);
 tl.to(B,{scaleX:1,scaleY:1,duration:.3},V(26.9));
-words("#t10b",[28.52,29.76,29.92]);
-wipe("#w10",29.95);
-for(var k=0;k<8;k++){tl.to(C,{rotation:(k%2?14:-14),y:(k%2?-40:0),duration:.16,ease:"sine.inOut"},V(29.95+k*.17))}
+words("#t10b",[28.64,30.08,30.24]);
+wipe("#w10",30.27);
+tl.to(B,{x:"+=16",duration:.035,repeat:25,yoyo:true,ease:"none"},V(30.27));
+tl.to(C,{rotation:3,duration:.05,repeat:17,yoyo:true,ease:"none"},V(30.27));
+tl.to(B,{x:0,duration:.05},V(31.2));
 
 var sp=document.getElementById("sparks");
 for(var m=0;m<10;m++){var s=document.createElement("div");s.className="spark";s.style.left=(140+(m*97)%800)+"px";s.style.top=(560+(m*173)%620)+"px";sp.appendChild(s);
-  gsap.set(s,{opacity:0,scale:0});tl.to(s,{opacity:1,scale:1.4,rotation:90,duration:.25,ease:"back.out(3)"},V(30.0+m*.12));tl.to(s,{opacity:0,scale:0,duration:.2},V(30.5+m*.12))}
+  gsap.set(s,{opacity:0,scale:0});tl.to(s,{opacity:1,scale:1.4,rotation:90,duration:.25,ease:"back.out(3)"},V(30.3+m*.1));tl.to(s,{opacity:0,scale:0,duration:.2},V(30.75+m*.1))}
 /* fin : carte de la série, ouverte depuis Copeau */
-tl.to(C,{y:-1400,rotation:20,duration:.45,ease:"back.in(1.6)"},V(31.1));
-tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(31.3));
-gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(31.45));
-gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(31.9));
-gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.4));
-tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(32.9));
-tl.fromTo("#endc",{scale:1},{scale:1.05,duration:2.6,ease:"none",immediateRender:false},V(31.1));
+tl.to(C,{y:-1400,rotation:20,duration:.45,ease:"back.in(1.6)"},V(31.4));
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(31.6));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(31.75));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.2));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.6));
+tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(33.1));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:2.4,ease:"none",immediateRender:false},V(31.6));
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
 })();
 </script>
