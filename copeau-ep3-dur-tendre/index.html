@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Copeau & le bois, épisode 3 : « Bois dur, bois tendre : le piège ». Style pop (charte de la série).
+     Copeau : chute de planche SANS visage. Temps = temps de la voix + 0,3 s.
+     Faits : bois dur = arbre à fleurs (angiosperme), bois tendre = conifère (gymnosperme), sans lien avec la dureté
+     (UC Berkeley Botanical Garden) ; le balsa est le plus tendre des bois durs du commerce (WoodSolutions). -->
+<style>
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFD23F}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#1B1B1B;background:#FFD23F}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px);background-size:44px 44px}
+#cop{position:absolute;left:540px;top:880px;width:0;height:0}
+#copb{position:absolute;left:-250px;top:-153px;width:500px;height:305px;transform-origin:50% 100%}
+#copb svg{position:absolute;inset:0;overflow:visible}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 104px/1.03 "I";letter-spacing:-.02em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .12em}
+.stk{position:absolute;padding:16px 34px;font:900 58px/1 "I";background:#1B1B1B;color:#fff;border-radius:14px;text-transform:uppercase;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap}
+.card{position:absolute;top:960px;width:420px;padding:34px 10px;text-align:center;font:900 64px/1.05 "I";text-transform:uppercase;border:8px solid #1B1B1B;border-radius:26px;background:#fff;box-shadow:10px 10px 0 #1B1B1B}
+.stamp{position:absolute;padding:14px 30px;font:900 76px/1 "I";text-transform:uppercase;border:10px solid #1B1B1B;border-radius:18px;background:#FF5AA8;color:#fff;transform:rotate(-8deg);white-space:nowrap}
+.src{position:absolute;left:340px;right:60px;top:1500px;text-align:center;font:600 27px/1.3 "I";opacity:.8}
+.tree{position:absolute;overflow:visible}
+#balsa{position:absolute;left:290px;top:560px;width:500px;height:240px;transform-origin:50% 100%}
+#plane{position:absolute;left:0;top:0;width:300px;height:140px}
+.spark{position:absolute;width:40px;height:40px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#endc{position:absolute;inset:0;background:#1B1B1B;clip-path:circle(0px at 540px 1950px);color:#fff}
+#ecop{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em;color:#FFD23F}
+#eep{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 54px/1.2 "I"}
+#ebrand{position:absolute;left:0;right:0;top:1280px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px/1 "I";color:#F5F0E8}
+#ebrand img{width:110px;height:110px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.5" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FF5AA8"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w5" style="background:#3A86FF"><div class="dots"></div></div>
+  <div class="wipe" id="w6" style="background:#FF7B29"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w8" style="background:#FF5AA8"><div class="dots"></div></div>
+
+  <!-- le balsa : un bloc très clair -->
+  <svg id="balsa" viewBox="0 0 500 240" preserveAspectRatio="none" style="overflow:visible">
+   <rect x="12" y="14" width="490" height="226" rx="24" fill="#1B1B1B"/>
+   <rect x="0" y="0" width="490" height="226" rx="24" fill="#F6E7C8" stroke="#1B1B1B" stroke-width="9"/>
+   <path d="M30 60 C140 46 260 76 460 56" fill="none" stroke="#E2C99B" stroke-width="7" stroke-linecap="round"/>
+   <path d="M30 120 C160 106 300 134 460 116" fill="none" stroke="#E2C99B" stroke-width="7" stroke-linecap="round"/>
+   <path d="M30 176 C150 164 290 190 460 172" fill="none" stroke="#E2C99B" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <svg id="plane" viewBox="0 0 300 140" style="overflow:visible">
+   <path d="M10 70 L290 60 L300 72 L10 84 Z" fill="#F6E7C8" stroke="#1B1B1B" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M120 70 L170 10 L200 12 L175 70 Z M120 76 L170 130 L200 128 L175 76 Z" fill="#F6E7C8" stroke="#1B1B1B" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M20 72 L40 30 L58 32 L50 72 Z" fill="#F6E7C8" stroke="#1B1B1B" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- arbre à fleurs (feuillu) -->
+  <svg class="tree" id="leafy" viewBox="0 0 420 520" style="left:330px;top:560px;width:420px;height:520px">
+   <rect x="180" y="300" width="60" height="210" rx="14" fill="#9A6233" stroke="#1B1B1B" stroke-width="8"/>
+   <path d="M210 30 C300 20 380 80 390 160 C420 240 360 320 280 320 C250 340 170 340 140 320 C60 320 0 250 30 170 C40 90 120 30 210 30 Z" fill="#2BB673" stroke="#1B1B1B" stroke-width="9"/>
+   <g id="flw" fill="#FF5AA8" stroke="#1B1B1B" stroke-width="6">
+    <path d="M120 120 l16 -16 l16 16 l-16 16 z"/><path d="M260 90 l16 -16 l16 16 l-16 16 z"/><path d="M320 200 l16 -16 l16 16 l-16 16 z"/>
+    <path d="M180 220 l16 -16 l16 16 l-16 16 z"/><path d="M80 230 l16 -16 l16 16 l-16 16 z"/><path d="M220 160 l16 -16 l16 16 l-16 16 z"/>
+   </g>
+  </svg>
+  <!-- conifère -->
+  <svg class="tree" id="conif" viewBox="0 0 420 560" style="left:330px;top:520px;width:420px;height:560px">
+   <rect x="180" y="420" width="60" height="130" rx="12" fill="#9A6233" stroke="#1B1B1B" stroke-width="8"/>
+   <path d="M210 10 L320 160 L270 160 L370 290 L310 290 L410 430 L10 430 L110 290 L50 290 L150 160 L100 160 Z" fill="#1E8A5A" stroke="#1B1B1B" stroke-width="9" stroke-linejoin="round"/>
+   <g id="ndl" stroke="#B8F35A" stroke-width="6" stroke-linecap="round"><path d="M180 120 l-20 20 M240 120 l20 20 M150 240 l-24 22 M270 240 l24 22 M120 370 l-26 22 M300 370 l26 22 M210 330 l0 30"/></g>
+  </svg>
+  <svg id="cone" viewBox="0 0 90 120" style="position:absolute;left:760px;top:900px;width:90px;height:120px;overflow:visible">
+   <path d="M45 6 C80 20 86 70 45 114 C4 70 10 20 45 6 Z" fill="#9A6233" stroke="#1B1B1B" stroke-width="7"/>
+   <path d="M20 40 L70 40 M14 62 L76 62 M22 86 L68 86" stroke="#1B1B1B" stroke-width="6"/>
+  </svg>
+  <div id="sparks"></div>
+
+  <!-- Copeau -->
+  <div id="cop"><div id="copb">
+   <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+    <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+    <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+    <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 74 C120 62 170 84 240 72" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 126 C130 116 190 136 270 124" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div></div>
+ </div>
+
+ <!-- textes -->
+ <div class="h" id="t1" style="top:260px"><span>question</span><span>piège&nbsp;!</span></div>
+ <div class="stk" id="s1" style="left:380px;top:840px;transform:rotate(-4deg)">balsa</div>
+ <div class="stk" id="s1b" style="left:250px;top:440px;transform:rotate(3deg);background:#fff;color:#1B1B1B;font-size:46px">tout léger</div>
+ <div class="card" id="cA" style="left:70px">bois<br/>dur&nbsp;?</div>
+ <div class="card" id="cB" style="left:590px;background:#B8F35A">bois<br/>tendre&nbsp;?</div>
+ <div class="h" id="t2" style="top:300px;color:#fff;font-size:150px"><span>bois</span><span>dur&nbsp;!</span></div>
+ <div class="h" id="t3" style="top:280px"><span>dur</span><span>/</span><span>tendre</span></div>
+ <div class="stk" id="s3" style="left:300px;top:470px;transform:rotate(-3deg);background:#FF5AA8">≠ dureté</div>
+ <div class="h" id="t3b" style="top:1180px;font-size:96px"><span>ça</span><span>parle</span><span>de</span><span>l'arbre</span></div>
+ <div class="h" id="t4" style="top:250px;font-size:92px"><span>arbre</span><span>à</span><span>fleurs</span></div>
+ <div class="stk" id="s4a" style="left:90px;top:1140px;transform:rotate(-4deg);background:#fff;color:#1B1B1B">chêne</div>
+ <div class="stk" id="s4b" style="left:640px;top:1160px;transform:rotate(4deg);background:#fff;color:#1B1B1B">balsa</div>
+ <div class="stamp" id="p4" style="left:300px;top:1270px">bois dur</div>
+ <div class="h" id="t5" style="top:250px;font-size:92px;color:#fff"><span>conifère</span></div>
+ <div class="stk" id="s5n" style="left:70px;top:420px;transform:rotate(-4deg);font-size:46px">aiguilles</div>
+ <div class="stk" id="s5c" style="left:720px;top:780px;transform:rotate(4deg);font-size:46px">cônes</div>
+ <div class="stk" id="s5a" style="left:110px;top:1150px;transform:rotate(-3deg);background:#fff;color:#1B1B1B">pin</div>
+ <div class="stk" id="s5b" style="left:700px;top:1150px;transform:rotate(3deg);background:#fff;color:#1B1B1B">sapin</div>
+ <div class="stamp" id="p5" style="left:240px;top:1270px;background:#FFD23F;color:#1B1B1B">bois tendre</div>
+ <div class="h" id="t6" style="top:260px;font-size:84px"><span>le</span><span>plus</span><span>tendre</span><span>des</span><span>bois</span><span>durs</span></div>
+ <div class="stk" id="s6" style="left:310px;top:1020px;transform:rotate(-3deg);font-size:50px;background:#fff;color:#1B1B1B">du commerce</div>
+ <div class="h" id="t6b" style="top:1200px;font-size:120px"><span>un</span><span>bois</span><span>dur…</span></div>
+ <div class="h" id="t6c" style="top:1340px;font-size:130px;color:#fff"><span>tout</span><span>mou.</span></div>
+ <div class="src" id="src">Bois dur = arbre à fleurs (angiosperme) · bois tendre = conifère (gymnosperme) · Sources : UC Berkeley Botanical Garden ; WoodSolutions (balsa)</div>
+ <div class="h" id="t7" style="top:300px"><span>et</span><span>moi&nbsp;?</span></div>
+ <div class="stk" id="s7a" style="left:400px;top:1150px;transform:rotate(-4deg);font-size:72px">pin</div>
+ <div class="stk" id="s7b" style="left:300px;top:470px;transform:rotate(3deg);background:#fff;color:#1B1B1B">bois tendre</div>
+ <div class="h" id="t8" style="top:1180px;color:#fff;font-size:120px"><span>mais</span><span>j'ai</span><span>du</span><span>caractère&nbsp;!</span></div>
+
+ <div id="endc">
+  <div id="ecop">COPEAU</div>
+  <div id="eep">& le bois · épisode 3<br/><span style="color:#FFD23F">Bois dur, bois tendre : le piège</span></div>
+  <div id="ebrand"><img src="assets/img/logo.png" alt=""/>Étagères Murales</div>
+ </div>
+</div>
+<script>
+(function(){
+var D=33.5,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function stamp(sel,t){gsap.set(sel,{opacity:0,scale:2.4});tl.to(sel,{opacity:1,scale:1,duration:.22,ease:"power4.in"},V(t)-0.05);
+  tl.fromTo("#cam",{x:0},{x:12,duration:.04,repeat:3,yoyo:true,ease:"none",immediateRender:false},V(t)+.17)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+var C="#cop",B="#copb";
+function hop(t,h){tl.to(C,{y:"-="+(h||60),duration:.16,ease:"power2.out",yoyo:true,repeat:1},V(t))}
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:30,ease:"none",immediateRender:false},0);
+gsap.set(["#balsa","#plane","#leafy","#conif","#cone","#src","#cA","#cB"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* B1 : question piège, le balsa */
+gsap.set(C,{y:-1400,x:0,scale:.8});tl.to(C,{y:520,duration:.42,ease:"power3.in"},0.05);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.62,scaleX:1.3,duration:.1,immediateRender:false},0.47);
+tl.to(B,{scaleY:1,scaleX:1,duration:.5,ease:"elastic.out(1.2,.35)"},0.57);
+words("#t1",[0.08,0.48]);
+tl.to(C,{rotation:-10,duration:.15,yoyo:true,repeat:1},V(0.9));
+tl.set("#balsa",{opacity:1},V(1.3));tl.fromTo("#balsa",{y:-900},{y:0,duration:.35,ease:"back.out(1.6)",immediateRender:false},V(1.3));
+tl.to("#balsa",{y:-24,duration:.6,yoyo:true,repeat:3,ease:"sine.inOut"},V(1.8));
+stk("#s1",1.4);
+out("#t1",2.2);stk("#s1b",2.8);
+tl.set("#plane",{opacity:1},V(3.1));tl.fromTo("#plane",{x:-350,y:1050,rotation:-8},{x:1150,y:820,rotation:4,duration:1.3,ease:"power1.inOut",immediateRender:false},V(3.1));
+out(["#s1","#s1b"],3.95);tl.to("#balsa",{opacity:0,y:-200,duration:.25},V(3.95));
+gsap.set(["#cA","#cB"],{y:120});
+tl.to("#cA",{opacity:1,y:0,duration:.3,ease:"back.out(2)"},V(4.4));
+tl.to("#cB",{opacity:1,y:0,duration:.3,ease:"back.out(2)"},V(5.3));
+tl.to(C,{x:-250,duration:.3,ease:"power2.inOut"},V(4.5));
+tl.to(C,{x:250,duration:.35,ease:"power2.inOut"},V(5.4));
+tl.to(C,{x:0,duration:.3},V(5.95));
+/* B2 : bois dur ! */
+wipe("#w2",6.35,300,1300);
+tl.to("#cB",{opacity:0,x:200,duration:.2},V(6.3));
+tl.to("#cA",{x:300,y:-60,scale:1.15,rotation:-4,duration:.3,ease:"back.out(2)"},V(6.35));
+words("#t2",[6.4,6.64]);
+tl.to(B,{x:"+=12",duration:.04,repeat:9,yoyo:true,ease:"none"},V(6.7));
+out(["#t2","#cA"],7.45);
+/* B3 : ça ne parle pas de la dureté, ça parle de l'arbre */
+wipe("#w3",7.55);
+words("#t3",[7.92,8.16,8.32]);
+stk("#s3",9.64);
+tl.to(C,{rotation:-90,duration:.3,ease:"back.inOut(2)"},V(9.0));
+tl.to(C,{rotation:0,duration:.3,ease:"back.inOut(2)"},V(9.6));
+hop(10.3,50);
+out(["#t3","#s3"],10.75);
+words("#t3b",[10.68,10.88,11.16,11.28]);
+tl.to(C,{y:-420,scale:.55,duration:.35,ease:"power2.inOut"},V(11.5));
+out("#t3b",12.05);
+/* B4 : arbre à fleurs -> bois dur */
+wipe("#w4",12.1,540,880);
+tl.to(C,{x:-360,y:580,scale:.42,duration:.3},V(12.0));
+tl.set("#leafy",{opacity:1},V(12.15));tl.fromTo("#leafy",{scale:0,transformOrigin:"50% 100%"},{scale:1,duration:.45,ease:"back.out(1.8)",immediateRender:false},V(12.15));
+words("#t4",[12.28,12.52,12.64]);
+gsap.set("#flw path",{scale:0,transformOrigin:"50% 50%"});
+document.querySelectorAll("#flw path").forEach(function(f,i){tl.to(f,{scale:1,duration:.2,ease:"back.out(3)"},V(12.7+i*.08))});
+stk("#s4a",13.36);stk("#s4b",13.84);
+stamp("#p4",14.7);hop(15.0,50);
+out(["#t4","#s4a","#s4b","#p4"],15.55);tl.to("#leafy",{opacity:0,scale:.6,duration:.2},V(15.55));
+/* B5 : conifère -> bois tendre */
+wipe("#w5",15.65,540,880);
+tl.set("#conif",{opacity:1},V(15.7));tl.fromTo("#conif",{scale:0,transformOrigin:"50% 100%"},{scale:1,duration:.45,ease:"back.out(1.8)",immediateRender:false},V(15.7));
+words("#t5",[15.76]);
+gsap.set("#ndl",{opacity:0});tl.to("#ndl",{opacity:1,duration:.2},V(16.84));stk("#s5n",16.84);
+tl.set("#cone",{opacity:1},V(17.44));tl.fromTo("#cone",{y:-500,rotation:-40},{y:0,rotation:0,duration:.35,ease:"bounce.out",immediateRender:false},V(17.3));stk("#s5c",17.44);
+stk("#s5a",18.24);stk("#s5b",18.64);
+stamp("#p5",19.6);tl.to(C,{rotation:12,duration:.15,yoyo:true,repeat:1},V(19.9));
+out(["#t5","#s5n","#s5c","#s5a","#s5b","#p5"],20.35);tl.to(["#conif","#cone"],{opacity:0,duration:.2},V(20.35));
+/* B6 : le balsa, plus tendre des bois durs... tout mou */
+wipe("#w6",20.45,540,700);
+tl.set("#balsa",{opacity:1,y:0,x:0,top:"780px"},V(20.5));tl.fromTo("#balsa",{scale:0},{scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},V(20.5));
+words("#t6",[20.64,21.56,21.72,22.12,22.24,22.4]);
+stk("#s6",22.72);
+tl.to("#src",{opacity:.8,duration:.3},V(21.2));
+out(["#t6","#s6"],23.55);
+words("#t6b",[23.6,23.72,23.92]);
+words("#t6c",[24.72,24.853]);
+tl.to("#balsa",{scaleY:.55,scaleX:1.25,duration:.35,ease:"power2.out"},V(24.72));
+tl.to("#balsa",{scaleY:1,scaleX:1,duration:.6,ease:"elastic.out(1.4,.25)"},V(25.1));
+out(["#t6b","#t6c"],25.4);tl.to(["#balsa","#src"],{opacity:0,duration:.2},V(25.4));
+/* B7 : et moi ? du pin, bois tendre... mais j'ai du caractère */
+wipe("#w7",25.45,200,1480);
+tl.to(C,{x:0,y:0,scale:1,rotation:0,duration:.4,ease:"back.out(1.6)"},V(25.4));
+words("#t7",[25.43,25.52]);
+tl.to(C,{rotation:-8,duration:.2,yoyo:true,repeat:1},V(26.0));
+stk("#s7a",26.64);
+out("#t7",27.15);stk("#s7b",27.68);
+tl.to(B,{scaleY:.82,scaleX:1.08,duration:.25},V(27.7));
+out(["#s7a","#s7b"],28.3);
+wipe("#w8",28.4);
+words("#t8",[28.4,28.6,28.76,28.88]);
+tl.to(B,{scaleY:1.22,scaleX:.92,duration:.3,ease:"back.out(3)"},V(28.45));
+tl.fromTo(C,{rotation:0},{rotation:360,duration:.5,ease:"back.out(1.4)",immediateRender:false},V(28.6));
+tl.to(B,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1,.5)"},V(29.3));
+var sp=document.getElementById("sparks");
+for(var m=0;m<8;m++){var s=document.createElement("div");s.className="spark";s.style.left=(140+(m*157)%800)+"px";s.style.top=(520+(m*113)%440)+"px";sp.appendChild(s);
+  gsap.set(s,{opacity:0,scale:0});tl.to(s,{opacity:1,scale:1.3,rotation:90,duration:.22,ease:"back.out(3)"},V(28.7+m*.1));tl.to(s,{opacity:0,scale:0,duration:.18},V(29.05+m*.1))}
+/* fin */
+tl.to(C,{y:-1400,rotation:380,duration:.45,ease:"back.in(1.6)"},V(29.75));
+out("#t8",29.85);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(29.95));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(30.1));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(30.5));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(30.9));
+tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(31.5));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:3.2,ease:"none",immediateRender:false},V(29.95));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
