@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Auressia · les petites explications, épisode 3 : « Le coup de bélier ». Style pop, couleurs Auressia.
+     Mascotte : Dring, une cloche SANS visage, qui s'exprime par ses mouvements. Elle dit « dring dring » (voix), aucun bruit de sonnerie.
+     Temps = temps de la voix (timestamps ElevenLabs, voix Nicolas Petit) + 0,3 s.
+     Faits : Caleffi (coup de bélier : surpression quand l'écoulement est arrêté brusquement), ista, Futura
+     (anti-bélier : petite chambre à membrane qui absorbe l'onde de choc). -->
+<style>
+@font-face{font-family:"G";font-weight:500;src:url("assets/fonts/Geist-Medium.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:700;src:url("assets/fonts/Geist-Bold.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:900;src:url("assets/fonts/Geist-Black.woff2") format("woff2")}
+@font-face{font-family:"M";font-weight:700;src:url("assets/fonts/GeistMono-Bold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#4ADE80}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"G",sans-serif;color:#111113;background:#4ADE80}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(17,17,19,.14) 4px,transparent 4.5px);background-size:44px 44px}
+.dotsw{position:absolute;inset:0;background-image:radial-gradient(rgba(250,250,250,.10) 4px,transparent 4.5px);background-size:44px 44px}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 108px/1.04 "G";letter-spacing:-.03em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .1em}
+.box{background:#111113;color:#FAFAFA;padding:0 .14em;border-radius:12px}
+.stk{position:absolute;padding:16px 30px;font:700 50px/1 "M";background:#111113;color:#FAFAFA;border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+.src{position:absolute;left:80px;right:80px;top:1470px;text-align:center;font:500 27px/1.3 "G";opacity:.8}
+#dr{position:absolute;left:540px;top:880px;width:0;height:0}
+#drb{position:absolute;left:-200px;top:-80px;width:400px;height:440px;transform-origin:50% 7%}
+#drb svg,#arcs{overflow:visible}
+#arcs{position:absolute;left:-420px;top:-40px;width:840px;height:560px}
+#say{position:absolute;left:0;right:0;top:1290px;text-align:center;font:900 120px/1 "G";letter-spacing:-.02em}
+#say span{display:inline-block;margin:0 .18em}
+.boxg{background:#4ADE80;color:#111113;padding:0 .14em;border-radius:12px}
+#wall{position:absolute;left:120px;top:620px;width:840px;height:640px;border:9px solid #111113;border-radius:24px;box-shadow:14px 14px 0 #111113;
+ background-color:#FF7B29;background-image:linear-gradient(#111113 6px,transparent 6px),linear-gradient(90deg,#111113 6px,transparent 6px),linear-gradient(90deg,#111113 6px,transparent 6px);
+ background-size:100% 80px,160px 80px,160px 80px;background-position:0 0,0 0,80px 40px}
+#wallb{position:absolute;inset:0;background-image:linear-gradient(#111113 6px,transparent 6px);background-size:100% 40px;opacity:0}
+#tap{position:absolute;left:120px;top:640px;width:840px;height:600px;overflow:visible}
+#pipe{position:absolute;left:-40px;top:820px;width:1160px;height:170px;overflow:visible}
+#gauge{position:absolute;left:340px;top:640px;width:400px;height:420px;overflow:visible}
+.ico{position:absolute;top:700px;width:340px;height:420px}
+.ico svg{width:340px;height:420px;overflow:visible}
+#ab{position:absolute;left:390px;top:640px;width:300px;height:420px;overflow:visible}
+#endc{position:absolute;inset:0;background:#111113;clip-path:circle(0px at 540px 1950px);color:#FAFAFA}
+#edr{position:absolute;left:0;right:0;top:560px;text-align:center;font:900 200px/1 "G";letter-spacing:-.04em;color:#4ADE80}
+#eep{position:absolute;left:0;right:0;top:800px;text-align:center;font:700 52px/1.25 "G"}
+#ebrand{position:absolute;left:0;right:0;top:1200px;text-align:center}
+#ebrand b{display:block;font:900 92px/1 "G";letter-spacing:-.03em;background:linear-gradient(90deg,#4ADE80,#22C55E,#10B981);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ebrand i{display:block;margin-top:22px;font:500 40px/1.2 "G";font-style:normal;color:#FAFAFA;opacity:.8}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w5" style="background:#111113"><div class="dotsw"></div></div>
+  <div class="wipe" id="w6" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w9" style="background:#4ADE80"><div class="dots"></div></div>
+
+  <!-- le mur et le robinet -->
+  <div id="wall"></div>
+  <svg id="tap" viewBox="0 0 840 600">
+   <rect x="0" y="150" width="420" height="64" fill="#D9D9D9" stroke="#111113" stroke-width="9"/>
+   <rect id="stream" x="566" y="300" width="44" height="300" rx="10" fill="#3A86FF" stroke="#111113" stroke-width="6"/>
+   <path d="M500 160 L620 160 Q640 160 640 180 L640 300 L540 300 L540 230 L500 230 Z" fill="#FAFAFA" stroke="#111113" stroke-width="9" stroke-linejoin="round"/>
+   <rect x="400" y="120" width="150" height="130" rx="22" fill="#FAFAFA" stroke="#111113" stroke-width="9"/>
+   <rect x="455" y="80" width="40" height="45" fill="#FAFAFA" stroke="#111113" stroke-width="8"/>
+   <g id="hdl"><rect x="330" y="50" width="290" height="40" rx="20" fill="#FF5A5A" stroke="#111113" stroke-width="9"/></g>
+   <g id="crk" fill="none" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0">
+    <path d="M60 140 L100 100 L90 60 L130 20"/><path d="M60 230 L110 280 L95 330 L140 380"/></g>
+  </svg>
+
+  <!-- le tuyau, vu de près -->
+  <svg id="pipe" viewBox="0 0 1160 170">
+   <rect x="0" y="14" width="1160" height="170" fill="#111113"/>
+   <rect x="0" y="0" width="1160" height="170" fill="#BFE3FF" stroke="#111113" stroke-width="10"/>
+   <rect id="water" x="5" y="22" width="1150" height="126" fill="#3A86FF"/>
+   <path id="dash1" d="M0 60 L1160 60" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round" stroke-dasharray="50 70"/>
+   <path id="dash2" d="M0 110 L1160 110" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round" stroke-dasharray="80 60"/>
+   <g id="gate"><rect x="895" y="-150" width="60" height="165" rx="8" fill="#FF5A5A" stroke="#111113" stroke-width="9"/><rect x="870" y="-185" width="110" height="40" rx="14" fill="#FFD23F" stroke="#111113" stroke-width="9"/></g>
+   <path id="imp" d="M880 85 L840 40 L860 90 L800 100 L860 115 L835 160 L885 120 Z" fill="#FFD23F" stroke="#111113" stroke-width="7" stroke-linejoin="round"/>
+   <g id="vib" fill="none" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round"><path d="M150 -40 L230 -40"/><path d="M500 -40 L600 -40"/><path d="M300 215 L400 215"/><path d="M700 215 L800 215"/></g>
+  </svg>
+  <div id="waves"></div>
+
+  <!-- le manomètre -->
+  <svg id="gauge" viewBox="0 0 400 420">
+   <rect x="175" y="340" width="50" height="80" fill="#D9D9D9" stroke="#111113" stroke-width="9"/>
+   <circle cx="214" cy="194" r="170" fill="#111113"/>
+   <circle cx="200" cy="180" r="170" fill="#FAFAFA" stroke="#111113" stroke-width="10"/>
+   <path d="M90 240 A125 125 0 0 1 120 85" fill="none" stroke="#4ADE80" stroke-width="30"/>
+   <path d="M128 78 A125 125 0 0 1 272 78" fill="none" stroke="#FFD23F" stroke-width="30"/>
+   <path d="M280 85 A125 125 0 0 1 310 240" fill="none" stroke="#FF5A5A" stroke-width="30"/>
+   <g id="ndl"><path d="M194 180 L200 70 L206 180 Z" fill="#111113" stroke="#111113" stroke-width="8" stroke-linejoin="round"/></g>
+   <circle cx="200" cy="180" r="20" fill="#FFD23F" stroke="#111113" stroke-width="8"/>
+   <text x="200" y="300" text-anchor="middle" font-family="M" font-weight="700" font-size="40" fill="#111113">BAR</text>
+  </svg>
+
+  <!-- les machines -->
+  <div class="ico" id="i1" style="left:120px"><svg viewBox="0 0 340 420">
+   <rect x="34" y="34" width="290" height="370" rx="28" fill="#111113"/>
+   <rect x="20" y="20" width="290" height="370" rx="28" fill="#FAFAFA" stroke="#111113" stroke-width="9"/>
+   <path d="M20 100 L310 100" stroke="#111113" stroke-width="8"/>
+   <rect x="50" y="45" width="120" height="30" rx="10" fill="#4ADE80" stroke="#111113" stroke-width="6"/>
+   <circle cx="165" cy="245" r="105" fill="#BFE3FF" stroke="#111113" stroke-width="10"/>
+   <path id="drum" d="M95 270 Q165 220 235 270 L235 300 Q165 350 95 300 Z" fill="#3A86FF"/></svg></div>
+  <div class="ico" id="i2" style="left:600px"><svg viewBox="0 0 340 420">
+   <rect x="34" y="34" width="290" height="370" rx="28" fill="#111113"/>
+   <rect x="20" y="20" width="290" height="370" rx="28" fill="#FAFAFA" stroke="#111113" stroke-width="9"/>
+   <rect x="40" y="40" width="250" height="40" rx="12" fill="#FFD23F" stroke="#111113" stroke-width="6"/>
+   <rect x="120" y="100" width="90" height="22" rx="11" fill="#111113"/>
+   <g fill="#FAFAFA" stroke="#111113" stroke-width="7"><rect x="55" y="160" width="40" height="190" rx="14"/><rect x="115" y="160" width="40" height="190" rx="14"/><rect x="175" y="160" width="40" height="190" rx="14"/><rect x="235" y="160" width="40" height="190" rx="14"/></g></svg></div>
+
+  <!-- l'anti-bélier -->
+  <svg id="ab" viewBox="0 0 300 420">
+   <rect x="120" y="330" width="60" height="100" fill="#D9D9D9" stroke="#111113" stroke-width="9"/>
+   <rect x="54" y="34" width="220" height="320" rx="44" fill="#111113"/>
+   <rect x="40" y="20" width="220" height="320" rx="44" fill="#FFF4E0" stroke="#111113" stroke-width="10"/>
+   <text x="150" y="130" text-anchor="middle" font-family="M" font-weight="700" font-size="46" fill="#111113">AIR</text>
+   <path id="abw" d="M48 230 Q150 230 252 230 L252 300 Q252 332 220 332 L80 332 Q48 332 48 300 Z" fill="#3A86FF"/>
+   <path id="mem" d="M48 230 Q150 230 252 230" fill="none" stroke="#FF5AA8" stroke-width="16" stroke-linecap="round"/>
+   <rect x="40" y="20" width="220" height="320" rx="44" fill="none" stroke="#111113" stroke-width="10"/>
+  </svg>
+  <div id="sparks"></div>
+
+  <!-- Dring : une cloche sans visage -->
+  <div id="dr"><div id="drb">
+   <svg id="arcs" viewBox="0 0 600 400"><g fill="none" stroke="#111113" stroke-width="12" stroke-linecap="round">
+    <path class="a1" d="M90 120 C60 170 60 230 90 280"/><path class="a2" d="M45 85 C5 160 5 240 45 315"/>
+    <path class="a1" d="M510 120 C540 170 540 230 510 280"/><path class="a2" d="M555 85 C595 160 595 240 555 315"/></g></svg>
+   <svg viewBox="0 0 300 330" style="position:absolute;inset:0;width:400px;height:440px">
+    <g transform="translate(12 12)" fill="#111113"><path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z"/><rect x="22" y="252" width="256" height="30" rx="15"/></g>
+    <circle cx="150" cy="30" r="20" fill="none" stroke="#111113" stroke-width="10"/>
+    <g id="clap"><ellipse cx="150" cy="304" rx="30" ry="20" fill="#FFD23F" stroke="#111113" stroke-width="10"/></g>
+    <path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z" fill="#FAFAFA" stroke="#111113" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M112 92 C98 120 94 150 94 190" fill="none" stroke="#D9D9D9" stroke-width="12" stroke-linecap="round"/>
+    <rect x="22" y="252" width="256" height="30" rx="15" fill="#FFD23F" stroke="#111113" stroke-width="10"/>
+   </svg>
+  </div></div>
+ </div>
+
+
+
+ <!-- textes (hors caméra) -->
+ <div id="say"><span>DRING</span><span>DRING&nbsp;!</span></div>
+ <div class="h" id="t1" style="top:230px;font-size:84px"><span>vous</span><span>fermez</span><span>un&nbsp;robinet</span><span class="box">d'un&nbsp;coup</span></div>
+ <div class="stk" id="bang" style="left:330px;top:300px;transform:rotate(-6deg);font-size:150px;background:#FF5A5A;color:#111113">BANG&nbsp;!</div>
+ <div class="h" id="t1b" style="top:230px;font-size:96px"><span>ça</span><span>cogne</span><span>dans&nbsp;le</span><span class="box">mur</span></div>
+ <div class="h" id="t2a" style="top:560px;font-size:90px"><span>c'est</span><span>le</span></div>
+ <div class="h" id="t2" style="top:680px;font-size:150px;line-height:1.08"><span class="box">coup&nbsp;de</span><span class="box">bélier</span></div>
+ <div class="stk" id="ep" style="left:360px;top:1350px;transform:rotate(3deg)">ÉPISODE 3</div>
+ <div class="h" id="t3" style="top:230px;font-size:84px"><span>dans&nbsp;le</span><span>tuyau,</span><span>l'eau</span><span>file</span><span class="box">à&nbsp;toute&nbsp;vitesse</span></div>
+ <div class="h" id="t3b" style="top:230px;font-size:96px"><span>si&nbsp;on&nbsp;la</span><span>stoppe</span><span class="box">net…</span></div>
+ <div class="stk" id="s3" style="left:110px;top:1100px;transform:rotate(-4deg);font-size:58px;background:#FF5A5A;color:#111113">PAS DE FREIN&nbsp;!</div>
+ <div class="h" id="t4" style="top:230px;font-size:80px"><span>toute&nbsp;la</span><span class="box">colonne&nbsp;d'eau</span><span>vient</span><span>taper</span><span>contre&nbsp;le</span><span>robinet</span><span>fermé</span></div>
+ <div class="h" id="t5" style="top:230px;font-size:90px;color:#FAFAFA"><span>la</span><span>pression</span><span>grimpe</span><span class="boxg">d'un&nbsp;coup</span></div>
+ <div class="h" id="t5b" style="top:230px;font-size:90px;color:#FAFAFA"><span>l'onde</span><span class="boxg">de&nbsp;choc</span><span>fait&nbsp;vibrer</span><span>les&nbsp;tuyaux</span></div>
+ <div class="h" id="t6" style="top:260px;font-size:110px"><span>le</span><span>remède&nbsp;?</span></div>
+ <div class="h" id="t6a" style="top:250px;font-size:110px"><span>fermer</span><span class="box">doucement</span></div>
+ <div class="h" id="t6b" style="top:250px;font-size:90px"><span>lave-linge</span><span>lave-vaisselle</span></div>
+ <div class="h" id="t6c" style="top:250px;font-size:96px"><span>ils&nbsp;ferment</span><span class="box">très&nbsp;vite</span></div>
+ <div class="h" id="t7" style="top:230px;font-size:90px"><span>un</span><span class="box">plombier</span><span>peut&nbsp;poser</span></div>
+ <div class="stk" id="abt" style="left:250px;top:530px;transform:rotate(-3deg);font-size:72px;background:#FAFAFA;color:#111113">UN ANTI-BÉLIER</div>
+ <div class="h" id="t7b" style="top:230px;font-size:84px"><span>une&nbsp;petite</span><span>chambre</span><span>qui&nbsp;amortit</span><span class="box">le&nbsp;choc</span></div>
+ <div class="src" id="src" style="top:1480px;left:80px;right:300px;text-align:left">Coup de bélier : surpression quand l'eau est stoppée net · anti-bélier : petite chambre à membrane qui absorbe le choc · Sources : Caleffi ; ista ; Futura</div>
+
+ <!-- fin -->
+ <div id="endc">
+  <div id="edr">DRING</div>
+  <div id="eep">& les petites pannes · épisode 3<br/><span style="color:#4ADE80">Le coup de bélier</span></div>
+  <div id="ebrand"><b>Auressia</b><i>Les relances de devis, pour les artisans.</i></div>
+ </div>
+</div>
+<script>
+(function(){
+var D=33,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");
+  gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+var R="#dr",B="#drb";
+function ring(t,n){n=n||2;
+  tl.to(B,{rotation:18,duration:.09,yoyo:true,repeat:n*2-1,ease:"sine.inOut"},V(t));
+  tl.fromTo(B,{rotation:-18},{rotation:0,duration:.25,ease:"elastic.out(1,.4)",immediateRender:false},V(t)+.09*n*2);
+  tl.fromTo("#arcs",{opacity:0,scale:.7},{opacity:1,scale:1.05,duration:.15,immediateRender:false},V(t));
+  tl.to("#arcs",{opacity:0,duration:.2},V(t)+.09*n*2+.1)}
+function hop(t,h){tl.to(R,{y:"-="+(h||60),duration:.16,ease:"power2.out",yoyo:true,repeat:1},V(t))}
+/* caméra : poussée lente continue, un seul sens */
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:V(29.2),ease:"none",immediateRender:false},0);
+gsap.set(["#wall","#tap","#pipe","#gauge",".ico","#ab","#src","#arcs","#imp","#vib","#abt"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+function shake(sel,t,a,n){tl.fromTo(sel,{x:0},{x:a||14,duration:.04,repeat:n||5,yoyo:true,ease:"none",immediateRender:false},V(t))}
+function flow(t0,t1,speed){tl.fromTo("#dash1",{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-speed*(t1-t0)},duration:t1-t0,ease:"none",immediateRender:false},V(t0));
+  tl.fromTo("#dash2",{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-speed*(t1-t0)},duration:t1-t0,ease:"none",immediateRender:false},V(t0))}
+function waves(t,x,y,col){var h=document.getElementById("waves");for(var k=0;k<3;k++){var c=document.createElement("div");
+  c.style.cssText="position:absolute;left:"+(x-60)+"px;top:"+(y-60)+"px;width:120px;height:120px;border-radius:50%;border:12px solid "+(col||"#FFD23F");h.appendChild(c);
+  gsap.set(c,{opacity:0,scale:.3});tl.to(c,{opacity:1,duration:.05},V(t)+k*.15);tl.to(c,{scale:4.5,duration:.6,ease:"power2.out"},V(t)+k*.15);tl.to(c,{opacity:0,duration:.3},V(t)+k*.15+.3)}}
+
+/* B1 : Dring arrive et dit « dring dring » */
+gsap.set(R,{y:-1500});tl.to(R,{y:0,duration:.35,ease:"power3.in"},0);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.8,scaleX:1.15,duration:.08,immediateRender:false},0.35);
+tl.to(B,{scaleY:1,scaleX:1,duration:.4,ease:"elastic.out(1.2,.35)"},0.43);
+words("#say",[0.08,0.4]);
+ring(0.08,3);
+out("#say",1.0);
+/* B2 : le robinet fermé d'un coup : BANG */
+wipe("#w2",1.15,540,900);
+tl.to(R,{x:330,y:430,scale:.42,duration:.45,ease:"power2.inOut"},V(1.05));
+gsap.set(["#wall","#tap"],{y:-1300});tl.to(["#wall","#tap"],{opacity:1,y:0,duration:.45,ease:"back.out(1.3)"},V(1.1));
+gsap.set("#stream",{transformOrigin:"50% 0%"});
+tl.fromTo("#stream",{scaleY:.96},{scaleY:1.04,duration:.12,yoyo:true,repeat:9,immediateRender:false},V(1.4));
+words("#t1",[1.36,1.52,1.92,2.32]);
+tl.to("#hdl",{rotation:-28,svgOrigin:"475 70",duration:.12,ease:"power4.in"},V(2.52));
+tl.to("#stream",{scaleY:0,duration:.15,ease:"power2.in"},V(2.62));
+hop(2.8,40);
+out("#t1",3.15);
+stk("#bang",3.36);
+shake(["#wall","#tap"],3.36,22,7);shake("#cam",3.36,16,5);
+tl.fromTo("#root",{filter:"brightness(1)"},{filter:"brightness(1.6)",duration:.05,yoyo:true,repeat:1,immediateRender:false},V(3.36));
+tl.to(B,{rotation:-14,duration:.08,yoyo:true,repeat:5},V(3.45));
+out("#bang",3.95);
+words("#t1b",[4.0,4.28,4.5,4.72]);
+shake(["#wall","#tap"],4.28,16,5);
+tl.to("#crk",{opacity:1,duration:.1},V(4.72));shake(["#wall","#tap"],4.72,16,5);
+out("#t1b",5.05);
+/* B3 : le coup de bélier (on plonge dans le tuyau) */
+tl.to(["#wall","#tap"],{scale:2.6,x:-300,opacity:0,duration:.4,ease:"power3.in"},V(5.0));
+wipe("#w3",5.25,540,880);
+tl.to(R,{x:0,y:520,duration:.4,ease:"power2.inOut"},V(5.1));
+words("#t2a",[5.3,5.45]);
+words("#t2",[5.72,6.0]);
+ring(6.0,2);
+stk("#ep",6.25);
+out(["#t2a","#t2","#ep"],6.75);
+/* B4 : l'eau file, puis stop net */
+wipe("#w4",6.95,540,905);
+tl.to(R,{x:330,y:430,duration:.4,ease:"power2.inOut"},V(6.8));
+gsap.set("#pipe",{x:-1300});tl.to("#pipe",{opacity:1,x:0,duration:.4,ease:"power3.out"},V(6.85));
+gsap.set("#gate",{y:-60});
+flow(6.85,8.56,500);flow(8.56,9.6,1100);
+words("#t3",[6.9,7.12,7.68,8.0,8.56]);
+tl.to(R,{rotation:-10,duration:.1,yoyo:true,repeat:3},V(8.9));
+out("#t3",9.3);
+words("#t3b",[9.3,9.6,9.92]);
+tl.to("#gate",{y:150,duration:.12,ease:"power4.in"},V(9.55));
+tl.set("#imp",{opacity:1},V(9.67));tl.fromTo("#imp",{scale:.3,svgOrigin:"860 95"},{scale:1.2,svgOrigin:"860 95",duration:.15,ease:"back.out(4)",immediateRender:false},V(9.67));
+shake("#pipe",9.67,12,5);
+tl.to("#imp",{opacity:0,duration:.15},V(10.3));
+tl.to("#water",{attr:{x:5},duration:.01},V(10.3));
+stk("#s3",10.96);shake("#pipe",11.0,8,7);
+out(["#t3b","#s3"],11.65);
+/* B5 : toute la colonne tape -> pression -> onde de choc */
+words("#t4",[11.8,12.08,12.6,12.907,13.2,13.52,13.88]);
+tl.to("#pipe",{y:230,duration:.5,ease:"power2.inOut"},V(11.8));
+tl.to("#gate",{y:-60,duration:.15},V(11.85));
+flow(11.95,12.9,1400);
+tl.to("#gate",{y:150,duration:.08,ease:"power4.in"},V(12.82));
+tl.set("#imp",{opacity:1},V(12.9));tl.fromTo("#imp",{scale:.3,svgOrigin:"860 95"},{scale:1.3,svgOrigin:"860 95",duration:.15,ease:"back.out(4)",immediateRender:false},V(12.9));
+shake("#pipe",12.907,16,7);hop(13.0,50);
+tl.to("#imp",{opacity:0,duration:.1},V(13.4));
+tl.to("#gate",{scale:1.15,svgOrigin:"925 0",duration:.12,yoyo:true,repeat:1},V(13.88));
+out("#t4",14.3);
+wipe("#w5",14.45,540,1135);
+gsap.set("#gauge",{scale:.2,transformOrigin:"50% 100%"});tl.to("#gauge",{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},V(14.5));
+gsap.set("#ndl",{rotation:-70,svgOrigin:"200 180"});
+words("#t5",[14.6,14.8,15.12,15.653]);
+tl.to("#ndl",{rotation:-20,svgOrigin:"200 180",duration:.4,ease:"power1.in"},V(15.12));
+tl.to("#ndl",{rotation:75,svgOrigin:"200 180",duration:.15,ease:"power4.in"},V(15.6));
+shake("#gauge",15.7,10,5);
+out("#t5",15.95);
+words("#t5b",[16.16,16.56,17.12,17.48]);
+waves(16.16,900,1135,"#FFD23F");waves(16.56,600,1135,"#FAFAFA");
+tl.set("#vib",{opacity:1},V(17.12));
+tl.fromTo("#pipe",{y:230},{y:242,duration:.05,repeat:15,yoyo:true,ease:"none",immediateRender:false},V(17.12));
+tl.to("#ndl",{rotation:60,svgOrigin:"200 180",duration:.06,yoyo:true,repeat:9},V(17.2));
+tl.to("#vib",{opacity:0,duration:.1},V(17.95));
+out("#t5b",17.95);
+/* B6 : fermer doucement, puis les machines */
+tl.to(["#gauge","#pipe"],{opacity:0,y:"+=300",duration:.3,ease:"power2.in"},V(17.95));
+wipe("#w6",18.2,540,900);
+words("#t6",[18.2,18.32]);
+tl.set("#crk",{opacity:0},V(18.2));tl.set("#hdl",{rotation:0,svgOrigin:"475 70"},V(18.2));tl.set("#stream",{scaleY:1},V(18.2));
+tl.set(["#wall","#tap"],{x:0,y:0,scale:.4},V(18.3));tl.to(["#wall","#tap"],{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},V(18.35));
+tl.fromTo("#stream",{scaleY:.96},{scaleY:1.04,duration:.12,yoyo:true,repeat:5,immediateRender:false},V(18.4));
+out("#t6",18.95);
+words("#t6a",[19.173,19.56]);
+tl.to("#hdl",{rotation:-28,svgOrigin:"475 70",duration:1.2,ease:"sine.inOut"},V(19.56));
+tl.to("#stream",{scaleX:.25,transformOrigin:"50% 0%",duration:1.0,ease:"sine.in"},V(19.6));
+tl.to("#stream",{scaleY:0,duration:.25},V(20.55));
+hop(20.0,40);
+out("#t6a",20.55);tl.to(["#wall","#tap"],{opacity:0,scale:.6,duration:.25,ease:"power2.in"},V(20.55));
+words("#t6b",[20.8,21.44]);
+gsap.set("#i1",{y:700});tl.to("#i1",{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"},V(20.75));
+gsap.set("#i2",{y:700});tl.to("#i2",{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"},V(21.39));
+tl.fromTo("#drum",{rotation:0},{rotation:720,svgOrigin:"165 285",duration:2.4,ease:"none",immediateRender:false},V(21.0));
+out("#t6b",22.2);
+words("#t6c",[22.3,22.88]);
+shake(["#i1","#i2"],22.88,14,7);
+ring(22.9,1);
+out("#t6c",23.25);tl.to(".ico",{opacity:0,y:-200,duration:.25,ease:"power2.in"},V(23.2));
+/* B7 : l'anti-bélier amortit le choc */
+wipe("#w7",23.35,540,1135);
+words("#t7",[23.3,23.52,24.12]);
+tl.set("#pipe",{x:0,y:230,opacity:1},V(23.35));tl.fromTo("#pipe",{x:-1300},{x:0,duration:.35,ease:"power3.out",immediateRender:false},V(23.35));
+tl.set("#gate",{y:-60},V(23.35));
+flow(23.4,26.35,600);
+out("#t7",24.45);
+stk("#abt",24.6);
+gsap.set("#ab",{y:-900});tl.to("#ab",{opacity:1,y:0,duration:.35,ease:"bounce.out"},V(24.6));
+tl.to(B,{rotation:-10,duration:.12,yoyo:true,repeat:1},V(24.95));
+out("#abt",25.55);
+words("#t7b",[25.6,26.08,26.72,27.2]);
+tl.to("#src",{opacity:.8,duration:.3},V(25.8));
+tl.to("#gate",{y:150,duration:.1,ease:"power4.in"},V(26.3));
+waves(26.4,540,1050,"#FFD23F");
+tl.to("#mem",{attr:{d:"M48 230 Q150 110 252 230"},duration:.18,ease:"power3.out"},V(26.5));
+tl.to("#abw",{attr:{d:"M48 230 Q150 110 252 230 L252 300 Q252 332 220 332 L80 332 Q48 332 48 300 Z"},duration:.18,ease:"power3.out"},V(26.5));
+tl.to("#mem",{attr:{d:"M48 230 Q150 230 252 230"},duration:.7,ease:"elastic.out(1,.4)"},V(26.75));
+tl.to("#abw",{attr:{d:"M48 230 Q150 230 252 230 L252 300 Q252 332 220 332 L80 332 Q48 332 48 300 Z"},duration:.7,ease:"elastic.out(1,.4)"},V(26.75));
+tl.to("#ab",{scaleY:1.06,transformOrigin:"50% 100%",duration:.12,yoyo:true,repeat:1},V(26.72));
+hop(27.2,50);
+out("#t7b",27.6);tl.to(["#pipe","#ab","#src"],{opacity:0,duration:.2},V(27.6));
+/* B8 : dring dring ! */
+wipe("#w9",27.75,540,880);
+tl.to(R,{x:0,y:0,scale:1.1,duration:.3,ease:"back.out(2)"},V(27.55));
+gsap.set("#say span",{opacity:0});
+tl.set("#say",{opacity:1,scale:1},V(27.6));
+tl.fromTo("#say span:nth-child(1)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(27.84)-0.05);
+tl.fromTo("#say span:nth-child(2)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(28.16)-0.05);
+ring(27.84,4);
+var sp=document.getElementById("sparks");
+for(var m=0;m<8;m++){var s2=document.createElement("div");s2.style.cssText="position:absolute;width:42px;height:42px;background:#FAFAFA;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);left:"+(140+(m*157)%800)+"px;top:"+(520+(m*113)%480)+"px";sp.appendChild(s2);
+  gsap.set(s2,{opacity:0,scale:0});tl.to(s2,{opacity:1,scale:1.3,rotation:90,duration:.22,ease:"back.out(3)"},V(27.95+m*.08));tl.to(s2,{opacity:0,scale:0,duration:.18},V(28.3+m*.08))}
+/* fin : Dring s'envole, la carte s'ouvre par le bas */
+tl.to(R,{y:-1500,rotation:25,duration:.45,ease:"back.in(1.6)"},V(29.0));
+out("#say",29.1);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(29.2));
+gsap.set("#edr",{opacity:0,scale:.5});tl.to("#edr",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(29.35));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(29.8));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(30.3));
+tl.fromTo("#edr",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(31.0));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:3.5,ease:"none",immediateRender:false},V(29.2));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
