@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Copeau & le bois, épisode 5 : « Pourquoi votre étagère plie ». Structure rétention : hook (problème) à 0 s,
+     relance au milieu (devinette ×2 ? ×4 ?), réponse (×16) puis solution. Copeau SANS visage. Temps = voix + 0,3 s.
+     Fait : poutre sur deux appuis, charge répartie : flèche = 5qL⁴/384EI. À charge égale par mètre,
+     une portée deux fois plus longue plie 2⁴ = 16 fois plus (Wikipédia, « Deflection (engineering) »). -->
+<style>
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#1B1B1B;background:#FFF4E0}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px);background-size:44px 44px}
+#cop{position:absolute;left:540px;top:880px;width:0;height:0}
+#copb{position:absolute;left:-250px;top:-153px;width:500px;height:305px;transform-origin:50% 100%}
+#copb svg{position:absolute;inset:0;overflow:visible}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 104px/1.03 "I";letter-spacing:-.02em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .12em}
+.stk{position:absolute;padding:16px 34px;font:900 58px/1 "I";background:#1B1B1B;color:#fff;border-radius:14px;text-transform:uppercase;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap}
+.num{position:absolute;font:900 96px/1 "I";letter-spacing:-.03em;white-space:nowrap}
+.src{position:absolute;left:340px;right:60px;top:1500px;text-align:center;font:600 27px/1.3 "I";opacity:.8}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.big{position:absolute;left:0;right:0;text-align:center;font:900 240px/1 "I";letter-spacing:-.04em}
+.stamp{position:absolute;padding:10px 30px;font:900 96px/1 "I";color:#fff;background:#FF5A5A;border:8px solid #1B1B1B;border-radius:16px;text-transform:uppercase;white-space:nowrap}
+#endc{position:absolute;inset:0;background:#1B1B1B;clip-path:circle(0px at 540px 1950px);color:#fff}
+#ecop{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em;color:#FFD23F}
+#eep{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 54px/1.2 "I"}
+#ebrand{position:absolute;left:0;right:0;top:1280px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px/1 "I";color:#F5F0E8}
+#ebrand img{width:110px;height:110px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#3A86FF"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w5" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w6" style="background:#FFD23F"><div class="dots"></div></div>
+  <svg id="stage" viewBox="0 0 1080 1920">
+   <g id="wallA"></g>
+   <g id="dim" opacity="0"><path d="M150 700 L930 700" stroke="#1B1B1B" stroke-width="10" stroke-linecap="round"/><path d="M150 670 L150 730 M930 670 L930 730" stroke="#1B1B1B" stroke-width="10" stroke-linecap="round"/><path d="M180 680 L150 700 L180 720 M900 680 L930 700 L900 720" fill="none" stroke="#1B1B1B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g id="arw" opacity="0"><path d="M780 640 C860 700 760 820 620 900" fill="none" stroke="#FF5A5A" stroke-width="16" stroke-linecap="round"/><path d="M640 860 L600 912 L668 912" fill="none" stroke="#FF5A5A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g id="fl" opacity="0"><path d="M540 1150 L540 1300" stroke="#FF5A5A" stroke-width="12"/><path d="M515 1175 L540 1150 L565 1175 M515 1275 L540 1300 L565 1275" fill="none" stroke="#FF5A5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+  <!-- Copeau -->
+  <div id="cop"><div id="copb">
+   <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+    <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+    <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+    <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 74 C120 62 170 84 240 72" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 126 C130 116 190 136 270 124" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div></div>
+  </div>
+
+ <!-- textes -->
+ <div class="h" id="t1" style="top:240px"><span>votre</span><span>étagère</span><span class="stk" style="position:static;display:inline-block;font-size:104px;padding:0 .14em;box-shadow:none">plie</span><span>au&nbsp;milieu&nbsp;?</span></div>
+ <div class="stk" id="s1" style="left:280px;top:300px;transform:rotate(-4deg);font-size:80px;background:#FF5A5A">le coupable ?</div>
+ <div class="h" id="t1b" style="top:450px;font-size:76px"><span>pas</span><span>forcément</span><span>le&nbsp;poids</span></div>
+ <div class="h" id="t1c" style="top:250px;font-size:110px"><span>c'est</span><span style="background:#1B1B1B;color:#FFD23F;padding:0 .14em;border-radius:12px">sa&nbsp;longueur</span></div>
+ <div class="stk" id="sL" style="left:470px;top:560px;font-size:64px;background:#fff;color:#1B1B1B">L</div>
+ <div class="stk" id="s2L" style="left:430px;top:1340px;font-size:64px;background:#fff;color:#1B1B1B">2 × L</div>
+ <div class="h" id="t2" style="top:240px;font-size:84px"><span>chargée</span><span>pareil</span><span>sur&nbsp;toute</span><span>sa&nbsp;longueur</span></div>
+ <div class="big" id="g1" style="top:250px;color:#fff">× 2 ?</div>
+ <div class="stamp" id="n1" style="left:330px;top:360px;transform:rotate(-8deg)">non.</div>
+ <div class="big" id="g2" style="top:250px;color:#fff">× 4 ?</div>
+ <div class="stamp" id="n2" style="left:240px;top:360px;transform:rotate(6deg)">non plus.</div>
+ <div class="big" id="g3" style="top:230px;font-size:300px;color:#1B1B1B">× 16 !</div>
+ <div class="stk" id="sf" style="left:590px;top:1180px;transform:rotate(4deg);font-size:50px;background:#FF5A5A">la flèche</div>
+ <div class="stk" id="s4" style="left:140px;top:560px;transform:rotate(-3deg);font-size:64px;background:#fff;color:#1B1B1B">longueur<sup style="font-size:.6em">4</sup> → 2<sup style="font-size:.6em">4</sup> = 16</div>
+ <div class="src" id="src" style="left:60px;right:320px;top:1490px;text-align:left">Planche sur 2 appuis, charge répartie : flèche = 5qL⁴/384EI. Même charge par mètre, 2× plus longue = 16× plus de flèche · Source : Wikipédia (Deflection, engineering)</div>
+ <div class="h" id="t5" style="top:250px;font-size:110px"><span>la</span><span>solution</span></div>
+ <div class="h" id="t5b" style="top:240px;font-size:92px"><span>un&nbsp;support</span><span>de&nbsp;plus,</span><span style="background:#1B1B1B;color:#FFD23F;padding:0 .14em;border-radius:12px">au&nbsp;milieu</span></div>
+ <div class="h" id="t5c" style="top:240px;font-size:92px"><span>chaque</span><span>moitié</span><span>plie</span></div>
+ <div class="big" id="g4" style="top:470px;font-size:180px;color:#1B1B1B">16× moins</div>
+ <div class="h" id="t6" style="top:300px;font-size:130px"><span>et</span><span>moi&nbsp;?</span></div>
+ <div class="h" id="t6b" style="top:280px;font-size:100px"><span>trop</span><span>court</span><span>pour</span><span style="background:#1B1B1B;color:#FFD23F;padding:0 .14em;border-radius:12px">plier.</span></div>
+
+ <div id="endc">
+  <div id="ecop">COPEAU</div>
+  <div id="eep">& le bois · épisode 5<br/><span style="color:#FFD23F">Pourquoi votre étagère plie</span></div>
+  <div id="ebrand"><img src="assets/img/logo.png" alt=""/>Étagères Murales</div>
+ </div>
+</div>
+<script>
+(function(){
+var D=27.6,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function stamp(sel,t){gsap.set(sel,{opacity:0,scale:2.4});tl.to(sel,{opacity:1,scale:1,duration:.18,ease:"power4.in"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+function shake(sel,t,a,n){tl.fromTo(sel,{x:0},{x:a||14,duration:.04,repeat:n||5,yoyo:true,ease:"none",immediateRender:false},V(t))}
+var NS="http://www.w3.org/2000/svg",stage=document.getElementById("wallA");
+var BC=["#3A86FF","#FF5AA8","#FF7B29","#B8F35A","#FFD23F","#7FC8FF","#FF5A5A","#fff"];
+/* une étagère : planche (courbe de Bézier) + équerres + livres */
+function shelf(x0,x1,y,nb,full){var g=document.createElementNS(NS,"g");stage.appendChild(g);
+  var o={g:g,x0:x0,x1:x1,y:y,books:[],bx:[]};
+  function br(x){var b=document.createElementNS(NS,"path");b.setAttribute("d","M"+(x-18)+" "+(y+14)+" L"+(x+18)+" "+(y+14)+" L"+(x+18)+" "+(y+110)+" Z");
+    b.setAttribute("fill","#1B1B1B");g.appendChild(b);return b}
+  o.bl=br(x0+40);o.br=br(x1-40);o.bl.setAttribute("transform","scale(-1,1) translate("+(-2*(x0+40))+",0)");
+  o.mid=br((x0+x1)/2);gsap.set(o.mid,{opacity:0});
+  var n=full?nb:Math.ceil(nb/2);
+  for(var i=0;i<nb;i++){var bx=x0+30+(i+.5)*((x1-x0-60)/nb),h=130+(i*37)%70,w=((x1-x0-60)/nb)-10;
+    var r=document.createElementNS(NS,"rect");r.setAttribute("x",bx-w/2);r.setAttribute("y",y-12-h);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("rx",6);
+    r.setAttribute("fill",BC[i%8]);r.setAttribute("stroke","#1B1B1B");r.setAttribute("stroke-width",6);g.appendChild(r);o.books.push(r);o.bx.push(bx)}
+  var p=document.createElementNS(NS,"path");p.setAttribute("fill","none");p.setAttribute("stroke","#1B1B1B");p.setAttribute("stroke-width","34");p.setAttribute("stroke-linecap","round");
+  var p2=document.createElementNS(NS,"path");p2.setAttribute("fill","none");p2.setAttribute("stroke","#E3A866");p2.setAttribute("stroke-width","20");p2.setAttribute("stroke-linecap","round");
+  g.appendChild(p);g.appendChild(p2);o.p=[p,p2];o.s=0;setD(o,0,true);return o}
+function D_(o,s){return "M"+o.x0+" "+o.y+" Q"+((o.x0+o.x1)/2)+" "+(o.y+s)+" "+o.x1+" "+o.y}
+function setD(o,s,now){o.p.forEach(function(p){p.setAttribute("d",D_(o,s))})}
+function sag(o,s,t,d,e){d=d||.5;e=e||"power2.out";
+  o.p.forEach(function(p){tl.to(p,{attr:{d:D_(o,s)},duration:d,ease:e},V(t))});
+  o.books.forEach(function(b,i){var u=(o.bx[i]-o.x0)/(o.x1-o.x0),dy=2*u*(1-u)*s,sl=2*s*(1-2*u)/(o.x1-o.x0);
+    tl.to(b,{y:dy,rotation:Math.atan(sl)*180/Math.PI,svgOrigin:o.bx[i]+" "+o.y,duration:d,ease:e},V(t))})}
+var C="#cop",B="#copb";
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:V(25.75),ease:"none",immediateRender:false},0);
+gsap.set(["#src"],{opacity:0});gsap.set(C,{y:-1500});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* B1 (hook) : l'étagère plie, tout de suite */
+var A=shelf(140,940,950,9,true);
+sag(A,130,0.05,1.3,"power1.inOut");
+words("#t1",[0.08,0.32,0.8,1.0]);
+tl.to("#arw",{opacity:1,duration:.15},V(1.3));tl.fromTo("#arw",{scale:.4,svgOrigin:"700 760"},{scale:1,svgOrigin:"700 760",duration:.3,ease:"back.out(2)",immediateRender:false},V(1.3));
+out(["#t1","#arw"],1.82);
+stk("#s1",2.0);
+A.books.forEach(function(b,i){tl.to(b,{y:"-=14",duration:.1,yoyo:true,repeat:1},V(2.5)+i*.03)});
+words("#t1b",[2.96,3.12,3.653]);
+tl.to(A.books,{opacity:.35,duration:.2},V(3.7));
+out(["#s1","#t1b"],4.45);
+words("#t1c",[4.6,5.0]);
+tl.to(A.books,{opacity:1,duration:.2},V(4.6));
+tl.to("#dim",{opacity:1,duration:.1},V(5.0));tl.fromTo("#dim",{scaleX:.1,svgOrigin:"540 700"},{scaleX:1,svgOrigin:"540 700",duration:.35,ease:"back.out(1.6)",immediateRender:false},V(5.0));
+tl.to("#dim",{y:-30,duration:.12,yoyo:true,repeat:1},V(5.45));
+out("#t1c",5.72);tl.to("#dim",{opacity:0,duration:.15},V(5.72));
+/* B2 : courte vs longue, chargées pareil */
+wipe("#w2",5.95,540,1000);
+sag(A,0,5.7,.3);tl.to(A.g,{y:230,duration:.4,ease:"power2.inOut"},V(5.8));
+var S=shelf(340,740,780,4,true);gsap.set(S.g,{opacity:0,y:-600});
+tl.to(S.g,{opacity:1,y:0,duration:.4,ease:"back.out(1.4)"},V(5.95));
+stk("#sL",6.24);
+stk("#s2L",6.8);
+words("#t2",[7.64,7.92,8.36,8.8]);
+A.books.forEach(function(b,i){tl.fromTo(b,{y:-300},{y:0,duration:.25,ease:"bounce.out",immediateRender:false},V(7.7)+i*.09)});
+S.books.forEach(function(b,i){tl.fromTo(b,{y:-300},{y:0,duration:.25,ease:"bounce.out",immediateRender:false},V(7.7)+i*.2)});
+out(["#t2","#sL","#s2L"],9.45);
+/* B3 (relance) : deux fois ? quatre fois ? */
+wipe("#w3",9.64,540,1180);
+sag(S,8,9.88,.4);
+stk("#g1",10.08);
+sag(A,45,10.3,.5);
+stamp("#n1",11.24);shake("#cam",11.26,8,3);
+out(["#g1","#n1"],11.7);
+stk("#g2",11.8);
+sag(A,90,12.1,.5);
+stamp("#n2",13.04);shake("#cam",13.06,8,3);
+out(["#g2","#n2"],13.6);
+/* B4 (réponse) : seize fois ! */
+wipe("#w4",13.95,540,1180);
+stk("#g3",13.92);
+sag(A,260,13.95,.35,"back.out(1.6)");shake([A.g],14.05,16,7);
+tl.to("#g3",{scale:1.08,duration:.12,yoyo:true,repeat:1},V(14.6));
+tl.to("#fl",{opacity:1,duration:.2},V(15.6));stk("#sf",15.8);
+tl.to("#src",{opacity:.8,duration:.3},V(16.0));
+tl.to(A.books,{y:"+=6",duration:.08,yoyo:true,repeat:3},V(16.64));
+stk("#s4",17.52);
+tl.to("#s4",{scale:1.1,duration:.12,yoyo:true,repeat:1},V(18.0));
+out(["#g3","#sf","#s4"],18.55);tl.to(["#fl","#src"],{opacity:0,duration:.15},V(18.55));
+/* B5 : la solution, un support au milieu */
+wipe("#w5",18.85,540,1180);
+tl.to(S.g,{opacity:0,y:-300,duration:.3,ease:"power2.in"},V(18.6));
+tl.to(A.g,{y:-80,duration:.4,ease:"power2.inOut"},V(18.8));
+words("#t5",[18.8,18.96]);
+out("#t5",19.45);
+words("#t5b",[19.733,20.2,20.76]);
+tl.set(A.mid,{opacity:1},V(20.35));tl.fromTo(A.mid,{y:-900},{y:0,duration:.3,ease:"power3.in",immediateRender:false},V(20.35));
+sag(A,0,20.65,.6,"elastic.out(1,.45)");
+A.books.forEach(function(b,i){tl.to(b,{y:"-=40",duration:.15,yoyo:true,repeat:1,ease:"power2.out"},V(20.7)+i*.02)});
+out("#t5b",21.45);
+words("#t5c",[21.56,21.8,22.24]);
+stk("#g4",22.56);
+tl.to("#g4",{rotation:-3,duration:.15,yoyo:true,repeat:1},V(23.0));
+out(["#t5c","#g4"],23.45);
+/* B6 : et moi ? trop court pour plier (Copeau = la chute courte) */
+wipe("#w6",23.62,540,900);
+tl.to(A.g,{opacity:0,duration:.2},V(23.3));
+tl.to(C,{y:150,duration:.35,ease:"power3.in"},V(23.3));
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.8,scaleX:1.15,duration:.08,immediateRender:false},V(23.65));
+tl.to(B,{scaleY:1,scaleX:1,duration:.4,ease:"elastic.out(1.2,.35)"},V(23.73));
+words("#t6",[23.657,23.72]);
+out("#t6",24.25);
+words("#t6b",[24.293,24.56,24.8,25.04]);
+tl.to(C,{rotation:-4,duration:.12,yoyo:true,repeat:3},V(24.6));
+tl.to(C,{y:120,duration:.1,yoyo:true,repeat:1},V(25.1));
+/* fin courte */
+out("#t6b",25.6);
+tl.to(C,{y:-1400,rotation:20,duration:.35,ease:"back.in(1.6)"},V(25.55));
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.4,ease:"power2.in"},V(25.75));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.3,ease:"back.out(2.5)"},V(25.9));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.3,ease:"power3.out"},V(26.05));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.3,ease:"power3.out"},V(26.2));
+tl.fromTo("#endc",{scale:1},{scale:1.04,duration:1.6,ease:"none",immediateRender:false},V(25.75));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
