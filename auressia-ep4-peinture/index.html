@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Auressia · les petites explications, épisode 4 : « Pourquoi la peinture fait des cloques ». Style pop, couleurs Auressia.
+     Mascotte : Dring, une cloche SANS visage, qui s'exprime par ses mouvements. Elle dit « dring dring » (voix), aucun bruit de sonnerie.
+     Temps = temps de la voix (timestamps ElevenLabs, voix Nicolas Petit) + 0,3 s.
+     Faits : Futura-Sciences (cloquage), SeLoger, Habitatpresto (NF DTU 59.1) : humidité du support (cause la plus
+     fréquente), support trop chaud (séchage trop rapide en surface), support sale ou poussiéreux (défaut d'adhérence) ;
+     réparation : traiter l'humidité, gratter, poncer, sous-couche, couches fines. -->
+<style>
+@font-face{font-family:"G";font-weight:500;src:url("assets/fonts/Geist-Medium.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:700;src:url("assets/fonts/Geist-Bold.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:900;src:url("assets/fonts/Geist-Black.woff2") format("woff2")}
+@font-face{font-family:"M";font-weight:700;src:url("assets/fonts/GeistMono-Bold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#4ADE80}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"G",sans-serif;color:#111113;background:#4ADE80}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(17,17,19,.14) 4px,transparent 4.5px);background-size:44px 44px}
+.dotsw{position:absolute;inset:0;background-image:radial-gradient(rgba(250,250,250,.10) 4px,transparent 4.5px);background-size:44px 44px}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 108px/1.04 "G";letter-spacing:-.03em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .1em}
+.box{background:#111113;color:#FAFAFA;padding:0 .14em;border-radius:12px}
+.stk{position:absolute;padding:16px 30px;font:700 50px/1 "M";background:#111113;color:#FAFAFA;border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+.src{position:absolute;left:80px;right:80px;top:1470px;text-align:center;font:500 27px/1.3 "G";opacity:.8}
+#dr{position:absolute;left:540px;top:880px;width:0;height:0}
+#drb{position:absolute;left:-200px;top:-80px;width:400px;height:440px;transform-origin:50% 7%}
+#drb svg,#arcs{overflow:visible}
+#arcs{position:absolute;left:-420px;top:-40px;width:840px;height:560px}
+#say{position:absolute;left:0;right:0;top:1290px;text-align:center;font:900 120px/1 "G";letter-spacing:-.02em}
+#say span{display:inline-block;margin:0 .18em}
+.boxg{background:#4ADE80;color:#111113;padding:0 .14em;border-radius:12px}
+#wall{position:absolute;left:140px;top:640px;width:800px;height:620px;background:#FF5AA8;border:9px solid #111113;border-radius:24px;box-shadow:14px 14px 0 #111113;overflow:hidden}
+.cl{position:absolute;border-radius:50%;background:#FF7DBB;border:7px solid #111113;box-shadow:inset -14px -14px 0 rgba(0,0,0,.12)}
+#sec{position:absolute;left:120px;top:700px;width:840px;height:420px;overflow:visible}
+#sun{position:absolute;left:790px;top:520px;width:240px;height:240px;overflow:visible}
+.ck{position:absolute;left:110px;padding:14px 26px;font:700 46px/1 "M";background:#FAFAFA;color:#111113;border:5px solid #111113;border-radius:14px;box-shadow:7px 7px 0 #111113;white-space:nowrap;text-transform:uppercase}
+.ck b{display:inline-block;background:#4ADE80;border:4px solid #111113;border-radius:8px;padding:2px 12px;margin-right:16px}
+#endc{position:absolute;inset:0;background:#111113;clip-path:circle(0px at 540px 1950px);color:#FAFAFA}
+#edr{position:absolute;left:0;right:0;top:560px;text-align:center;font:900 200px/1 "G";letter-spacing:-.04em;color:#4ADE80}
+#eep{position:absolute;left:0;right:0;top:800px;text-align:center;font:700 52px/1.25 "G"}
+#ebrand{position:absolute;left:0;right:0;top:1200px;text-align:center}
+#ebrand b{display:block;font:900 92px/1 "G";letter-spacing:-.03em;background:linear-gradient(90deg,#4ADE80,#22C55E,#10B981);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ebrand i{display:block;margin-top:22px;font:500 40px/1.2 "G";font-style:normal;color:#FAFAFA;opacity:.8}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="39" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#111113"><div class="dotsw"></div></div>
+  <div class="wipe" id="w5" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w6" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w8" style="background:#111113"><div class="dotsw"></div></div>
+  <div class="wipe" id="w9" style="background:#4ADE80"><div class="dots"></div></div>
+
+  <!-- le mur peint -->
+  <div id="wall">
+   <div class="cl" id="c1" style="left:120px;top:160px;width:150px;height:150px"></div>
+   <div class="cl" id="c2" style="left:470px;top:110px;width:110px;height:110px"></div>
+   <div class="cl" id="c3" style="left:380px;top:370px;width:180px;height:180px"></div>
+   <div class="cl" id="c4" style="left:90px;top:430px;width:90px;height:90px"></div>
+  </div>
+
+  <!-- le soleil -->
+  <svg id="sun" viewBox="0 0 240 240">
+   <g id="rays" stroke="#111113" stroke-width="12" stroke-linecap="round"><path d="M120 6 L120 40"/><path d="M120 200 L120 234"/><path d="M6 120 L40 120"/><path d="M200 120 L234 120"/><path d="M39 39 L63 63"/><path d="M177 177 L201 201"/><path d="M201 39 L177 63"/><path d="M63 177 L39 201"/></g>
+   <circle cx="120" cy="120" r="62" fill="#FFD23F" stroke="#111113" stroke-width="10"/>
+  </svg>
+
+  <!-- le mur en coupe -->
+  <svg id="sec" viewBox="0 0 840 420">
+   <rect x="14" y="164" width="840" height="270" fill="#111113"/>
+   <rect x="0" y="150" width="840" height="270" fill="#E8D5B5" stroke="#111113" stroke-width="9"/>
+   <g stroke="#C9B08A" stroke-width="8"><path d="M5 240 L835 240"/><path d="M5 330 L835 330"/><path d="M200 154 L200 240"/><path d="M500 154 L500 240"/><path d="M350 240 L350 330"/><path d="M680 240 L680 330"/><path d="M120 330 L120 416"/><path d="M560 330 L560 416"/></g>
+   <g id="wdr"></g>
+   <g id="dust" fill="#5A4A3A" stroke="#111113" stroke-width="3"></g>
+   <path id="bub" d="M0 150 L300 150 C330 150 340 150 420 150 C500 150 510 150 540 150 L840 150 Z" fill="#FFF4E0"/>
+   <path id="film" d="M0 150 L300 150 C330 150 340 150 420 150 C500 150 510 150 540 150 L840 150" fill="none" stroke="#FF5AA8" stroke-width="20" stroke-linecap="round"/>
+   <path id="crust" d="M0 150 L300 150 C330 150 340 150 420 150 C500 150 510 150 540 150 L840 150" fill="none" stroke="#B8306F" stroke-width="8" stroke-linecap="round" opacity="0"/>
+   <path id="prim" d="M0 146 L840 146" fill="none" stroke="#FAFAFA" stroke-width="12" stroke-dasharray="900" stroke-dashoffset="900"/>
+   <path id="pc1" d="M0 136 L840 136" fill="none" stroke="#FF5AA8" stroke-width="9" stroke-dasharray="900" stroke-dashoffset="900"/>
+   <path id="bub2" d="M0 128 L300 128 C330 128 340 128 420 128 C500 128 510 128 540 128 L840 128 Z" fill="#BFE3FF"/>
+   <path id="pc2" d="M0 128 L300 128 C330 128 340 128 420 128 C500 128 510 128 540 128 L840 128" fill="none" stroke="#FF5AA8" stroke-width="9" stroke-dasharray="900" stroke-dashoffset="900" stroke-linecap="round"/>
+   <g id="tool"><rect x="330" y="40" width="160" height="70" rx="14" fill="#FFD23F" stroke="#111113" stroke-width="8"/><rect x="345" y="105" width="130" height="22" rx="6" fill="#C9B08A" stroke="#111113" stroke-width="6"/></g>
+   <g id="scr"><path d="M560 -60 L470 80" stroke="#111113" stroke-width="22" stroke-linecap="round"/><path d="M430 70 L520 140 L470 160 L400 110 Z" fill="#D9D9D9" stroke="#111113" stroke-width="8" stroke-linejoin="round"/></g>
+   <g id="lens"><circle cx="420" cy="290" r="95" fill="rgba(191,227,255,.6)" stroke="#111113" stroke-width="12"/><path d="M490 360 L560 430" stroke="#111113" stroke-width="24" stroke-linecap="round"/>
+    <path d="M420 245 C420 245 392 285 392 302 A28 28 0 0 0 448 302 C448 285 420 245 420 245 Z" fill="#3A86FF" stroke="#111113" stroke-width="6"/></g>
+  </svg>
+  <div id="flakes"></div>
+  <div id="sparks"></div>
+
+  <!-- Dring : une cloche sans visage -->
+  <div id="dr"><div id="drb">
+   <svg id="arcs" viewBox="0 0 600 400"><g fill="none" stroke="#111113" stroke-width="12" stroke-linecap="round">
+    <path class="a1" d="M90 120 C60 170 60 230 90 280"/><path class="a2" d="M45 85 C5 160 5 240 45 315"/>
+    <path class="a1" d="M510 120 C540 170 540 230 510 280"/><path class="a2" d="M555 85 C595 160 595 240 555 315"/></g></svg>
+   <svg viewBox="0 0 300 330" style="position:absolute;inset:0;width:400px;height:440px">
+    <g transform="translate(12 12)" fill="#111113"><path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z"/><rect x="22" y="252" width="256" height="30" rx="15"/></g>
+    <circle cx="150" cy="30" r="20" fill="none" stroke="#111113" stroke-width="10"/>
+    <g id="clap"><ellipse cx="150" cy="304" rx="30" ry="20" fill="#FFD23F" stroke="#111113" stroke-width="10"/></g>
+    <path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z" fill="#FAFAFA" stroke="#111113" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M112 92 C98 120 94 150 94 190" fill="none" stroke="#D9D9D9" stroke-width="12" stroke-linecap="round"/>
+    <rect x="22" y="252" width="256" height="30" rx="15" fill="#FFD23F" stroke="#111113" stroke-width="10"/>
+   </svg>
+  </div></div>
+ </div>
+
+
+
+
+ <!-- textes (hors caméra) -->
+ <div id="say"><span>DRING</span><span>DRING&nbsp;!</span></div>
+ <div class="stk" id="ep" style="left:360px;top:1350px;transform:rotate(3deg)">ÉPISODE 4</div>
+ <div class="h" id="t2" style="top:240px;font-size:88px"><span>pourquoi</span><span>la</span><span>peinture</span><span>fait&nbsp;des</span><span class="box">cloques&nbsp;?</span></div>
+ <div class="h" id="t3" style="top:280px;font-size:120px"><span>une</span><span class="box">cloque,</span></div>
+ <div class="h" id="t3b" style="top:250px;font-size:90px"><span>la&nbsp;peinture</span><span>se&nbsp;décolle</span><span>du&nbsp;mur</span></div>
+ <div class="h" id="t3c" style="top:250px;font-size:96px"><span>et&nbsp;gonfle</span><span>comme</span><span class="box">une&nbsp;bulle</span></div>
+ <div class="h" id="t4" style="top:240px;font-size:96px;color:#FAFAFA"><span>le&nbsp;plus&nbsp;souvent,</span><span>c'est</span><span class="boxg">l'humidité</span></div>
+ <div class="h" id="t4b" style="top:240px;font-size:88px;color:#FAFAFA"><span>l'eau</span><span>du&nbsp;mur</span><span>pousse</span><span>derrière&nbsp;la&nbsp;peinture</span></div>
+ <div class="h" id="t4c" style="top:260px;font-size:110px;color:#FAFAFA"><span>et&nbsp;la</span><span class="boxg">décolle</span></div>
+ <div class="h" id="t5" style="top:280px;font-size:120px"><span>autre</span><span class="box">piège</span></div>
+ <div class="h" id="t5b" style="top:240px;font-size:88px"><span>peindre</span><span>un</span><span>mur</span><span>trop</span><span class="box">chaud</span></div>
+ <div class="stk" id="s5" style="left:130px;top:1200px;transform:rotate(-4deg);font-size:52px;background:#FAFAFA;color:#111113">☀ EN PLEIN SOLEIL</div>
+ <div class="h" id="t5c" style="top:240px;font-size:88px"><span>la&nbsp;surface</span><span>sèche</span><span class="box">trop&nbsp;vite</span></div>
+ <div class="h" id="t5d" style="top:240px;font-size:88px"><span>et</span><span class="box">emprisonne</span><span>ce&nbsp;qu'il&nbsp;y&nbsp;a</span><span>dessous</span></div>
+ <div class="h" id="t6" style="top:240px;font-size:92px"><span>ou&nbsp;un</span><span>mur</span><span class="box">sale,</span><span>poussiéreux</span></div>
+ <div class="h" id="t6b" style="top:240px;font-size:92px"><span>la&nbsp;peinture</span><span>n'accroche</span><span class="box">pas</span></div>
+ <div class="h" id="t7" style="top:240px;font-size:110px"><span>le</span><span>remède&nbsp;?</span></div>
+ <div class="ck" id="k1" style="top:420px"><b>1</b>TROUVER L'HUMIDITÉ</div>
+ <div class="ck" id="k2" style="top:520px"><b>2</b>GRATTER</div>
+ <div class="ck" id="k3" style="top:620px"><b>3</b>PONCER</div>
+ <div class="ck" id="k4" style="top:720px"><b>4</b>SOUS-COUCHE</div>
+ <div class="ck" id="k5" style="top:820px"><b>5</b>COUCHES FINES</div>
+ <div class="src" id="src" style="top:1480px;left:80px;right:300px;text-align:left">Cloques : humidité du support, support trop chaud, support sale ou poussiéreux · Sources : Futura-Sciences (cloquage) ; SeLoger ; Habitatpresto</div>
+ <div class="h" id="t8" style="top:260px;font-size:120px;color:#FAFAFA"><span>sinon&nbsp;?</span></div>
+ <div class="h" id="t8b" style="top:420px;font-size:120px;color:#FAFAFA"><span>ça</span><span class="boxg">recloque.</span></div>
+
+ <!-- fin -->
+ <div id="endc">
+  <div id="edr">DRING</div>
+  <div id="eep">& les petites pannes · épisode 4<br/><span style="color:#4ADE80">Pourquoi la peinture fait des cloques</span></div>
+  <div id="ebrand"><b>Auressia</b><i>Les relances de devis, pour les artisans.</i></div>
+ </div>
+</div>
+<script>
+(function(){
+var D=39,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");
+  gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+var R="#dr",B="#drb";
+function ring(t,n){n=n||2;
+  tl.to(B,{rotation:18,duration:.09,yoyo:true,repeat:n*2-1,ease:"sine.inOut"},V(t));
+  tl.fromTo(B,{rotation:-18},{rotation:0,duration:.25,ease:"elastic.out(1,.4)",immediateRender:false},V(t)+.09*n*2);
+  tl.fromTo("#arcs",{opacity:0,scale:.7},{opacity:1,scale:1.05,duration:.15,immediateRender:false},V(t));
+  tl.to("#arcs",{opacity:0,duration:.2},V(t)+.09*n*2+.1)}
+function hop(t,h){tl.to(R,{y:"-="+(h||60),duration:.16,ease:"power2.out",yoyo:true,repeat:1},V(t))}
+/* caméra : poussée lente continue, un seul sens */
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:V(35.2),ease:"none",immediateRender:false},0);
+gsap.set(["#wall","#sec","#sun","#src","#arcs","#crust","#tool","#scr","#lens",".ck","#bub2"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+function shake(sel,t,a,n){tl.fromTo(sel,{x:0},{x:a||14,duration:.04,repeat:n||5,yoyo:true,ease:"none",immediateRender:false},V(t))}
+function BP(X,y0){y0=y0||150;return "M0 "+y0+" L300 "+y0+" C330 "+y0+" 340 "+X+" 420 "+X+" C500 "+X+" 510 "+y0+" 540 "+y0+" L840 "+y0}
+function bump(t,X,d,e,extra){var o={duration:d||.4,ease:e||"power2.out"};
+  tl.to("#film",Object.assign({attr:{d:BP(X)}},o),V(t));tl.to("#crust",Object.assign({attr:{d:BP(X)}},o),V(t));
+  tl.to("#bub",Object.assign({attr:{d:BP(X)+" Z"}},o),V(t))}
+var NS="http://www.w3.org/2000/svg",wdr=document.getElementById("wdr"),drops=[];
+for(var i=0;i<7;i++){var p=document.createElementNS(NS,"path");var x=330+(i*37)%180,y=380-(i*53)%120;
+  p.setAttribute("d","M"+x+" "+(y-24)+" C"+x+" "+(y-24)+" "+(x-16)+" "+(y-2)+" "+(x-16)+" "+(y+6)+" A16 16 0 0 0 "+(x+16)+" "+(y+6)+" C"+(x+16)+" "+(y-2)+" "+x+" "+(y-24)+" "+x+" "+(y-24)+" Z");
+  p.setAttribute("fill","#3A86FF");p.setAttribute("stroke","#111113");p.setAttribute("stroke-width","5");wdr.appendChild(p);gsap.set(p,{opacity:0});drops.push(p)}
+var du=document.getElementById("dust"),dots=[];
+for(var k=0;k<16;k++){var c=document.createElementNS(NS,"rect");c.setAttribute("x",30+k*50+(k%3)*9);c.setAttribute("y",126+(k%2)*6);c.setAttribute("width",14+(k%3)*6);c.setAttribute("height",16);c.setAttribute("rx",3);du.appendChild(c);gsap.set(c,{opacity:0});dots.push(c)}
+
+/* B1 : Dring arrive et dit « dring dring » */
+gsap.set(R,{y:-1500});tl.to(R,{y:0,duration:.35,ease:"power3.in"},0);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.8,scaleX:1.15,duration:.08,immediateRender:false},0.35);
+tl.to(B,{scaleY:1,scaleX:1,duration:.4,ease:"elastic.out(1.2,.35)"},0.43);
+words("#say",[0.05,0.2]);
+ring(0.05,3);
+out("#say",0.95);
+/* B2 : le mur qui cloque */
+wipe("#w2",1.1,540,900);
+tl.to(R,{x:330,y:430,scale:.42,duration:.45,ease:"power2.inOut"},V(1.0));
+gsap.set("#wall",{y:-1300,rotation:-6});tl.to("#wall",{opacity:1,y:0,rotation:0,duration:.45,ease:"back.out(1.4)"},V(1.1));
+stk("#ep",1.113);
+words("#t2",[1.7,2.36,2.48,2.88,3.36]);
+gsap.set(".cl",{scale:0});
+[2.0,2.5,3.0,3.36].forEach(function(t,i){tl.to("#c"+(i+1),{scale:1,duration:.3,ease:"back.out(3)"},V(t))});
+tl.to(".cl",{scale:1.12,duration:.12,yoyo:true,repeat:1},V(3.4));
+out(["#t2","#ep"],3.7);
+/* B3 : une cloque, en coupe (on plonge dans le mur) */
+tl.to("#wall",{scale:3,opacity:0,duration:.35,ease:"power3.in"},V(3.6));
+wipe("#w3",3.85,540,880);
+gsap.set("#sec",{scale:.5});tl.to("#sec",{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},V(3.8));
+words("#t3",[3.8,4.48]);
+hop(4.5,40);
+out("#t3",5.0);
+words("#t3b",[5.2,5.92,6.4]);
+bump(6.08,110,.5);
+out("#t3b",6.82);
+words("#t3c",[7.04,7.6,7.92]);
+bump(7.12,20,.7,"back.out(2)");
+tl.to("#sec",{scale:1.05,duration:.15,yoyo:true,repeat:1},V(7.92));
+ring(8.1,1);
+out("#t3c",8.45);
+/* B4 : l'humidité */
+wipe("#w4",8.6,540,1000);
+bump(8.5,150,.25,"power2.in");
+words("#t4",[8.6,9.413,9.56]);
+drops.forEach(function(d,i){tl.to(d,{opacity:1,duration:.15},V(9.6)+i*.07)});
+out("#t4",10.2);
+words("#t4b",[10.453,10.68,11.16,11.44]);
+drops.forEach(function(d,i){tl.to(d,{y:-150-(i%3)*12,duration:.9,ease:"power1.in"},V(10.8)+i*.08)});
+tl.to("#bub",{attr:{fill:"#BFE3FF"},duration:.3},V(11.3));
+bump(11.4,100,.6);
+out("#t4b",12.35);
+words("#t4c",[12.6,12.8]);
+bump(12.8,10,.35,"back.out(2.4)");
+tl.to(drops,{opacity:0,duration:.2},V(12.9));
+shake("#sec",12.85,10,5);
+out("#t4c",13.4);
+/* B5 : le mur trop chaud */
+wipe("#w5",13.6,540,880);
+bump(13.4,150,.25,"power2.in");tl.set("#bub",{attr:{fill:"#FFF4E0"}},V(13.7));
+words("#t5",[13.68,14.0]);
+out("#t5",14.6);
+words("#t5b",[14.773,15.08,15.24,15.44,15.72]);
+gsap.set("#sun",{scale:0});tl.to("#sun",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(15.6));
+tl.fromTo("#rays",{rotation:0},{rotation:180,svgOrigin:"120 120",duration:5,ease:"none",immediateRender:false},V(15.6));
+tl.to("#film",{attr:{stroke:"#FF7B29"},duration:.4},V(15.8));
+stk("#s5",16.28);
+out("#t5b",16.95);
+words("#t5c",[17.24,17.92,18.2]);
+tl.to("#crust",{opacity:1,duration:.3},V(17.92));tl.to("#film",{attr:{stroke:"#FF5AA8"},duration:.3},V(17.92));
+out(["#t5c","#s5"],18.55);
+words("#t5d",[18.8,19.0,19.52,20.0]);
+bump(19.0,70,.5);bump(20.0,40,.3,"back.out(2)");
+tl.to("#sec",{scale:1.05,duration:.12,yoyo:true,repeat:1},V(20.0));
+out("#t5d",20.4);tl.to("#sun",{opacity:0,scale:.3,duration:.25},V(20.55));
+/* B6 : le mur sale */
+wipe("#w6",20.75,540,880);
+tl.to(["#film","#crust","#bub"],{opacity:0,duration:.2},V(20.6));
+tl.set("#film",{attr:{d:BP(150)}},V(20.85));tl.set("#bub",{attr:{d:BP(150)+" Z"}},V(20.85));tl.set("#crust",{opacity:0},V(20.85));
+words("#t6",[20.68,21.12,21.36,21.787]);
+dots.forEach(function(d,i){tl.to(d,{opacity:1,duration:.1},V(21.36)+i*.05)});
+hop(22.0,40);
+out("#t6",22.35);
+words("#t6b",[22.613,23.0,23.44]);
+tl.to("#film",{opacity:1,duration:.2},V(22.65));
+tl.fromTo("#film",{attr:{"stroke-dasharray":"0 900"}},{attr:{"stroke-dasharray":"900 0"},duration:.3,immediateRender:false},V(22.65));
+tl.to("#film",{attr:{d:"M0 150 L300 150 C330 150 340 150 420 150 C500 150 560 140 600 120 L840 -20"},duration:.4,ease:"back.out(2)"},V(23.1));
+tl.to("#film",{y:300,opacity:0,rotation:8,svgOrigin:"420 150",duration:.4,ease:"power2.in"},V(23.6));
+out("#t6b",23.85);
+/* B7 : le remède */
+wipe("#w7",24.1,540,900);
+tl.to(dots,{opacity:0,duration:.2},V(24.1));
+tl.set("#film",{y:0,rotation:0,svgOrigin:"420 150",attr:{d:BP(40),stroke:"#FF5AA8"}},V(24.1));tl.set("#bub",{attr:{d:BP(40)+" Z",fill:"#BFE3FF"}},V(24.1));
+tl.to(["#film","#bub"],{opacity:1,duration:.2},V(24.15));
+tl.to("#sec",{y:250,scale:.9,duration:.4,ease:"power2.inOut"},V(24.05));
+tl.to(R,{x:330,y:-200,duration:.4,ease:"power2.inOut"},V(24.1));
+words("#t7",[24.08,24.24]);
+tl.to("#t7",{y:-60,scale:.75,duration:.3},V(24.9));
+function ck(id,t){gsap.set(id,{x:-700});tl.to(id,{opacity:1,x:0,duration:.3,ease:"back.out(1.6)"},V(t)-0.05)}
+ck("#k1",25.013);
+gsap.set("#lens",{x:300,y:-100});tl.to("#lens",{opacity:1,x:0,y:0,duration:.4,ease:"back.out(1.6)"},V(25.4));
+tl.to("#lens",{x:-60,duration:.6,yoyo:true,repeat:1,ease:"sine.inOut"},V(25.9));
+tl.to("#src",{opacity:.8,duration:.3},V(26.0));
+tl.to("#lens",{scale:1.15,svgOrigin:"420 290",duration:.15,yoyo:true,repeat:1},V(26.43));
+tl.to("#lens",{opacity:0,x:300,duration:.3,ease:"power2.in"},V(27.2));
+ck("#k2",27.68);
+gsap.set("#scr",{x:-300});tl.to("#scr",{opacity:1,x:0,duration:.25},V(27.6));
+tl.to("#scr",{x:200,duration:.35,ease:"power2.in"},V(27.9));
+tl.to(["#film","#bub"],{opacity:0,duration:.15},V(28.0));
+tl.to("#scr",{opacity:0,duration:.15},V(28.25));
+ck("#k3",28.4);
+gsap.set("#tool",{x:-250});tl.to("#tool",{opacity:1,duration:.15},V(28.35));
+tl.to("#tool",{x:250,duration:.18,yoyo:true,repeat:3,ease:"sine.inOut"},V(28.4));
+tl.to("#tool",{opacity:0,duration:.15},V(29.15));
+ck("#k4",29.28);
+tl.to("#prim",{attr:{"stroke-dashoffset":0},duration:.6,ease:"power2.out"},V(29.3));
+ck("#k5",30.12);
+tl.to("#pc1",{attr:{"stroke-dashoffset":0},duration:.5,ease:"power2.out"},V(30.28));
+tl.to("#pc2",{attr:{"stroke-dashoffset":0},duration:.5,ease:"power2.out"},V(30.853));
+tl.to("#k5",{scale:1.08,duration:.15,yoyo:true,repeat:1},V(31.12));
+ring(31.2,1);
+out(["#t7",".ck"],31.65);tl.to("#src",{opacity:0,duration:.2},V(31.65));
+/* B8 : sinon ? ça recloque */
+wipe("#w8",31.9,540,1300);
+tl.to(R,{x:330,y:430,duration:.4,ease:"power2.inOut"},V(31.7));
+words("#t8",[31.92]);
+tl.to("#sec",{y:150,duration:.4,ease:"power2.inOut"},V(31.8));
+tl.set("#bub2",{opacity:1},V(32.8));
+tl.to("#pc2",{attr:{d:"M0 128 L300 128 C330 128 340 10 420 10 C500 10 510 128 540 128 L840 128"},duration:.45,ease:"back.out(2.6)"},V(32.88));
+tl.to("#bub2",{attr:{d:"M0 128 L300 128 C330 128 340 10 420 10 C500 10 510 128 540 128 L840 128 Z"},duration:.45,ease:"back.out(2.6)"},V(32.88));
+words("#t8b",[32.72,32.88]);
+tl.to(B,{rotation:-12,duration:.1,yoyo:true,repeat:3},V(33.1));
+out(["#t8","#t8b"],33.6);tl.to("#sec",{opacity:0,y:400,duration:.25},V(33.4));
+/* B9 : dring dring ! */
+wipe("#w9",33.8,540,880);
+tl.to(R,{x:0,y:0,scale:1.1,duration:.3,ease:"back.out(2)"},V(33.55));
+gsap.set("#say span",{opacity:0});
+tl.set("#say",{opacity:1,scale:1},V(33.6));
+tl.fromTo("#say span:nth-child(1)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(33.84)-0.05);
+tl.fromTo("#say span:nth-child(2)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(34.16)-0.05);
+ring(33.84,4);
+var sp=document.getElementById("sparks");
+for(var m=0;m<8;m++){var s2=document.createElement("div");s2.style.cssText="position:absolute;width:42px;height:42px;background:#FAFAFA;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);left:"+(140+(m*157)%800)+"px;top:"+(520+(m*113)%480)+"px";sp.appendChild(s2);
+  gsap.set(s2,{opacity:0,scale:0});tl.to(s2,{opacity:1,scale:1.3,rotation:90,duration:.22,ease:"back.out(3)"},V(33.95+m*.08));tl.to(s2,{opacity:0,scale:0,duration:.18},V(34.3+m*.08))}
+/* fin : Dring s'envole, la carte s'ouvre par le bas */
+tl.to(R,{y:-1500,rotation:25,duration:.45,ease:"back.in(1.6)"},V(35.0));
+out("#say",35.1);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(35.2));
+gsap.set("#edr",{opacity:0,scale:.5});tl.to("#edr",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(35.35));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(35.8));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(36.3));
+tl.fromTo("#edr",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(37.0));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:3.5,ease:"none",immediateRender:false},V(35.2));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
