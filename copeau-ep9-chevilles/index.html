@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/hook-lib.js"></script>
+<link rel="stylesheet" href="assets/hook.css" />
+<!-- Copeau & le bois, épisode 9 : « Quelle cheville pour quel mur ? ». Style pop, Copeau sans visage.
+     Temps = voix (assets/audio/voix.wav, Nicolas Narrator, pauses resserrées + tempo 1,1 : 22,9 s).
+     1re application de patterns/PSYCHOLOGIE.md : 3 mots + étagère qui s'arrache à 0,0 s ; boucle « la poussière… » ;
+     question en un mot avec choix écrits ; tableau « si tu vois… alors… » qui se remplit (à enregistrer, affiché à
+     11,6 s) ; partage « à celui qui… » ; fin 1 s après la voix.
+     Faits : poussière blanche = plâtre (placo), rouge = brique, grise + la mèche force = béton ; placo = cheville
+     métallique à expansion ; brique creuse = cheville longue ; béton = cheville nylon classique. Aucun chiffre. -->
+<style>
+.pl{line-height:1.16;left:540px;right:auto;width:max-content;max-width:980px;padding:18px 34px;font-size:84px;background:#FFF4E0;border:8px solid #1B1B1B;border-radius:24px;box-shadow:10px 10px 0 #1B1B1B}
+#vp{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#pn{position:absolute;left:-20px;top:1170px;width:1120px;height:800px;background:#FFF4E0 radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px) 0 0/44px 44px;border-top:10px solid #1B1B1B}
+#tb{position:absolute;left:50px;top:1200px;width:980px;height:360px;font-family:"I";color:#1B1B1B}
+.sw{position:absolute;border:7px solid #1B1B1B;border-radius:18px;box-shadow:8px 8px 0 #1B1B1B;font:900 46px/1 "I";text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center}
+.sw span{background:#FFF4E0;color:#1B1B1B;padding:6px 12px;border-radius:10px;border:5px solid #1B1B1B}
+.tP{background:#F7F5F0 repeating-linear-gradient(90deg,transparent 0 46px,rgba(27,27,27,.08) 46px 50px)}
+.tB{background:#D9653B repeating-linear-gradient(0deg,transparent 0 44px,#F0D9C4 44px 52px)}
+.tC{background:#A9A9A9 radial-gradient(#7d7d7d 5px,transparent 6px) 0 0/34px 34px}
+.dd{position:absolute;left:322px;width:66px;height:66px;border-radius:50%;border:6px solid #1B1B1B}
+.ar{position:absolute;left:402px;font:900 64px/1 "I"}
+.cv{position:absolute;left:470px;width:500px;height:100px;background:#FFF4E0;border:7px solid #1B1B1B;border-radius:18px;font:900 46px/86px "I";text-transform:uppercase;text-align:center;box-shadow:8px 8px 0 #1B1B1B;white-space:nowrap}
+#nx{position:absolute;left:0;right:0;top:372px;display:flex;align-items:center;gap:20px;font:800 38px/1.2 "I";padding-top:20px;border-top:6px dashed #1B1B1B}
+#nx img{width:84px;height:84px;border-radius:14px;flex:none}
+#nx b{display:block;color:#FF5A5A;font-weight:900}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="23.9" data-width="1080" data-height="1920">
+ <audio id="mix" data-start="0" data-duration="23.9" data-track-index="11" src="assets/audio/mix.wav" data-volume="1"></audio>
+ <div id="shk">
+ <div class="bg"><div class="dots"></div></div>
+ <div id="vp"><div id="cam">
+  <div class="bg"><div class="dots"></div></div>
+  <svg id="stage" viewBox="0 0 1080 1920">
+   <path d="M200 1140 L1000 1140" stroke="#1B1B1B" stroke-width="12" stroke-linecap="round"/>
+   <!-- les 3 murs, vus en coupe (face côté pièce à x = 560) -->
+   <g id="mP">
+    <rect x="300" y="560" width="220" height="580" fill="#EFE6D8"/>
+    <path d="M300 560 L300 1140" stroke="#1B1B1B" stroke-width="7" stroke-dasharray="18 14"/>
+    <text id="vd" x="410" y="1000" text-anchor="middle" font-family="I" font-weight="800" font-size="40" fill="#9A8B78">vide</text>
+    <rect x="520" y="560" width="40" height="580" fill="#F7F5F0" stroke="#1B1B1B" stroke-width="7"/>
+   </g>
+   <g id="mB" opacity="0"><rect x="300" y="560" width="260" height="580" fill="#D9653B" stroke="#1B1B1B" stroke-width="7"/></g>
+   <g id="mC" opacity="0"><rect x="300" y="560" width="260" height="580" fill="#A9A9A9" stroke="#1B1B1B" stroke-width="7"/></g>
+   <rect id="hole" x="520" y="830" width="40" height="20" fill="#1B1B1B" opacity="0"/>
+   <!-- le mur mystère -->
+   <g id="mys" opacity="0">
+    <rect x="296" y="556" width="268" height="588" fill="#D8CFC2" stroke="#1B1B1B" stroke-width="7"/>
+    <text x="430" y="900" text-anchor="middle" font-family="I" font-weight="900" font-size="220" fill="#1B1B1B">?</text>
+   </g>
+   <!-- chevilles -->
+   <g id="cP" opacity="0">
+    <g id="cPa"><path d="M520 840 L488 796 L446 840 L488 884 Z" fill="#C9CDD2" stroke="#1B1B1B" stroke-width="7" stroke-linejoin="round"/></g>
+    <rect x="470" y="828" width="110" height="24" rx="4" fill="#C9CDD2" stroke="#1B1B1B" stroke-width="5"/>
+    <rect x="560" y="812" width="16" height="56" rx="4" fill="#C9CDD2" stroke="#1B1B1B" stroke-width="5"/>
+   </g>
+   <g id="cB" opacity="0">
+    <rect x="400" y="828" width="180" height="24" rx="6" fill="#fff" stroke="#1B1B1B" stroke-width="5"/>
+    <path d="M425 828 v24 M450 828 v24 M475 828 v24 M500 828 v24 M525 828 v24" stroke="#1B1B1B" stroke-width="4"/>
+    <rect x="560" y="814" width="16" height="52" rx="4" fill="#fff" stroke="#1B1B1B" stroke-width="5"/>
+   </g>
+   <g id="cC" opacity="0">
+    <rect x="490" y="828" width="90" height="24" rx="6" fill="#fff" stroke="#1B1B1B" stroke-width="5"/>
+    <path d="M505 828 l10 -10 M525 828 l10 -10 M505 852 l10 10 M525 852 l10 10" stroke="#1B1B1B" stroke-width="5" stroke-linecap="round"/>
+    <rect x="560" y="814" width="16" height="52" rx="4" fill="#fff" stroke="#1B1B1B" stroke-width="5"/>
+   </g>
+   <!-- le hook : équerre vissée dans le placo avec une cheville plastique, qui s'arrache -->
+   <g id="hk">
+    <rect x="500" y="790" width="84" height="22" rx="5" fill="#fff" stroke="#1B1B1B" stroke-width="5"/>
+    <rect x="560" y="770" width="24" height="230" rx="5" fill="#1B1B1B"/>
+    <rect x="584" y="772" width="250" height="20" fill="#1B1B1B"/>
+    <path d="M578 975 L806 790" stroke="#1B1B1B" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="572" cy="975" r="8" fill="#9A9A9A"/><circle cx="572" cy="801" r="8" fill="#9A9A9A"/>
+    <rect x="560" y="742" width="380" height="30" rx="6" fill="#1B1B1B"/>
+    <g id="cop"><g transform="translate(760,672) scale(0.32)">
+     <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+     <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="12"/>
+     <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="10" stroke-linecap="round"/>
+     <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="10" stroke-linecap="round"/>
+     <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="10" stroke-linecap="round"/>
+    </g></g>
+   </g>
+   <path id="pile" d="M560 1140 Q640 1050 730 1140 Z" fill="#fff" stroke="#1B1B1B" stroke-width="6" opacity="0"/>
+   <!-- perceuse (pointe en 0,0, vers la gauche) -->
+   <g id="dr" opacity="0"><g transform="scale(-0.8,0.8)">
+    <rect x="-95" y="-6" width="95" height="12" fill="#8A8A8A" stroke="#1B1B1B" stroke-width="4"/>
+    <rect x="-140" y="-20" width="48" height="40" rx="6" fill="#555" stroke="#1B1B1B" stroke-width="6"/>
+    <rect x="-350" y="-48" width="214" height="96" rx="30" fill="#FFD23F" stroke="#1B1B1B" stroke-width="8"/>
+    <rect x="-290" y="40" width="70" height="170" rx="16" fill="#FFD23F" stroke="#1B1B1B" stroke-width="8"/>
+    <rect x="-320" y="200" width="130" height="52" rx="10" fill="#1B1B1B"/>
+   </g></g>
+   <g id="bz" opacity="0" stroke="#FF5A5A" stroke-width="8" stroke-linecap="round">
+    <path d="M20 -34 L44 -62 M24 0 L62 0 M20 34 L44 62"/>
+   </g>
+  </svg>
+ </div></div>
+
+ <div id="pn"></div>
+ <div id="tb">
+  <div class="sw tP" id="sw1" style="left:10px;top:-560px;width:290px;height:330px"><span>placo</span></div>
+  <div class="sw tP" id="c1" style="left:0;top:0;width:300px;height:100px"><span>placo</span></div>
+  <div class="sw tB" id="sw2" style="left:345px;top:-560px;width:290px;height:330px"><span>brique</span></div>
+  <div class="sw tB" id="c2" style="left:0;top:112px;width:300px;height:100px"><span>brique</span></div>
+  <div class="sw tC" id="sw3" style="left:680px;top:-560px;width:290px;height:330px"><span>béton</span></div>
+  <div class="sw tC" id="c3" style="left:0;top:224px;width:300px;height:100px"><span>béton</span></div>
+  <div class="dd" id="d1" style="top:17px;background:#fff"></div><div class="ar" id="a1" style="top:18px">→</div><div class="cv" id="v1" style="top:0">métallique</div>
+  <div class="dd" id="d2" style="top:129px;background:#E0603A"></div><div class="ar" id="a2" style="top:130px">→</div><div class="cv" id="v2" style="top:112px">longue</div>
+  <div class="dd" id="d3" style="top:241px;background:#8C8C8C"></div><div class="ar" id="a3" style="top:242px">→</div><div class="cv" id="v3" style="top:224px">classique</div>
+  <div id="nx"><img src="assets/img/logo.png" alt=""/><div><b>Épisode 10</b>Combien de poids tient ton étagère&nbsp;?</div></div>
+ </div>
+
+ <div class="h pl" id="t1" style="top:210px;font-size:96px"><span>même&nbsp;cheville</span><span class="box">partout&nbsp;?</span></div>
+ <div class="h pl" id="t2" style="top:220px;font-size:78px"><span>regarde</span><span>la&nbsp;poussière</span><span class="box">du&nbsp;1er&nbsp;trou</span></div>
+ <div class="h pl" id="t3" style="top:230px"><span>ton</span><span class="box">mur&nbsp;?</span></div>
+ <div class="h pl" id="t4" style="top:230px"><span>réponds</span><span class="box">en&nbsp;1&nbsp;mot</span></div>
+ <div class="h pl" id="t5" style="top:230px"><span>poussière</span><span class="box">blanche</span></div>
+ <div class="h pl" id="t5b" style="top:230px"><span>c'est&nbsp;du</span><span class="box">placo</span></div>
+ <div class="h pl" id="t6" style="top:220px;font-size:76px"><span>cheville</span><span>métallique</span><span class="box">qui&nbsp;s'ouvre</span></div>
+ <div class="h pl" id="t7" style="top:230px"><span>poussière</span><span class="box">rouge</span></div>
+ <div class="h pl" id="t7b" style="top:230px"><span>de&nbsp;la</span><span class="box">brique</span></div>
+ <div class="h pl" id="t8" style="top:230px"><span>cheville</span><span class="box">longue</span></div>
+ <div class="h pl" id="t9" style="top:230px"><span>poussière</span><span class="box">grise</span></div>
+ <div class="h pl" id="t9b" style="top:230px"><span>du</span><span class="box">béton</span></div>
+ <div class="h pl" id="t10" style="top:230px"><span>cheville</span><span class="box">classique</span></div>
+ <div class="h pl" id="t11" style="top:200px;font-size:80px"><span>enregistre</span><span class="box">avant&nbsp;le&nbsp;magasin</span></div>
+ <div class="h pl" id="t12" style="top:190px;font-size:66px"><span>envoie&nbsp;ça</span><span>à&nbsp;celui&nbsp;qui&nbsp;met</span><span class="box">la&nbsp;même&nbsp;cheville</span><span class="box">partout</span></div>
+
+ <div class="stamp" id="sLa" style="left:470px;top:1290px;transform:rotate(-6deg)">ça lâche</div>
+ <div class="stk" id="sQ" style="left:640px;top:1220px;transform:rotate(5deg);font-size:120px;padding:4px 40px;background:#FFD23F;color:#1B1B1B;border:6px solid #1B1B1B">?</div>
+ <div class="stk" id="sCom" style="left:220px;top:1060px;transform:rotate(-3deg);font-size:50px;background:#fff;color:#1B1B1B;border:6px solid #1B1B1B">↓ en commentaire</div>
+ <div class="stk" id="sOp" style="left:110px;top:560px;transform:rotate(-5deg);font-size:50px;background:#4ADE80;color:#1B1B1B">s'ouvre derrière</div>
+ <div class="stk" id="sSave" style="left:600px;top:1110px;transform:rotate(4deg);font-size:48px;background:#FF5A5A;color:#fff;border:6px solid #1B1B1B">à enregistrer</div>
+ <div class="stk" id="sFo" style="left:640px;top:600px;transform:rotate(5deg);font-size:64px;background:#FF5A5A">ça force !</div>
+</div>
+</div>
+<script>
+(function(){
+var D=23.9,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function plate(sel,times){gsap.set(sel,{xPercent:-50,opacity:0,scale:.6});tl.to(sel,{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},times[0]-.05);HK.words(tl,sel,times.map(function(t){return t-.03}));}
+function cam(s,x,y,t,d,e){tl.to("#cam",{scale:s,x:x,y:y,duration:d,ease:e||"none"},t);}
+var svg=document.getElementById("stage");
+/* texture des murs */
+(function(){var g=document.getElementById("mB");
+  [750,945].forEach(function(y){HK.el(g,"path",{d:"M300 "+y+" L560 "+y,stroke:"#F0D9C4","stroke-width":12});});
+  [560,755,950].forEach(function(y0){for(var r=0;r<2;r++)for(var c=0;c<3;c++)HK.el(g,"rect",{x:322+c*80,y:y0+40+r*80,width:52,height:52,rx:8,fill:"#5A2A1C"});});
+  var gc=document.getElementById("mC"),s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}
+  for(var i=0;i<60;i++)HK.el(gc,"circle",{cx:310+rnd()*240,cy:570+rnd()*560,r:5+rnd()*9,fill:rnd()>.5?"#7d7d7d":"#c8c8c8"});
+})();
+/* poussière qui tombe du trou */
+function dust(col,t){
+  tl.set("#pile",{attr:{fill:col}},t);
+  for(var i=0;i<8;i++){var c=HK.el(svg,"circle",{cx:570,cy:845,r:8+(i%3)*4,fill:col,stroke:"#1B1B1B","stroke-width":4,opacity:0});
+    tl.fromTo(c,{x:0,y:0,opacity:1},{x:20+i*14,y:270,opacity:1,duration:.45,ease:"power2.in",immediateRender:false},t+i*.06);
+    tl.to(c,{opacity:0,duration:.1},t+i*.06+.45);}
+  tl.fromTo("#pile",{opacity:1,scaleY:0,svgOrigin:"645 1140"},{opacity:1,scaleY:1,svgOrigin:"645 1140",duration:.5,ease:"power2.out",immediateRender:false},t+.3);}
+function drill(t,d,hard){
+  tl.set(["#dr","#bz"],{x:600,y:840},t);
+  tl.fromTo("#dr",{opacity:0,x:760},{opacity:1,x:600,duration:.2,ease:"power2.out",immediateRender:false},t);
+  tl.to(["#dr","#bz"],{x:560,duration:d,ease:"none"},t+.2);
+  tl.to("#bz",{opacity:1,duration:.05},t+.2);
+  tl.fromTo("#dr",{rotation:-2,svgOrigin:"560 840"},{rotation:2,svgOrigin:"560 840",duration:hard?.03:.05,repeat:Math.round(d/(hard?.03:.05)),yoyo:true,ease:"none",immediateRender:false},t+.2);
+  tl.to(["#dr","#bz"],{opacity:0,x:760,duration:.25,ease:"power2.in"},t+.2+d);}
+function cover(t){tl.set("#mys",{scaleX:1,svgOrigin:"296 850"},t);tl.fromTo("#mys",{opacity:0},{opacity:1,duration:.15,immediateRender:false},t);}
+function reveal(t){tl.to("#mys",{scaleX:0,svgOrigin:"296 850",duration:.35,ease:"power3.inOut"},t);}
+function plug(sel,t){tl.fromTo(sel,{opacity:0,x:140},{opacity:1,x:0,duration:.35,ease:"back.out(1.6)",immediateRender:false},t);}
+/* ligne du tableau : la puce poussière, la flèche, la cheville */
+function row(i,tDot,tCv){HK.stk(tl,"#d"+i,tDot);HK.stk(tl,"#a"+i,tDot+.15);HK.stk(tl,"#v"+i,tCv);}
+
+/* état initial */
+
+gsap.set(".sw",{opacity:0});gsap.set(["#nx"],{opacity:0,y:40});
+gsap.set("#hk",{rotation:3,svgOrigin:"572 975"});gsap.set("#vd",{opacity:0});tl.to("#vd",{opacity:1,duration:.3},8.9);
+
+/* ---------- caméra (origine 540 960) ---------- */
+gsap.set("#cam",{scale:1.7,x:-306,y:142});gsap.set("#pn",{y:780});
+cam(1.8,-324,148,0,1.65);
+cam(1.7,-34,227,1.65,.35,"power3.inOut");
+cam(1.78,-36,236,2.0,5.4);
+cam(1.25,25,-22,7.4,.4,"power3.inOut");tl.to("#pn",{y:0,duration:.4,ease:"power3.out"},7.25);
+cam(1.32,26,-30,7.9,1.6);
+cam(1.6,96,-68,9.55,.4,"power3.inOut");            // la cheville s'ouvre derrière
+cam(1.66,100,-72,9.95,1.75);
+cam(1.25,25,-22,11.7,.35,"power3.inOut");
+cam(1.32,26,-30,12.05,1.4);
+cam(1.5,90,-80,13.45,.35,"power3.inOut");          // cheville longue
+cam(1.55,92,-82,13.8,.9);
+cam(1.25,25,-22,14.7,.35,"power3.inOut");
+cam(1.34,26,-34,15.05,2.3);
+cam(1.5,15,-80,17.35,.35,"power3.inOut");          // cheville classique
+cam(1.56,14,-84,17.7,1.2);
+
+/* ---------- 0 – 1,7 : même cheville partout ? (l'équerre s'arrache) ---------- */
+gsap.set("#t1",{xPercent:-50});HK.hookLive(tl,"#t1");
+tl.to("#hk",{rotation:11,svgOrigin:"572 975",duration:1.3,ease:"power2.in"},0);
+tl.to("#cop",{x:70,duration:1.3,ease:"power2.in"},0);
+dust("#fff",.35);
+HK.stamp(tl,"#sLa",.45);HK.shake(tl,"#shk",.5,12,4);
+tl.to("#hk",{rotation:70,y:500,opacity:0,svgOrigin:"572 975",duration:.4,ease:"power2.in"},1.35);
+HK.out(tl,["#t1","#sLa"],1.55);tl.to("#pile",{opacity:0,duration:.2},1.6);
+
+/* ---------- 1,8 – 3,5 : regarde la poussière du 1er trou ---------- */
+cover(1.72);
+plate("#t2",[1.8,2.25,2.75]);
+drill(2.0,.6);
+dust("#D8CFC2",2.35);
+HK.stk(tl,"#sQ",2.8);tl.to("#sQ",{rotation:-8,duration:.2,yoyo:true,repeat:2},3.05);
+HK.out(tl,["#t2","#sQ"],3.55);tl.to("#pile",{opacity:0,duration:.2},3.55);
+
+/* ---------- 3,8 – 7,4 : ton mur ? placo, brique ou béton ? réponds en 1 mot ---------- */
+tl.to("#vp",{opacity:.25,duration:.3},3.6);
+plate("#t3",[3.8,4.05]);
+tl.set(".sw",{opacity:0,scale:.3},3.9);
+tl.to("#sw1",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},4.45);
+tl.to("#sw2",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},4.95);
+tl.to("#sw3",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},5.5);
+HK.out(tl,"#t3",6.3);
+plate("#t4",[6.48,6.85]);
+HK.stk(tl,"#sCom",6.7);tl.to("#sCom",{y:-14,duration:.16,yoyo:true,repeat:3,ease:"sine.inOut"},6.95);
+tl.to(["#sw1","#sw2","#sw3"],{y:-16,duration:.13,stagger:.1,yoyo:true,repeat:1},6.75);
+HK.out(tl,["#t4","#sCom"],7.4);
+/* les 3 cartes deviennent la 1re colonne du tableau (objet-pont) */
+[["#sw1",10],["#sw2",345],["#sw3",680]].forEach(function(a,i){var t=7.35+i*.06;tl.to(a[0],{x:150-(a[1]+145),y:445+i*112,scale:.45,opacity:0,duration:.45,ease:"power3.inOut"},t);tl.fromTo("#c"+(i+1),{opacity:0,scale:.6},{opacity:1,scale:1,duration:.25,ease:"back.out(2)",immediateRender:false},t+.3);});
+tl.to("#vp",{opacity:1,duration:.3},7.4);
+
+/* ---------- 7,7 – 11,6 : poussière blanche = placo, cheville métallique qui s'ouvre ---------- */
+cover(7.45);
+plate("#t5",[7.73,8.0]);
+drill(7.6,.5);dust("#fff",7.95);
+row(1,8.35,10.6);
+HK.out(tl,"#t5",8.6);
+plate("#t5b",[8.69,8.95]);
+reveal(8.85);
+HK.out(tl,"#t5b",9.5);
+plate("#t6",[9.61,10.0,10.6]);
+tl.set("#hole",{opacity:1},9.55);
+plug("#cP",9.7);
+tl.fromTo("#cPa",{scaleY:.12,svgOrigin:"485 840"},{scaleY:1,svgOrigin:"485 840",duration:.45,ease:"back.out(2)",immediateRender:false},10.55);
+HK.stk(tl,"#sOp",10.65);
+HK.stk(tl,"#sSave",11.3);tl.to("#sSave",{scale:1.12,duration:.15,yoyo:true,repeat:3},11.6);
+HK.out(tl,["#t6","#sOp"],11.6);
+tl.to(["#cP","#pile","#hole"],{opacity:0,duration:.2},11.55);
+
+/* ---------- 11,8 – 14,6 : poussière rouge = brique, cheville longue ---------- */
+cover(11.6);tl.set("#mP",{opacity:0},11.75);tl.set("#mB",{opacity:1},11.75);
+plate("#t7",[11.81,12.15]);
+drill(11.7,.45);dust("#E0603A",12.0);
+row(2,12.4,13.95);
+HK.out(tl,"#t7",12.65);
+plate("#t7b",[12.75,13.0]);
+reveal(12.9);
+HK.out(tl,"#t7b",13.42);
+plate("#t8",[13.51,13.95]);
+tl.set("#hole",{attr:{x:400,width:160},opacity:1},13.4);
+plug("#cB",13.55);
+HK.out(tl,"#t8",14.6);
+tl.to(["#cB","#pile","#hole"],{opacity:0,duration:.2},14.55);
+
+/* ---------- 14,8 – 18,6 : poussière grise, ça force = béton, cheville classique ---------- */
+cover(14.6);tl.set("#mB",{opacity:0},14.75);tl.set("#mC",{opacity:1},14.75);
+plate("#t9",[14.78,15.15]);
+drill(14.65,1.15,true);dust("#8C8C8C",15.0);
+HK.stk(tl,"#sFo",15.69);HK.shake(tl,"#shk",15.75,10,6);
+row(3,15.4,17.85);
+HK.out(tl,["#t9"],16.4);
+plate("#t9b",[16.5,16.62]);
+reveal(16.55);
+HK.out(tl,["#t9b","#sFo"],17.25);
+plate("#t10",[17.39,17.85]);
+tl.set("#hole",{attr:{x:490,width:70},opacity:1},17.3);
+plug("#cC",17.45);
+HK.out(tl,"#t10",18.65);
+
+/* ---------- 18,8 – 23,9 : enregistre avant le magasin + envoie ça ---------- */
+tl.to(["#vp","#pn"],{opacity:0,duration:.4,ease:"power2.in"},18.7);
+tl.to("#sSave",{y:-470,duration:.5,ease:"power3.inOut"},18.75);
+tl.to("#tb",{y:-430,scale:1.04,transformOrigin:"50% 0%",duration:.55,ease:"power3.inOut"},18.8);
+tl.to("#tb",{scale:1.08,duration:4.5,ease:"none"},19.35);
+plate("#t11",[18.81,19.4]);
+tl.to(["#v1","#v2","#v3"],{scale:1.08,duration:.14,stagger:.3,yoyo:true,repeat:1},19.5);
+HK.out(tl,["#t11"],20.55);
+plate("#t12",[20.71,21.1,21.6,22.25]);
+tl.to("#nx",{opacity:1,y:0,duration:.35,ease:"back.out(2)"},21.2);
+tl.to("#t12 .box",{scale:1.06,duration:.15,yoyo:true,repeat:3},22.7);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
+
