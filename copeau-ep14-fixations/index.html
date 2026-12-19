@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/hook-lib.js"></script>
+<link rel="stylesheet" href="assets/hook.css" />
+<!-- Copeau & le bois, épisode 14 : « Comment cacher les fixations de ton étagère ? ». Style pop, aucun être vivant.
+     Modèle de l'ép. 9 (patterns/MODELE-EP9.md) + une seule variable testée : l'accroche « acte étrange d'abord »
+     (patterns/VIRAL-SHORTS.md), avec une relance au milieu (« le plus malin », 17 s = 65 % du film).
+     Objets générés sur Higgsfield (nano_banana_3, fond transparent) : assets/props/*.png.
+     Temps = voix (assets/audio/voix.wav, Nicolas Narrator, vitesse naturelle, 25,7 s).
+     Faits : support à tiges qui rentrent dans deux trous percés dans la tranche ; plaque à encoche en trou de serrure
+     qui s'accroche sur une tête de vis laissée dépassante ; tasseau coupé en biais en deux parties qui s'emboîtent
+     (« french cleat »). Aucun chiffre. -->
+<style>
+.pl{line-height:1.16;left:540px;right:auto;width:max-content;max-width:980px;padding:18px 34px;font-size:84px;background:#FFF4E0;border:8px solid #1B1B1B;border-radius:24px;box-shadow:10px 10px 0 #1B1B1B}
+#vp{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#bgx{position:absolute;left:-2000px;top:-2000px;width:5080px;height:5920px;background:#FFD23F;opacity:0}
+.pr{position:absolute;display:block}
+#pn{position:absolute;left:-20px;top:1170px;width:1120px;height:800px;background:#FFF4E0 radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px) 0 0/44px 44px;border-top:10px solid #1B1B1B}
+#tb{position:absolute;left:50px;top:1200px;width:980px;height:360px;font-family:"I";color:#1B1B1B}
+.sw{position:absolute;border:7px solid #1B1B1B;border-radius:18px;box-shadow:8px 8px 0 #1B1B1B;font:900 46px/1 "I";text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;background:#FFF4E0}
+.sw img{position:absolute;width:250px;height:250px;left:13px;top:10px}
+.sw span{position:relative;background:#1B1B1B;color:#FFD23F;padding:6px 12px;border-radius:10px;margin-top:200px}
+.cw{position:absolute;border:7px solid #1B1B1B;border-radius:18px;box-shadow:8px 8px 0 #1B1B1B;font:900 44px/86px "I";text-transform:uppercase;text-align:center;background:#1B1B1B;color:#FFD23F;white-space:nowrap}
+.ar{position:absolute;left:330px;font:900 64px/1 "I"}
+.cv{position:absolute;left:410px;width:560px;height:100px;background:#FFF4E0;border:7px solid #1B1B1B;border-radius:18px;font:900 46px/86px "I";text-transform:uppercase;text-align:center;box-shadow:8px 8px 0 #1B1B1B;white-space:nowrap}
+#nx{position:absolute;left:0;right:0;top:372px;display:flex;align-items:center;gap:20px;font:800 38px/1.2 "I";padding-top:20px;border-top:6px dashed #1B1B1B}
+#nx img{width:84px;height:84px;border-radius:14px;flex:none;background:#fff;border:4px solid #1B1B1B}
+#nx b{display:block;color:#FF5A5A;font-weight:900}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.8" data-width="1080" data-height="1920">
+ <audio id="mix" data-start="0" data-duration="26.8" data-track-index="11" src="assets/audio/mix.wav" data-volume="1"></audio>
+ <div id="shk">
+ <div class="bg"><div class="dots"></div></div>
+ <div id="vp"><div id="cam">
+  <div class="bg"><div class="dots"></div></div>
+  <div id="bgx"></div>
+  <svg id="stage" viewBox="0 0 1080 1920">
+   <rect id="wr" x="-900" y="330" width="2880" height="810" fill="#F3E6CF"/>
+   <rect x="-900" y="1140" width="2880" height="900" fill="#F2DDB8"/>
+   <path d="M-900 1140 L1980 1140" stroke="#1B1B1B" stroke-width="12"/>
+   <!-- la tranche arrière de l'étagère (vue de dos) -->
+   <g id="ed" opacity="0">
+    <rect x="270" y="752" width="540" height="100" rx="10" fill="#1B1B1B"/>
+    <rect x="262" y="744" width="540" height="100" rx="10" fill="#C98B52" stroke="#1B1B1B" stroke-width="8"/>
+    <path d="M285 772 C380 762 460 784 560 770 S720 766 780 776" fill="none" stroke="#9A6334" stroke-width="7" stroke-linecap="round"/>
+    <path d="M285 818 C400 808 470 828 580 816 S730 812 780 822" fill="none" stroke="#9A6334" stroke-width="7" stroke-linecap="round"/>
+    <g id="eh1" opacity="0"><circle cx="400" cy="794" r="24" fill="#2C2420" stroke="#1B1B1B" stroke-width="6"/></g>
+    <g id="eh2" opacity="0"><circle cx="664" cy="794" r="24" fill="#2C2420" stroke="#1B1B1B" stroke-width="6"/></g>
+   </g>
+   <g id="ed3" opacity="0">
+    <rect x="270" y="752" width="540" height="100" rx="10" fill="#1B1B1B"/>
+    <rect x="262" y="744" width="540" height="100" rx="10" fill="#C98B52" stroke="#1B1B1B" stroke-width="8"/>
+    <path d="M285 772 C380 762 460 784 560 770 S720 766 780 776" fill="none" stroke="#9A6334" stroke-width="7" stroke-linecap="round"/>
+    <path d="M285 818 C400 808 470 828 580 816 S730 812 780 822" fill="none" stroke="#9A6334" stroke-width="7" stroke-linecap="round"/>
+   </g>
+   <circle id="rr1" cx="400" cy="794" r="50" fill="none" stroke="#FF5A5A" stroke-width="10" opacity="0"/>
+   <circle id="rr2" cx="664" cy="794" r="50" fill="none" stroke="#FF5A5A" stroke-width="10" opacity="0"/>
+  </svg>
+  <img class="pr" id="ti" src="assets/props/tiges.png" style="left:150px;top:520px;width:600px;height:600px" alt=""/>
+  <img class="pr" id="vs" src="assets/props/vis.png" style="left:330px;top:640px;width:320px;height:320px" alt=""/>
+  <img class="pr" id="se" src="assets/props/serrure.png" style="left:310px;top:560px;width:460px;height:460px" alt=""/>
+  <img class="pr" id="tB" src="assets/props/tasseau-b.png" style="left:250px;top:510px;width:580px;height:580px;clip-path:polygon(0 68%,100% 33.5%,100% 100%,0 100%)" alt=""/>
+  <img class="pr" id="tA" src="assets/props/tasseau.png" style="left:250px;top:510px;width:580px;height:580px;clip-path:polygon(0 0,100% 0,100% 33.5%,0 68%)" alt=""/>
+  <img class="pr" id="pl" src="assets/props/planche.png" style="left:200px;top:460px;width:680px;height:680px" alt=""/>
+  <img class="pr" id="eq" src="assets/props/equerre.png" style="left:420px;top:780px;width:300px;height:300px" alt=""/>
+  <svg id="ov" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible">
+   <g id="xx" opacity="0" stroke="#FF5A5A" stroke-width="26" stroke-linecap="round"><path d="M450 820 L690 1050 M690 820 L450 1050"/></g>
+   <path id="ok" d="M760 600 l30 30 l60 -70" fill="none" stroke="#16A34A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+  </svg>
+ </div></div>
+
+ <div id="pn"></div>
+ <div id="tb">
+  <div class="sw" id="sw1" style="left:10px;top:-560px;width:290px;height:330px"><img src="assets/props/tiges.png" alt=""/><span>2&nbsp;trous</span></div>
+  <div class="cw" id="c1" style="left:0;top:0;width:300px;height:100px">deux trous</div>
+  <div class="sw" id="sw2" style="left:345px;top:-560px;width:290px;height:330px"><img src="assets/props/serrure.png" alt=""/><span>encoche</span></div>
+  <div class="cw" id="c2" style="left:0;top:112px;width:300px;height:100px">encoche</div>
+  <div class="sw" id="sw3" style="left:680px;top:-560px;width:290px;height:330px"><img src="assets/props/planche.png" alt=""/><span>rien</span></div>
+  <div class="cw" id="c3" style="left:0;top:224px;width:300px;height:100px">rien</div>
+  <div class="ar" id="a1" style="top:18px">→</div><div class="cv" id="v1" style="top:0">tiges cachées</div>
+  <div class="ar" id="a2" style="top:130px">→</div><div class="cv" id="v2" style="top:112px">vis qui dépasse</div>
+  <div class="ar" id="a3" style="top:242px">→</div><div class="cv" id="v3" style="top:224px">tasseau en biais</div>
+  <div id="nx"><img src="assets/img/logo.png" alt=""/><div><b>Épisode 15</b>Pourquoi ton étagère finit par pencher&nbsp;?</div></div>
+ </div>
+
+ <div class="h pl" id="t1" style="top:210px;font-size:96px"><span>elle&nbsp;tient</span><span class="box">sans&nbsp;rien&nbsp;?</span></div>
+ <div class="h pl" id="t2" style="top:230px"><span>le&nbsp;secret</span><span class="box">est&nbsp;au&nbsp;dos</span></div>
+ <div class="h pl" id="t3" style="top:220px;font-size:74px"><span>deux&nbsp;trous,</span><span>une&nbsp;encoche</span><span class="box">ou&nbsp;rien&nbsp;?</span></div>
+ <div class="h pl" id="t4" style="top:230px"><span>deux&nbsp;trous</span><span class="box">dans&nbsp;la&nbsp;tranche</span></div>
+ <div class="h pl" id="t5" style="top:230px"><span>des&nbsp;tiges</span><span class="box">cachées</span></div>
+ <div class="h pl" id="t5b" style="top:230px;font-size:78px"><span>elles&nbsp;rentrent</span><span class="box">dans&nbsp;le&nbsp;bois</span></div>
+ <div class="h pl" id="t6" style="top:230px"><span>une&nbsp;encoche</span><span class="box">en&nbsp;serrure</span></div>
+ <div class="h pl" id="t7" style="top:230px"><span>une&nbsp;vis</span><span class="box">dépasse</span></div>
+ <div class="h pl" id="t7b" style="top:230px;font-size:80px"><span>elle&nbsp;s'accroche</span><span class="box">dessus</span></div>
+ <div class="h pl" id="t8" style="top:230px"><span>rien</span><span class="box">du&nbsp;tout&nbsp;?</span></div>
+ <div class="h pl" id="t10" style="top:230px;font-size:80px"><span>un&nbsp;tasseau</span><span class="box">coupé&nbsp;en&nbsp;biais</span></div>
+ <div class="h pl" id="t11" style="top:230px;font-size:80px"><span>les&nbsp;pentes</span><span class="box">s'emboîtent</span></div>
+ <div class="h pl" id="t12" style="top:200px;font-size:80px"><span>enregistre</span><span class="box">avant&nbsp;de&nbsp;percer</span></div>
+ <div class="h pl" id="t13" style="top:190px;font-size:66px"><span>envoie&nbsp;ça</span><span>à&nbsp;celui&nbsp;qui&nbsp;a</span><span class="box">encore&nbsp;ses</span><span class="box">équerres</span></div>
+
+ <div class="stk" id="sQ" style="transform:rotate(5deg);font-size:120px;padding:4px 40px;background:#FFD23F;color:#1B1B1B;border:6px solid #1B1B1B">?</div>
+ <div class="stk" id="sIn" style="transform:rotate(-5deg);font-size:50px;background:#4ADE80;color:#1B1B1B">invisible</div>
+ <div class="stk" id="sSave" style="transform:rotate(4deg);font-size:48px;background:#FF5A5A;color:#fff;border:6px solid #1B1B1B">à enregistrer</div>
+ <div class="stk" id="sCl" style="transform:rotate(-4deg);font-size:56px;background:#4ADE80;color:#1B1B1B">clac !</div>
+ <div class="stamp" id="sMa" style="transform:rotate(-6deg)">le plus malin</div>
+ <div class="stk" id="sEm" style="transform:rotate(4deg);font-size:56px;background:#4ADE80;color:#1B1B1B">ça tient !</div>
+</div>
+</div>
+<script>
+(function(){
+var D=26.8,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function plate(sel,times){gsap.set(sel,{xPercent:-50,opacity:0,scale:.6});tl.to(sel,{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},times[0]-.05);HK.words(tl,sel,times.map(function(t){return t-.03}));}
+function cv(s,Px,Py,Sx,Sy){return {scale:s,x:Sx-540-s*(Px-540),y:Sy-960-s*(Py-960)};}
+function cam(v,t,d,e){tl.to("#cam",{scale:v.scale,x:v.x,y:v.y,duration:d,ease:e||"none"},t);}
+function pin(sel,v,Px,Py,dx,dy){var sx=540+v.x+v.scale*(Px-540),sy=960+v.y+v.scale*(Py-960);gsap.set(sel,{left:(sx+(dx||0))+"px",top:(sy+(dy||0))+"px"});}
+function pop(sel,t,d){tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:d||.35,ease:"back.out(2.2)",immediateRender:false},t);}
+function gone(sel,t){tl.to(sel,{opacity:0,scale:.6,duration:.2,ease:"power2.in"},t);}
+function row(i,tDot,tCv){HK.stk(tl,"#a"+i,tDot);HK.stk(tl,"#v"+i,tCv);}
+
+gsap.set([".sw",".cw"],{opacity:0});gsap.set(["#nx"],{opacity:0,y:40});
+gsap.set(["#ti","#vs","#se","#tA","#tB"],{opacity:0});
+
+/* ---------- caméra : toujours en mouvement, un seul sens par plan ---------- */
+var H0=cv(1.15,540,830,540,900),H1=cv(1.32,540,830,540,900),
+    Q0=cv(1.2,540,800,540,860),Q1=cv(1.32,540,800,540,860),
+    W0=cv(.95,540,800,540,760),W1=cv(1.02,540,800,540,760),
+    A0=cv(1.15,520,810,540,820),A1=cv(1.3,520,810,540,820),
+    S0=cv(1.15,540,790,540,820),S1=cv(1.3,540,790,540,820),
+    T0=cv(1.25,540,800,540,820),T1=cv(1.42,540,800,540,820),
+    E0=cv(1.0,540,800,540,720);
+gsap.set("#cam",H0);gsap.set("#pn",{y:780});
+cam(H1,0,3.0);
+cam(Q0,3.0,.3,"power3.inOut");cam(Q1,3.3,1.3);
+cam(W0,4.6,.4,"power3.inOut");tl.to("#pn",{y:0,duration:.4,ease:"power3.out"},4.55);
+cam(W1,5.0,2.75);
+cam(A0,7.75,.35,"power3.inOut");cam(A1,8.1,3.5);              // cas 1 : les tiges
+cam(S0,11.6,.35,"power3.inOut");cam(S1,11.95,4.1);             // cas 2 : la serrure
+cam(T0,16.05,.3,"power3.inOut");cam(T1,16.35,.8);
+cam(cv(1.6,540,800,540,820),17.1,.18,"power4.out");          // la relance : zoom franc
+cam(cv(1.7,540,800,540,820),17.28,1.3);
+cam(T0,18.6,.35,"power3.inOut");cam(T1,18.95,2.5);            // cas 3 : le tasseau
+
+pin("#sQ",Q1,560,700,60,-60);pin("#sIn",A1,560,820,-300,190);pin("#sSave",A1,560,820,40,260);
+pin("#sCl",S1,560,700,120,-200);pin("#sMa",cv(1.7,540,800,540,820),540,800,-330,-330);pin("#sEm",T1,560,800,80,-260);
+
+/* ---------- 0 – 3,0 : elle tient sans rien ? (l'étagère flotte, l'équerre est barrée puis tombe) ---------- */
+gsap.set("#t1",{xPercent:-50});HK.hookLive(tl,"#t1");
+tl.fromTo("#pl",{y:-10},{y:10,duration:.75,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false},0);
+pop("#eq",1.55,.3);
+tl.to("#xx",{opacity:1,duration:.05},2.2);tl.fromTo("#xx",{scale:2,svgOrigin:"570 935"},{scale:1,svgOrigin:"570 935",duration:.18,ease:"power4.in",immediateRender:false},2.2);
+HK.shake(tl,"#shk",2.38,12,4);
+tl.to(["#eq","#xx"],{y:700,rotation:40,transformOrigin:"50% 50%",duration:.55,ease:"power2.in"},2.6);
+HK.out(tl,"#t1",2.95);
+
+/* ---------- 3,0 – 4,5 : le secret est au dos (l'étagère se retourne) ---------- */
+plate("#t2",[3.15,3.96]);
+tl.to("#pl",{scaleY:0,duration:.25,ease:"power2.in"},3.6);
+tl.fromTo("#ed",{opacity:1,scaleY:0,svgOrigin:"540 794"},{opacity:1,scaleY:1,svgOrigin:"540 794",duration:.25,ease:"back.out(2)",immediateRender:false},3.85);
+HK.stk(tl,"#sQ",4.0);tl.to("#sQ",{rotation:-8,duration:.15,yoyo:true,repeat:1},4.25);
+HK.out(tl,["#t2","#sQ"],4.45);
+
+/* ---------- 4,5 – 7,7 : deux trous, une encoche ou rien ? (3 cartes → 1re colonne du tableau) ---------- */
+tl.to("#vp",{opacity:.25,duration:.3},4.45);
+plate("#t3",[4.5,6.24,7.0]);
+tl.set(".sw",{opacity:0,scale:.3},4.5);
+tl.to("#sw1",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},5.57);
+tl.to("#sw2",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},6.44);
+tl.to("#sw3",{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},7.12);
+HK.out(tl,"#t3",7.5);
+[["#sw1",10],["#sw2",345],["#sw3",680]].forEach(function(a,i){var t=7.45+i*.06;tl.to(a[0],{x:150-(a[1]+145),y:445+i*112,scale:.45,opacity:0,duration:.45,ease:"power3.inOut"},t);tl.fromTo("#c"+(i+1),{opacity:0,scale:.6},{opacity:1,scale:1,duration:.25,ease:"back.out(2)",immediateRender:false},t+.3);});
+tl.to("#vp",{opacity:1,duration:.3},7.5);
+
+/* ---------- 7,84 – 11,6 : deux trous dans la tranche → des tiges cachées qui rentrent dans le bois ---------- */
+plate("#t4",[7.84,8.4]);
+pop("#eh1",8.0,.25);pop("#eh2",8.4,.25);
+tl.to(["#rr1","#rr2"],{opacity:1,duration:.1},8.7);tl.to(["#rr1","#rr2"],{scale:1.15,transformOrigin:"50% 50%",duration:.14,yoyo:true,repeat:3},8.8);
+row(1,8.1,9.6);
+HK.out(tl,"#t4",9.05);tl.to(["#rr1","#rr2"],{opacity:0,duration:.15},9.05);
+plate("#t5",[9.15,9.6]);
+tl.to("#ed",{y:-260,opacity:0,duration:.3,ease:"power2.in"},9.1);
+tl.set("#pl",{scaleY:1,x:700,y:20,opacity:0},9.1);tl.set("#pl",{opacity:1},10.44);
+tl.fromTo("#ti",{opacity:0,x:-200,scale:.6},{opacity:1,x:-60,scale:1,duration:.4,ease:"back.out(1.6)",immediateRender:false},9.2);
+HK.out(tl,"#t5",10.25);
+plate("#t5b",[10.35,10.85]);
+tl.to("#pl",{x:150,duration:.6,ease:"power3.out"},10.45);
+HK.shake(tl,"#shk",11.05,6,3);
+HK.stk(tl,"#sIn",11.05);
+HK.stk(tl,"#sSave",11.3);tl.to("#sSave",{scale:1.12,duration:.15,yoyo:true,repeat:1},11.55);
+HK.out(tl,["#t5b","#sIn","#sSave"],11.6);
+
+/* ---------- 11,68 – 16,1 : une encoche en serrure → une vis dépasse → l'étagère s'accroche dessus ---------- */
+tl.to(["#pl","#ti"],{opacity:0,duration:.2},11.6);
+plate("#t6",[11.68,12.2]);
+pop("#se",11.75,.4);tl.to("#se",{rotation:8,duration:.25,yoyo:true,repeat:1,ease:"sine.inOut"},12.25);
+row(2,12.1,13.5);
+HK.out(tl,"#t6",12.9);
+tl.to("#se",{y:-190,scale:.7,duration:.35,ease:"power3.inOut"},12.9);
+plate("#t7",[12.99,13.44]);
+tl.fromTo("#vs",{opacity:0,scale:.3,rotation:-300},{opacity:1,scale:1,rotation:0,duration:.8,ease:"power3.out",immediateRender:false},13.1);
+tl.to("#vs",{x:-12,y:-12,duration:.3,ease:"sine.inOut"},14.0);
+HK.out(tl,"#t7",14.36);
+plate("#t7b",[14.48,15.48]);
+tl.to("#se",{y:-140,x:-30,scale:.75,duration:.55,ease:"power2.inOut"},14.5);
+tl.to("#se",{y:-110,duration:.12,ease:"power4.in"},15.3);
+HK.shake(tl,"#shk",15.42,10,4);HK.stk(tl,"#sCl",15.42);
+tl.to("#ok",{opacity:1,duration:.1},15.6);tl.fromTo("#ok",{scale:.3,svgOrigin:"800 600"},{scale:1,svgOrigin:"800 600",duration:.3,ease:"back.out(3)",immediateRender:false},15.6);
+HK.out(tl,["#t7b","#sCl"],16.0);tl.to(["#se","#vs","#ok"],{opacity:0,duration:.2},16.0);
+
+/* ---------- 16,1 – 21,45 : rien du tout ? → la relance → un tasseau coupé en biais qui s'emboîte ---------- */
+plate("#t8",[16.12,16.48]);
+tl.set(["#eh1","#eh2"],{opacity:0},16.0);
+tl.fromTo("#ed3",{opacity:0,scale:.3,svgOrigin:"540 794"},{opacity:1,scale:1,svgOrigin:"540 794",duration:.3,ease:"back.out(2)",immediateRender:false},16.15);
+row(3,16.5,19.3);
+HK.out(tl,"#t8",17.0);
+tl.to("#wr",{attr:{fill:"#FFD23F"},duration:.08},17.09);tl.to("#wr",{attr:{fill:"#F3E6CF"},duration:.9,ease:"power2.out"},17.4);
+HK.stamp(tl,"#sMa",17.09);HK.shake(tl,"#shk",17.25,16,5);
+tl.to("#sMa",{scale:1.08,duration:.16,yoyo:true,repeat:3},17.6);
+HK.out(tl,"#sMa",18.5);
+tl.to("#ed3",{opacity:0,scale:.5,svgOrigin:"540 794",duration:.2},18.45);
+plate("#t10",[18.64,19.28]);
+tl.fromTo("#tB",{opacity:0,y:180},{opacity:1,y:0,duration:.4,ease:"back.out(1.6)",immediateRender:false},18.7);
+tl.fromTo("#tA",{opacity:0,y:-260},{opacity:1,y:-120,duration:.4,ease:"back.out(1.6)",immediateRender:false},18.95);
+tl.to("#tA",{rotation:-3,transformOrigin:"50% 50%",duration:.25,yoyo:true,repeat:1},19.45);
+HK.out(tl,"#t10",19.98);
+plate("#t11",[20.08,20.64]);
+tl.to("#tA",{y:10,duration:.5,ease:"power4.in"},20.15);
+HK.shake(tl,"#shk",20.66,12,4);HK.stk(tl,"#sEm",20.7);
+tl.to("#ok",{opacity:1,y:0,duration:.1},20.8);tl.fromTo("#ok",{scale:.3,svgOrigin:"800 600"},{scale:1,svgOrigin:"800 600",duration:.3,ease:"back.out(3)",immediateRender:false},20.8);
+
+/* ---------- 21,45 – 26,8 : enregistre avant de percer + envoie ça ---------- */
+tl.to(["#vp","#pn"],{opacity:0,duration:.4,ease:"power2.in"},21.45);
+HK.out(tl,["#t11","#sEm"],21.35);
+tl.to("#tb",{y:-430,scale:1.04,transformOrigin:"50% 0%",duration:.55,ease:"power3.inOut"},21.5);
+tl.to("#tb",{scale:1.1,duration:5.2,ease:"none"},22.1);
+plate("#t12",[21.47,22.08]);
+tl.to(["#v1","#v2","#v3"],{scale:1.08,duration:.14,stagger:.3,yoyo:true,repeat:1},22.3);
+HK.out(tl,["#t12"],22.95);
+plate("#t13",[23.02,23.76,24.16,24.64]);
+tl.to("#nx",{opacity:1,y:0,duration:.35,ease:"back.out(2)"},23.6);
+tl.to("#t13 .box",{scale:1.06,duration:.15,yoyo:true,repeat:3},25.1);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
