@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Copeau & le bois, épisode 2 : « Pourquoi le bois a des nœuds ». Style pop graphique (même charte que l'épisode 1).
+     Copeau : une chute de planche SANS visage, qui s'exprime par ses mouvements. Les nœuds ne sont jamais dessinés sur Copeau.
+     Temps = temps de la voix (timestamps ElevenLabs) + 0,3 s.
+     Faits sourcés : nœud adhérent (branche vivante, cernes reliés au bois du tronc) et nœud non adhérent
+     (branche morte enrobée, peut se détacher) : Northern Woodlands ; Merriam-Webster (« encased knot »). -->
+<style>
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFD23F}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#1B1B1B;background:#FFD23F}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px);background-size:44px 44px}
+#cop{position:absolute;left:540px;top:880px;width:0;height:0}
+#copb{position:absolute;left:-250px;top:-153px;width:500px;height:305px;transform-origin:50% 100%}
+#copb svg{position:absolute;inset:0;overflow:visible}
+.h{position:absolute;left:70px;right:70px;text-align:center;font:900 108px/1.02 "I";letter-spacing:-.02em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .12em}
+.stk{position:absolute;padding:16px 34px;font:900 58px/1 "I";background:#1B1B1B;color:#fff;border-radius:14px;text-transform:uppercase;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap}
+.src{position:absolute;left:330px;right:60px;top:1450px;text-align:center;font:600 27px/1.3 "I";opacity:.8}
+#pl{position:absolute;left:90px;top:610px;width:900px;height:300px;transform-origin:450px 150px}
+#pl svg{position:absolute;inset:0;overflow:visible}
+#ring{position:absolute;left:390px;top:640px;width:300px;height:240px;border:12px solid #1B1B1B;border-radius:50%}
+#br{position:absolute;left:170px;top:470px;width:740px;height:640px;transform-origin:60px 600px}
+#tree{position:absolute;inset:0}
+.ly{position:absolute;top:470px;height:910px;transform-origin:50% 50%}
+#brT{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#saw{position:absolute;left:665px;top:0;width:70px;height:330px}
+#cut{position:absolute;left:697px;top:470px;width:7px;height:910px;background:#fff;transform-origin:50% 0}
+.spark{position:absolute;width:40px;height:40px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.puff{position:absolute;width:70px;height:46px;background:#fff;border:6px solid #1B1B1B;border-radius:50%}
+#endc{position:absolute;inset:0;background:#1B1B1B;clip-path:circle(0px at 540px 1950px);color:#fff}
+#ecop{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em;color:#FFD23F}
+#eep{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 54px/1.2 "I"}
+#ebrand{position:absolute;left:0;right:0;top:1280px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px/1 "I";color:#F5F0E8}
+#ebrand img{width:110px;height:110px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w8" style="background:#1B1B1B"></div>
+  <div class="wipe" id="w9" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w10" style="background:#FF5AA8"><div class="dots"></div></div>
+
+  <!-- B2 : la branche -->
+  <svg id="br" viewBox="0 0 740 640">
+   <path d="M40 610 C150 520 260 420 420 300 C500 240 590 180 690 120" fill="none" stroke="#1B1B1B" stroke-width="70" stroke-linecap="round"/>
+   <path d="M40 610 C150 520 260 420 420 300 C500 240 590 180 690 120" fill="none" stroke="#9A6233" stroke-width="52" stroke-linecap="round"/>
+   <path d="M330 370 C350 280 360 220 340 140" fill="none" stroke="#1B1B1B" stroke-width="34" stroke-linecap="round"/>
+   <path d="M330 370 C350 280 360 220 340 140" fill="none" stroke="#9A6233" stroke-width="20" stroke-linecap="round"/>
+   <g class="lf" stroke="#1B1B1B" stroke-width="7" fill="#2BB673">
+    <path id="lf1" d="M340 140 C290 90 300 30 360 10 C400 60 390 110 340 140Z"/>
+    <path id="lf2" d="M690 120 C650 60 680 10 740 0 C760 60 740 100 690 120Z"/>
+    <path id="lf3" d="M560 200 C540 130 580 90 640 90 C640 150 610 190 560 200Z"/>
+    <path id="lf4" d="M470 260 C420 220 420 160 470 140 C510 180 510 230 470 260Z"/>
+   </g>
+  </svg>
+
+  <!-- B3-B6 : le tronc vu en coupe dans la longueur -->
+  <div id="tree">
+   <div id="lys"></div>
+   <svg id="brT" viewBox="0 0 1080 1920"><g id="brTg">
+    <path d="M540 1090 L960 620 L1010 712 Z" fill="#7A4A22" stroke="#1B1B1B" stroke-width="8" stroke-linejoin="round"/>
+   </g></svg>
+   <div id="lys2"></div>
+   <div id="cut"></div>
+   <svg id="saw" viewBox="0 0 70 330">
+    <rect x="18" y="0" width="34" height="80" rx="10" fill="#FF7B29" stroke="#1B1B1B" stroke-width="7"/>
+    <path d="M10 80 L60 80 L60 330 L52 318 L44 330 L36 318 L28 330 L20 318 L10 330 Z" fill="#E6E6E6" stroke="#1B1B1B" stroke-width="7" stroke-linejoin="round"/>
+   </svg>
+  </div>
+
+  <!-- la planche au nœud (jamais Copeau) -->
+  <div id="pl"><svg viewBox="0 0 900 300" preserveAspectRatio="none">
+   <rect x="12" y="14" width="900" height="300" rx="22" fill="#1B1B1B"/>
+   <rect x="0" y="0" width="900" height="300" rx="22" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+   <path d="M30 50 C200 40 300 60 360 58 C420 56 400 82 450 82 C500 82 480 56 540 58 C600 60 700 40 870 52" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+   <path d="M30 95 C200 90 320 100 370 96 C380 80 520 80 530 96 C580 100 700 90 870 98" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   <path d="M30 205 C200 210 320 200 370 204 C380 220 520 220 530 204 C580 200 700 210 870 202" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   <path d="M30 250 C200 260 300 240 360 242 C420 244 400 218 450 218 C500 218 480 244 540 242 C600 240 700 260 870 248" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+   <g id="hole" opacity="0"><ellipse cx="450" cy="150" rx="82" ry="52" fill="#2C2420" stroke="#1B1B1B" stroke-width="9"/><ellipse cx="458" cy="160" rx="64" ry="36" fill="#1B1B1B"/></g>
+   <g id="knot">
+    <ellipse id="kfill" cx="450" cy="150" rx="80" ry="50" fill="#B06E34"/>
+    <ellipse cx="450" cy="150" rx="58" ry="35" fill="none" stroke="#8A5A2B" stroke-width="6"/>
+    <ellipse cx="450" cy="150" rx="34" ry="19" fill="none" stroke="#8A5A2B" stroke-width="6"/>
+    <ellipse cx="450" cy="150" rx="14" ry="6" fill="#7A4A22"/>
+    <ellipse id="kring" cx="450" cy="150" rx="80" ry="50" fill="none" stroke="#2C1A0C" stroke-width="16" opacity="0"/>
+   </g>
+  </svg></div>
+  <div id="ring"></div>
+  <div id="sparks"></div>
+
+  <!-- Copeau -->
+  <div id="cop"><div id="copb">
+   <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+    <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+    <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+    <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 74 C120 62 170 84 240 72" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 126 C130 116 190 136 270 124" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div></div>
+ </div>
+
+ <!-- textes (hors caméra) -->
+ <div class="h" id="t1" style="top:300px"><span>tu</span><span>vois</span><span>ce</span><span>rond&nbsp;?</span></div>
+ <div class="stk" id="s1" style="left:560px;top:950px;transform:rotate(-4deg)">un nœud</div>
+ <div class="h" id="t2" style="top:300px"><span>et</span><span>un</span><span>nœud…</span></div>
+ <div class="h" id="t2b" style="top:1150px;font-size:120px"><span>c'est</span><span>une</span><span>ancienne</span><span>branche&nbsp;!</span></div>
+ <div class="h" id="t3" style="top:250px;font-size:92px"><span>chaque</span><span>année&nbsp;:</span></div>
+ <div class="h" id="t3b" style="top:352px;font-size:64px"><span>une</span><span>couche</span><span>tout</span><span>autour</span></div>
+ <div class="stk" id="yr" style="left:30px;top:560px;transform:rotate(-5deg);font-size:46px;padding:14px 22px">1 an</div>
+ <div class="h" id="t4" style="top:250px;font-size:84px"><span>les</span><span>branches</span><span>partent</span><span>du</span><span>cœur</span></div>
+ <div class="stk" id="s4" style="left:180px;top:1120px;transform:rotate(3deg);background:#FF7B29;font-size:46px;padding:14px 24px">le cœur</div>
+ <div class="h" id="t5" style="top:270px;font-size:92px"><span>couche</span><span>après</span><span>couche…</span></div>
+ <div class="h" id="t5b" style="top:270px;font-size:92px"><span>le</span><span>tronc</span><span>avale</span></div>
+ <div class="stk" id="s5" style="left:420px;top:870px;transform:rotate(-3deg);background:#fff;color:#1B1B1B;font-size:44px;padding:14px 22px">le pied de la branche</div>
+ <div class="h" id="t6" style="top:250px;font-size:96px"><span>on</span><span>scie</span><span>une</span><span>planche</span></div>
+ <div class="stk" id="s6a" style="left:90px;top:900px;transform:rotate(-4deg);font-size:50px">à travers</div>
+ <div class="stk" id="s6" style="left:300px;top:1030px;transform:rotate(3deg);font-size:66px;background:#FF5AA8">voilà le nœud&nbsp;!</div>
+ <div class="stk" id="s7" style="left:250px;top:450px;transform:rotate(-3deg);background:#2BB673">branche vivante</div>
+ <div class="h" id="t7" style="top:1040px;font-size:92px"><span>le</span><span>nœud</span><span>fait</span><span>corps</span><span>avec</span><span>le</span><span>bois</span></div>
+ <div class="stk" id="s8" style="left:270px;top:450px;transform:rotate(3deg);background:#fff;color:#1B1B1B">branche morte</div>
+ <div class="h" id="t8" style="top:1040px;font-size:92px;color:#fff"><span>il</span><span>est</span><span>juste</span><span>coincé</span><span>dedans…</span></div>
+ <div class="h" id="t8b" style="top:1040px;font-size:92px;color:#FFD23F"><span>et</span><span>un</span><span>jour…</span><span>il</span><span>peut</span><span>tomber.</span></div>
+ <div class="src" id="src">Nœud adhérent (branche vivante) / nœud non adhérent (branche morte) · Sources : Northern Woodlands ; Merriam-Webster (encased knot)</div>
+ <div class="h" id="t9" style="top:290px"><span>bref,</span><span>un</span><span>nœud&nbsp;=</span></div>
+ <div class="h" id="t9b" style="top:1170px;font-size:100px"><span>un</span><span>morceau</span><span>d'histoire</span></div>
+ <div class="stk" id="s9" style="left:390px;top:1400px;transform:rotate(-3deg);font-size:54px">de l'arbre</div>
+ <div class="h" id="t10" style="top:330px"><span>moi,</span><span>j'en</span><span>ai</span><span>pas.</span></div>
+ <div class="stk" id="s10" style="left:380px;top:1110px;transform:rotate(4deg);background:#fff;color:#1B1B1B;font-size:64px">0 nœud</div>
+ <div class="h" id="t10b" style="top:1180px;color:#fff;font-size:120px"><span>mais</span><span>j'ai</span><span>du</span><span>caractère&nbsp;!</span></div>
+
+ <!-- fin -->
+ <div id="endc">
+  <div id="ecop">COPEAU</div>
+  <div id="eep">& le bois · épisode 2<br/><span style="color:#FFD23F">Pourquoi le bois a des nœuds</span></div>
+  <div id="ebrand"><img src="assets/img/logo.png" alt=""/>Étagères Murales</div>
+ </div>
+</div>
+<script>
+(function(){
+var D=36,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" span");
+  gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+function hop(t,h){tl.to(C,{y:"-="+(h||60),duration:.16,ease:"power2.out",yoyo:true,repeat:1},V(t))}
+/* caméra : poussée lente continue, un seul sens */
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:33.4,ease:"none",immediateRender:false},0);
+var C="#cop",B="#copb";
+gsap.set(["#br","#tree","#ring","#src","#saw","#cut"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* couches du tronc : bandes gauche/droite, demi-largeur 20 + 40k */
+var LY=[],cols=["#8A5A2B","#E3A866","#D08F50"];
+function strip(par,x,w,col,side){var d=document.createElement("div");d.className="ly";d.style.left=x+"px";d.style.width=w+"px";d.style.background=col;
+  d.style["border"+side]="6px solid #1B1B1B";d.style.borderTop="6px solid #1B1B1B";d.style.borderBottom="6px solid #1B1B1B";par.appendChild(d);return d}
+var p1=document.getElementById("lys"),p2=document.getElementById("lys2");
+var pith=strip(p1,520,40,cols[0],"Left");pith.style.borderRight="6px solid #1B1B1B";LY.push([pith]);
+for(var k=1;k<=8;k++){var a=20+40*(k-1),b=20+40*k,par=k<=4?p1:p2,col=cols[1+(k%2)];
+  LY.push([strip(par,540-b,40,col,"Left"),strip(par,540+a,40,col,"Right")])}
+LY.forEach(function(g){gsap.set(g,{opacity:0,scaleY:.2})});
+function grow(k,t){tl.to(LY[k],{opacity:1,scaleY:1,duration:.3,ease:"back.out(2)"},V(t));
+  tl.fromTo(LY[k],{scaleX:0},{scaleX:1,duration:.3,ease:"back.out(2)",immediateRender:false},V(t))}
+
+/* B1 : la planche au nœud, Copeau la montre */
+gsap.set("#pl",{x:1200,rotation:8});tl.to("#pl",{x:0,rotation:0,duration:.45,ease:"back.out(1.6)"},0.05);
+gsap.set(C,{x:-260,y:-1500,scale:.65});
+tl.to(C,{y:470,duration:.42,ease:"power3.in"},0.3);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.62,scaleX:1.3,duration:.1,ease:"power2.out",immediateRender:false},0.72);
+tl.to(B,{scaleY:1,scaleX:1,duration:.5,ease:"elastic.out(1.2,.35)"},0.82);
+words("#t1",[0.08,0.2,0.4,0.64]);
+gsap.set("#ring",{scale:2,rotation:-10});tl.to("#ring",{opacity:1,scale:1,rotation:0,duration:.3,ease:"back.out(2)"},V(0.96)-0.05);
+tl.to(C,{rotation:12,duration:.15,yoyo:true,repeat:1,ease:"sine.inOut"},V(1.0));
+tl.to("#pl",{rotation:-2,duration:.12,yoyo:true,repeat:1,ease:"sine.inOut"},V(1.36));
+tl.to("#ring",{scale:1.12,duration:.14,yoyo:true,repeat:1},V(1.8));
+stk("#s1",2.48);hop(2.6,70);
+out(["#t1","#ring"],3.0);tl.to("#s1",{opacity:0,duration:.15},V(3.0));
+/* B2 : on plonge dans le nœud -> une ancienne branche */
+words("#t2",[3.12,3.24,3.36]);
+tl.to("#pl",{scale:4.2,duration:.75,ease:"power3.in"},V(3.1));
+tl.to(C,{x:-340,y:600,scale:.45,duration:.5,ease:"power2.inOut"},V(3.2));
+wipe("#w2",3.95,540,760);
+tl.to("#pl",{opacity:0,duration:.12},V(3.92));
+tl.set("#pl",{scale:1,x:0},V(4.1));
+tl.set("#br",{opacity:1},V(3.95));
+tl.fromTo("#br",{scale:0,rotation:-20},{scale:1,rotation:0,duration:.55,ease:"back.out(1.5)",immediateRender:false},V(3.95));
+["#lf1","#lf2","#lf3","#lf4"].forEach(function(l,i){gsap.set(l,{scale:0,transformOrigin:"50% 100%"});tl.to(l,{scale:1,duration:.25,ease:"back.out(3)"},V(4.4+i*.18))});
+out("#t2",3.95);
+words("#t2b",[4.0,4.24,4.4,4.72]);
+hop(4.75,90);
+tl.to("#br",{rotation:4,duration:.4,yoyo:true,repeat:1,ease:"sine.inOut"},V(5.0));
+out(["#t2b"],5.5);tl.to("#br",{scale:.2,opacity:0,duration:.25,ease:"power2.in"},V(5.45));
+/* B3 : chaque année, une couche en plus */
+wipe("#w3",5.62,230,1100);
+tl.set("#tree",{opacity:1},V(5.5));
+grow(0,5.66);
+words("#t3",[5.667,5.96]);
+words("#t3b",[6.96,7.08,7.76,7.92]);
+var yrs=[6.3,6.85,7.4,7.95];
+stk("#yr",6.3);
+yrs.forEach(function(t,i){grow(i+1,t)});
+var yrEl=document.getElementById("yr"),YT=[[6.3,"1 an"],[6.85,"2 ans"],[7.4,"3 ans"],[7.95,"4 ans"],[12.0,"5 ans"],[12.5,"6 ans"],[13.0,"7 ans"],[13.5,"8 ans"]];
+YT.forEach(function(p){tl.set(yrEl,{textContent:p[1]},V(p[0]))});
+YT.forEach(function(p){tl.fromTo("#yr",{scale:1.25},{scale:1,duration:.2,ease:"back.out(3)",immediateRender:false},V(p[0])+0.02)});
+hop(8.3,50);
+out(["#t3","#t3b"],8.85);
+/* B4 : les branches partent du cœur */
+words("#t4",[8.96,9.24,10.0,10.32,10.453]);
+gsap.set("#brTg",{scale:0,transformOrigin:"540px 1090px"});
+tl.to("#brTg",{scale:1,duration:.7,ease:"power2.out"},V(9.3));
+tl.to(LY[0],{backgroundColor:"#FF7B29",duration:.15,yoyo:true,repeat:3},V(10.4));
+stk("#s4",10.5);
+tl.to("#s4",{x:120,y:-40,duration:.3},V(10.95));
+hop(10.6,50);
+out(["#t4","#s4"],11.35);
+/* B5 : couche après couche, le tronc avale le pied de la branche */
+words("#t5",[11.44,12.08,12.4]);
+grow(5,12.0);grow(6,12.5);grow(7,13.0);grow(8,13.5);
+out("#t5",13.0);
+words("#t5b",[13.04,13.2,13.52]);
+tl.to("#tree",{scaleX:1.05,duration:.12,yoyo:true,repeat:1,ease:"sine.inOut",transformOrigin:"540px 920px"},V(13.6));
+stk("#s5",14.08);
+tl.to(C,{rotation:-10,duration:.2,yoyo:true,repeat:1},V(14.5));
+out(["#t5b","#s5"],15.3);tl.to("#yr",{opacity:0,duration:.15},V(15.3));
+/* B6 : on scie une planche à travers -> le nœud */
+words("#t6",[15.4,15.68,15.92,16.12]);
+tl.set(["#saw","#cut"],{opacity:1},V(15.55));
+gsap.set("#cut",{scaleY:0});
+tl.fromTo("#saw",{y:150},{y:1150,duration:1.8,ease:"none",immediateRender:false},V(15.6));
+tl.fromTo("#saw",{x:-8},{x:8,duration:.09,repeat:19,yoyo:true,ease:"none",immediateRender:false},V(15.6));
+tl.to("#cut",{scaleY:1,duration:1.8,ease:"none"},V(15.6));
+stk("#s6a",16.84);
+tl.to(["#saw"],{opacity:0,duration:.15},V(17.4));
+/* la tranche sciée pivote et devient la planche au nœud (objet-pont) */
+tl.to("#tree",{opacity:0,duration:.25},V(17.45));
+out(["#t6","#s6a"],17.45);
+tl.set("#pl",{opacity:1,x:160,y:180,rotation:90,scaleX:1.0,scaleY:.15},V(17.45));tl.set("#knot",{scale:0},V(17.45));
+tl.to("#pl",{scaleY:1,duration:.2,ease:"power2.out"},V(17.45));
+tl.to("#pl",{x:0,y:0,rotation:0,duration:.4,ease:"back.out(1.4)"},V(17.6));
+gsap.set("#knot",{transformOrigin:"450px 150px"});
+tl.fromTo("#knot",{scale:0},{scale:1,duration:.35,ease:"back.out(3)",immediateRender:false},V(18.15));
+tl.to("#ring",{opacity:1,scale:1,rotation:0,duration:.3,ease:"back.out(2)"},V(18.2));
+stk("#s6",18.2);hop(18.3,80);
+out(["#s6","#ring"],18.85);
+/* B7 : branche vivante -> nœud qui fait corps avec le bois */
+wipe("#w7",18.95,540,760);
+stk("#s7",19.36);
+tl.to("#src",{opacity:.8,duration:.3},V(19.6));
+words("#t7",[20.2,20.32,20.6,20.8,21.08,21.24,21.36]);
+tl.to("#knot",{scale:1.15,duration:.2,yoyo:true,repeat:1,ease:"sine.inOut"},V(20.8));
+tl.to("#pl",{scale:1.06,duration:1.6,ease:"sine.inOut"},V(20.2));
+hop(21.4,40);
+out(["#s7","#t7"],21.9);
+/* B8 : branche morte -> coincé dedans... il peut tomber */
+wipe("#w8",21.96,540,760);
+tl.to("#src",{color:"#fff",duration:.2},V(21.9));
+stk("#s8",22.507);
+tl.to("#kring",{opacity:1,duration:.3},V(22.6));
+tl.to("#kfill",{attr:{fill:"#5A3518"},duration:.3},V(22.6));
+words("#t8",[22.92,23.04,23.2,23.52,23.88]);
+tl.to("#knot",{rotation:6,duration:.08,yoyo:true,repeat:5,ease:"sine.inOut"},V(23.6));
+out(["#t8"],24.5);
+words("#t8b",[24.55,24.64,24.8,25.36,25.52,25.68]);
+tl.to("#knot",{rotation:-8,duration:.07,yoyo:true,repeat:7,ease:"sine.inOut"},V(24.9));
+tl.set("#hole",{opacity:1},V(25.68));
+tl.to("#knot",{y:1100,rotation:200,duration:.6,ease:"power2.in"},V(25.68));
+tl.to(C,{x:-300,duration:.2,yoyo:true,repeat:1},V(25.8));
+out(["#s8","#t8b"],26.35);tl.to("#src",{opacity:0,duration:.2},V(26.35));
+/* B9 : le trou devient la porte suivante (objet-pont) */
+wipe("#w9",26.5,540,760);
+tl.to("#pl",{scale:.8,y:180,duration:.45,ease:"power2.inOut"},V(26.4));
+tl.set("#knot",{x:0,y:0,rotation:0,scale:0},V(26.6));tl.set("#hole",{opacity:0},V(27.28));
+tl.fromTo("#knot",{scale:0},{scale:.8,duration:.3,ease:"back.out(3)",immediateRender:false},V(27.28));
+words("#t9",[26.533,27.173,27.28]);
+words("#t9b",[27.92,28.04,28.36]);
+stk("#s9",28.827);
+tl.to("#pl",{rotation:-3,duration:.3,yoyo:true,repeat:1},V(28.3));
+/* B10 : moi, j'en ai pas... mais j'ai du caractère ! (fin refaite : voix-fin-caractere.mp3, posée à 29,6 s) */
+out(["#t9","#t9b","#s9"],29.35);
+tl.to("#pl",{x:-1300,rotation:-20,duration:.45,ease:"back.in(1.5)"},V(29.3));
+tl.to(C,{x:0,y:0,scale:1,duration:.45,ease:"back.out(1.6)"},V(29.3));
+words("#t10",[29.76,30.24,30.48,30.64]);
+tl.to(B,{scaleX:-1,duration:.25,ease:"power2.inOut"},V(30.2));
+tl.to(B,{scaleX:1,duration:.25,ease:"power2.inOut"},V(30.5));
+stk("#s10",30.7);
+tl.to(B,{scaleY:.8,scaleX:1.1,duration:.3,ease:"power2.out"},V(31.0));
+out(["#s10"],31.3);
+wipe("#w10",31.36);
+words("#t10b",[31.36,31.52,31.68,31.84]);
+tl.to(B,{scaleY:1.22,scaleX:.92,duration:.35,ease:"back.out(3)"},V(31.4));
+tl.fromTo(C,{rotation:0},{rotation:360,duration:.5,ease:"back.out(1.4)",immediateRender:false},V(31.5));
+tl.to(C,{y:-40,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"},V(32.1));
+tl.to(B,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1,.5)"},V(32.5));
+var sp=document.getElementById("sparks");
+for(var m=0;m<8;m++){var s=document.createElement("div");s.className="spark";s.style.left=(140+(m*157)%800)+"px";s.style.top=(540+(m*113)%440)+"px";sp.appendChild(s);
+  gsap.set(s,{opacity:0,scale:0});tl.to(s,{opacity:1,scale:1.3,rotation:90,duration:.22,ease:"back.out(3)"},V(31.6+m*.1));tl.to(s,{opacity:0,scale:0,duration:.18},V(31.95+m*.1))}
+out(["#t10"],32.4);
+/* fin : Copeau sort, la carte s'ouvre par le bas */
+tl.to(C,{y:-1400,rotation:380,duration:.45,ease:"back.in(1.6)"},V(32.9));
+out(["#t10b"],33.0);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(33.1));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(33.25));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(33.65));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(34.05));
+tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(34.6));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:2.6,ease:"none",immediateRender:false},V(33.1));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>

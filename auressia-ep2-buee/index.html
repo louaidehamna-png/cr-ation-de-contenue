@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Auressia · les petites explications, épisode 2 : « La buée sur les fenêtres ». Style pop, couleurs Auressia.
+     Mascotte : Dring, une cloche SANS visage, qui s'exprime par ses mouvements. Elle dit « dring dring » (voix), aucun bruit de sonnerie.
+     Temps = temps de la voix (timestamps ElevenLabs, voix Nicolas Petit) + 0,3 s.
+     Faits : ADEME, « Comment bien aérer son logement » (aérer 5 à 10 min par jour, fenêtres grandes ouvertes,
+     même en hiver ; la condensation sur les vitres signale une ventilation insuffisante). -->
+<style>
+@font-face{font-family:"G";font-weight:500;src:url("assets/fonts/Geist-Medium.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:700;src:url("assets/fonts/Geist-Bold.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:900;src:url("assets/fonts/Geist-Black.woff2") format("woff2")}
+@font-face{font-family:"M";font-weight:700;src:url("assets/fonts/GeistMono-Bold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#4ADE80}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"G",sans-serif;color:#111113;background:#4ADE80}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(17,17,19,.14) 4px,transparent 4.5px);background-size:44px 44px}
+.dotsw{position:absolute;inset:0;background-image:radial-gradient(rgba(250,250,250,.10) 4px,transparent 4.5px);background-size:44px 44px}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 108px/1.04 "G";letter-spacing:-.03em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .1em}
+.box{background:#111113;color:#FAFAFA;padding:0 .14em;border-radius:12px}
+.stk{position:absolute;padding:16px 30px;font:700 50px/1 "M";background:#111113;color:#FAFAFA;border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+.src{position:absolute;left:80px;right:80px;top:1470px;text-align:center;font:500 27px/1.3 "G";opacity:.8}
+#dr{position:absolute;left:540px;top:880px;width:0;height:0}
+#drb{position:absolute;left:-200px;top:-80px;width:400px;height:440px;transform-origin:50% 7%}
+#drb svg,#arcs{overflow:visible}
+#arcs{position:absolute;left:-420px;top:-40px;width:840px;height:560px}
+#say{position:absolute;left:0;right:0;top:1290px;text-align:center;font:900 120px/1 "G";letter-spacing:-.02em}
+#say span{display:inline-block;margin:0 .18em}
+.boxg{background:#4ADE80;color:#111113;padding:0 .14em;border-radius:12px}
+#win{position:absolute;left:240px;top:600px;width:600px;height:700px}
+#win>svg{position:absolute;inset:0;width:600px;height:700px;overflow:visible}
+.drop{position:absolute;width:30px;height:40px}
+#cloud{position:absolute;left:240px;top:560px;width:600px;height:360px}
+#cloud svg{width:600px;height:360px;overflow:visible}
+.ico{position:absolute;top:960px;width:220px;height:300px}
+.ico svg{width:220px;height:300px;overflow:visible}
+.lab2{position:absolute;top:1270px;width:260px;text-align:center;font:700 34px/1 "M";text-transform:uppercase}
+#therm{position:absolute;left:150px;top:600px;width:160px;height:600px}
+#pane{position:absolute;left:640px;top:560px;width:360px;height:720px;background:#BFE3FF;border:10px solid #FAFAFA;border-radius:20px;box-shadow:12px 12px 0 rgba(0,0,0,.35);overflow:hidden}
+#fog{position:absolute;inset:0;background:#FAFAFA}
+#aer{position:absolute;left:0;right:0;top:240px;text-align:center;font:900 170px/1 "G";letter-spacing:-.03em}
+#mn{position:absolute;left:0;right:0;top:250px;text-align:center;font:700 150px/1 "M";letter-spacing:-.04em}
+#mn span{display:inline-block;margin:0 .12em}
+#fan{position:absolute;left:640px;top:700px;width:340px;height:340px}
+#flakes{position:absolute;inset:0}
+#endc{position:absolute;inset:0;background:#111113;clip-path:circle(0px at 540px 1950px);color:#FAFAFA}
+#edr{position:absolute;left:0;right:0;top:560px;text-align:center;font:900 200px/1 "G";letter-spacing:-.04em;color:#4ADE80}
+#eep{position:absolute;left:0;right:0;top:800px;text-align:center;font:700 52px/1.25 "G"}
+#ebrand{position:absolute;left:0;right:0;top:1200px;text-align:center}
+#ebrand b{display:block;font:900 92px/1 "G";letter-spacing:-.03em;background:linear-gradient(90deg,#4ADE80,#22C55E,#10B981);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ebrand i{display:block;margin-top:22px;font:500 40px/1.2 "G";font-style:normal;color:#FAFAFA;opacity:.8}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.5" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w5" style="background:#111113"><div class="dotsw"></div></div>
+  <div class="wipe" id="w6" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w9" style="background:#4ADE80"><div class="dots"></div></div>
+
+  <!-- la fenêtre : deux vantaux -->
+  <div id="win">
+   <svg viewBox="0 0 600 700">
+    <rect x="14" y="14" width="600" height="700" rx="24" fill="#111113"/>
+    <rect x="0" y="0" width="600" height="700" rx="24" fill="#FAFAFA" stroke="#111113" stroke-width="9"/>
+    <rect x="40" y="40" width="520" height="620" rx="10" fill="#FFF4E0" stroke="#111113" stroke-width="6"/>
+    <g id="sun"><circle cx="300" cy="250" r="70" fill="#FFD23F" stroke="#111113" stroke-width="8"/></g>
+    <path id="wind1" d="M80 420 C200 380 320 470 520 410" fill="none" stroke="#3A86FF" stroke-width="14" stroke-linecap="round" stroke-dasharray="60 50"/>
+    <path id="wind2" d="M80 530 C220 490 340 580 520 520" fill="none" stroke="#3A86FF" stroke-width="14" stroke-linecap="round" stroke-dasharray="60 50"/>
+    <g id="sa"><rect x="40" y="40" width="250" height="620" rx="10" fill="#BFE3FF" stroke="#111113" stroke-width="8"/><path d="M80 100 L170 100 M80 130 L120 130" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round"/></g>
+    <g id="sb"><rect x="310" y="40" width="250" height="620" rx="10" fill="#BFE3FF" stroke="#111113" stroke-width="8"/><path d="M350 100 L440 100" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round"/></g>
+    <g id="frost" fill="none" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round">
+     <path d="M50 200 Q70 110 150 52"/><path d="M50 140 Q62 90 100 55"/><path d="M550 200 Q530 110 450 52"/><path d="M550 140 Q538 90 500 55"/>
+     <path d="M50 520 Q70 610 150 650"/><path d="M550 520 Q530 610 450 650"/></g>
+    <rect id="pud" x="20" y="676" width="560" height="22" rx="11" fill="#3A86FF" stroke="#111113" stroke-width="6"/>
+   </svg>
+   <div id="wdrops"></div>
+  </div>
+
+  <!-- le nuage de vapeur d'eau -->
+  <div id="cloud"><svg viewBox="0 0 600 360">
+   <path transform="translate(14 14)" d="M150 300 C70 300 40 240 70 190 C60 120 140 90 190 120 C210 50 320 30 370 100 C420 60 520 90 510 170 C570 190 570 300 480 300 Z" fill="#111113"/>
+   <path id="cl" d="M150 300 C70 300 40 240 70 190 C60 120 140 90 190 120 C210 50 320 30 370 100 C420 60 520 90 510 170 C570 190 570 300 480 300 Z" fill="#FAFAFA" stroke="#111113" stroke-width="10" stroke-linejoin="round"/>
+   <text id="vap" x="300" y="235" text-anchor="middle" font-family="M" font-weight="700" font-size="42" fill="#111113">VAPEUR D'EAU</text>
+  </svg></div>
+
+  <!-- d'où vient la vapeur -->
+  <div class="ico" id="i1" style="left:90px"><svg viewBox="0 0 220 300">
+   <g class="st" fill="none" stroke="#111113" stroke-width="9" stroke-linecap="round"><path d="M70 110 C55 85 85 70 70 40"/><path d="M110 110 C95 85 125 70 110 40"/><path d="M150 110 C135 85 165 70 150 40"/></g>
+   <rect x="18" y="150" width="170" height="110" rx="20" fill="#FF5A5A" stroke="#111113" stroke-width="8"/><rect x="185" y="175" width="40" height="20" rx="8" fill="#111113"/>
+   <rect x="8" y="135" width="190" height="24" rx="12" fill="#FAFAFA" stroke="#111113" stroke-width="8"/></svg></div>
+  <div class="ico" id="i2" style="left:430px"><svg viewBox="0 0 220 300">
+   <path d="M40 40 L150 40 L150 70" fill="none" stroke="#111113" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M100 70 L200 70 L180 110 L120 110 Z" fill="#FAFAFA" stroke="#111113" stroke-width="8" stroke-linejoin="round"/>
+   <g class="wl" stroke="#3A86FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="22 20"><path d="M130 125 L110 280"/><path d="M150 125 L150 280"/><path d="M170 125 L190 280"/></g>
+   <g class="st" fill="none" stroke="#111113" stroke-width="9" stroke-linecap="round"><path d="M40 160 C25 135 55 120 40 90"/><path d="M60 250 C45 225 75 210 60 180"/></g></svg></div>
+  <div class="ico" id="i3" style="left:770px"><svg viewBox="0 0 220 300">
+   <path d="M0 80 Q110 110 220 80" fill="none" stroke="#111113" stroke-width="8"/>
+   <path d="M60 92 L35 120 L20 170 L60 175 L60 270 L160 270 L160 175 L200 170 L185 120 L160 92 Q110 115 60 92 Z" fill="#3A86FF" stroke="#111113" stroke-width="8" stroke-linejoin="round"/>
+   <g class="st" fill="none" stroke="#111113" stroke-width="9" stroke-linecap="round"><path d="M90 70 C75 45 105 30 90 0"/><path d="M135 70 C120 45 150 30 135 0"/></g></svg></div>
+
+  <!-- thermomètre -->
+  <svg id="therm" viewBox="0 0 160 600" style="overflow:visible">
+   <rect x="58" y="28" width="60" height="470" rx="30" fill="#111113"/>
+   <rect x="50" y="20" width="60" height="470" rx="30" fill="#FAFAFA" stroke="#111113" stroke-width="9"/>
+   <rect id="merc" x="66" y="420" width="28" height="100" rx="14" fill="#FF5A5A"/>
+   <circle cx="80" cy="520" r="60" fill="#FF5A5A" stroke="#111113" stroke-width="9"/>
+   <g stroke="#111113" stroke-width="7" stroke-linecap="round"><path d="M118 100 L145 100"/><path d="M118 180 L138 180"/><path d="M118 260 L145 260"/><path d="M118 340 L138 340"/></g>
+  </svg>
+
+  <!-- la vitre froide -->
+  <div id="pane"><div id="pdrops"></div><div id="fog"></div></div>
+
+  <!-- ventilation -->
+  <svg id="fan" viewBox="0 0 340 340" style="overflow:visible">
+   <circle cx="184" cy="184" r="160" fill="#111113"/>
+   <circle cx="170" cy="170" r="160" fill="#FAFAFA" stroke="#111113" stroke-width="10"/>
+   <g id="blades"><path d="M170 170 C150 110 160 50 205 40 C230 90 210 140 170 170 Z" fill="#3A86FF" stroke="#111113" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M170 170 C150 110 160 50 205 40 C230 90 210 140 170 170 Z" transform="rotate(120 170 170)" fill="#3A86FF" stroke="#111113" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M170 170 C150 110 160 50 205 40 C230 90 210 140 170 170 Z" transform="rotate(240 170 170)" fill="#3A86FF" stroke="#111113" stroke-width="8" stroke-linejoin="round"/></g>
+   <circle cx="170" cy="170" r="26" fill="#FFD23F" stroke="#111113" stroke-width="8"/>
+  </svg>
+  <div id="flakes"></div>
+  <div id="sparks"></div>
+
+  <!-- Dring : une cloche sans visage -->
+  <div id="dr"><div id="drb">
+   <svg id="arcs" viewBox="0 0 600 400"><g fill="none" stroke="#111113" stroke-width="12" stroke-linecap="round">
+    <path class="a1" d="M90 120 C60 170 60 230 90 280"/><path class="a2" d="M45 85 C5 160 5 240 45 315"/>
+    <path class="a1" d="M510 120 C540 170 540 230 510 280"/><path class="a2" d="M555 85 C595 160 595 240 555 315"/></g></svg>
+   <svg viewBox="0 0 300 330" style="position:absolute;inset:0;width:400px;height:440px">
+    <g transform="translate(12 12)" fill="#111113"><path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z"/><rect x="22" y="252" width="256" height="30" rx="15"/></g>
+    <circle cx="150" cy="30" r="20" fill="none" stroke="#111113" stroke-width="10"/>
+    <g id="clap"><ellipse cx="150" cy="304" rx="30" ry="20" fill="#FFD23F" stroke="#111113" stroke-width="10"/></g>
+    <path d="M150 50 C90 50 72 110 70 170 C68 220 52 245 30 258 L270 258 C248 245 232 220 230 170 C228 110 210 50 150 50 Z" fill="#FAFAFA" stroke="#111113" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M112 92 C98 120 94 150 94 190" fill="none" stroke="#D9D9D9" stroke-width="12" stroke-linecap="round"/>
+    <rect x="22" y="252" width="256" height="30" rx="15" fill="#FFD23F" stroke="#111113" stroke-width="10"/>
+   </svg>
+  </div></div>
+ </div>
+
+
+ <!-- textes (hors caméra) -->
+ <div id="say"><span>DRING</span><span>DRING&nbsp;!</span></div>
+ <div class="stk" id="ep" style="left:360px;top:1350px;transform:rotate(3deg)">ÉPISODE 2</div>
+ <div class="h" id="t2" style="top:220px;font-size:80px"><span>pourquoi</span><span>vos</span><span class="box">fenêtres</span><span>pleurent</span><span>en&nbsp;hiver&nbsp;?</span></div>
+ <div class="h" id="t3" style="top:230px;font-size:84px"><span>l'air</span><span>de&nbsp;la&nbsp;maison</span><span>contient</span><span class="box">de&nbsp;la&nbsp;vapeur&nbsp;d'eau</span></div>
+ <div class="lab2" id="l1" style="left:70px">on cuisine</div>
+ <div class="lab2" id="l2" style="left:410px">la douche</div>
+ <div class="lab2" id="l3" style="left:750px">le linge</div>
+ <div class="h" id="t4" style="top:260px;font-size:110px"><span>plus</span><span>l'air</span><span>est</span><span class="box">chaud…</span></div>
+ <div class="stk" id="s4" style="left:430px;top:1260px;transform:rotate(-4deg);font-size:56px;background:#FFD23F;color:#111113">+ DE VAPEUR</div>
+ <div class="h" id="t5" style="top:230px;font-size:84px;color:#FAFAFA"><span>quand</span><span>l'air&nbsp;chaud</span><span>touche</span><span>une&nbsp;vitre</span><span class="boxg" style="background:#BFE3FF">froide</span></div>
+ <div class="stk" id="s5a" style="left:690px;top:470px;transform:rotate(6deg);font-size:46px;background:#BFE3FF;color:#111113">❄ FROIDE</div>
+ <div class="stk" id="s5b" style="left:70px;top:1340px;transform:rotate(-3deg);font-size:44px;background:#FAFAFA;color:#111113">IL REFROIDIT D'UN COUP</div>
+ <div class="h" id="t5b" style="top:230px;font-size:90px;color:#FAFAFA"><span>la</span><span>vapeur</span><span>redevient</span><span class="boxg">de&nbsp;l'eau</span></div>
+ <div class="stk" id="bu" style="left:560px;top:820px;transform:rotate(-7deg);font-size:150px;background:#FFD23F;color:#111113">BUÉE</div>
+ <div class="h" id="t6" style="top:260px;font-size:110px"><span>le</span><span>remède&nbsp;?</span></div>
+ <div id="aer"><span class="box">AÉRER</span></div>
+ <div id="mn"><span>5</span><span>à&nbsp;10</span><span>min</span></div>
+ <div class="stk" id="s6a" style="left:110px;top:1340px;transform:rotate(-4deg)">PAR JOUR</div>
+ <div class="stk" id="s6b" style="left:110px;top:1440px;transform:rotate(2deg);background:#FAFAFA;color:#111113">❄ MÊME EN HIVER</div>
+ <div class="stk" id="s6c" style="left:110px;top:1340px;transform:rotate(-3deg);font-size:44px;background:#FAFAFA;color:#111113">LE CONSEIL DE L'ADEME</div>
+ <div class="src" id="src" style="top:1480px;left:80px;right:300px;text-align:left">Aérer 5 à 10 min par jour, fenêtres grandes ouvertes, même en hiver · Source : ADEME, « Comment bien aérer son logement »</div>
+ <div class="h" id="t7" style="top:240px;font-size:88px"><span>et&nbsp;si&nbsp;ça</span><span class="box">ruisselle</span><span>tous&nbsp;les&nbsp;matins&nbsp;?</span></div>
+ <div class="h" id="t7b" style="top:240px;font-size:88px"><span>l'air</span><span>ne&nbsp;se&nbsp;renouvelle</span><span class="box">pas&nbsp;assez</span></div>
+ <div class="h" id="t7c" style="top:240px;font-size:88px"><span>faites</span><span>vérifier</span><span class="box">votre&nbsp;ventilation</span></div>
+
+ <!-- fin -->
+ <div id="endc">
+  <div id="edr">DRING</div>
+  <div id="eep">& les petites pannes · épisode 2<br/><span style="color:#4ADE80">La buée sur les fenêtres</span></div>
+  <div id="ebrand"><b>Auressia</b><i>Les relances de devis, pour les artisans.</i></div>
+ </div>
+</div>
+<script>
+(function(){
+var D=35.5,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");
+  gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+var R="#dr",B="#drb";
+function ring(t,n){n=n||2;
+  tl.to(B,{rotation:18,duration:.09,yoyo:true,repeat:n*2-1,ease:"sine.inOut"},V(t));
+  tl.fromTo(B,{rotation:-18},{rotation:0,duration:.25,ease:"elastic.out(1,.4)",immediateRender:false},V(t)+.09*n*2);
+  tl.fromTo("#arcs",{opacity:0,scale:.7},{opacity:1,scale:1.05,duration:.15,immediateRender:false},V(t));
+  tl.to("#arcs",{opacity:0,duration:.2},V(t)+.09*n*2+.1)}
+function hop(t,h){tl.to(R,{y:"-="+(h||60),duration:.16,ease:"power2.out",yoyo:true,repeat:1},V(t))}
+var DROP='<svg viewBox="0 0 30 40" style="width:30px;height:40px;overflow:visible"><path d="M15 2 C15 2 2 20 2 27 A13 13 0 0 0 28 27 C28 20 15 2 15 2 Z" fill="#FAFAFA" stroke="#3A86FF" stroke-width="5"/></svg>';
+function mkDrops(host,n,W,H,seed){var a=[];for(var i=0;i<n;i++){var d=document.createElement("div");d.className="drop";
+  var x=(seed+i*137)%(W-60)+20,y=(seed*3+i*211)%(H*0.45)+30;d.style.left=x+"px";d.style.top=y+"px";d.innerHTML=DROP;host.appendChild(d);gsap.set(d,{opacity:0});a.push(d)}return a}
+/* caméra : poussée lente continue, un seul sens */
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:V(31.65),ease:"none",immediateRender:false},0);
+gsap.set(["#win","#cloud",".ico",".lab2","#therm","#pane","#fan","#src","#arcs","#frost","#vap","#pud","#wind1","#wind2","#aer","#s6c"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* B1 : Dring arrive et dit « dring dring » */
+gsap.set(R,{y:-1500});tl.to(R,{y:0,duration:.35,ease:"power3.in"},0);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.8,scaleX:1.15,duration:.08,immediateRender:false},0.35);
+tl.to(B,{scaleY:1,scaleX:1,duration:.4,ease:"elastic.out(1.2,.35)"},0.43);
+words("#say",[0.08,0.4]);
+ring(0.08,3);
+out("#say",1.0);
+/* B2 : la fenêtre qui pleure */
+wipe("#w2",1.15,540,900);
+tl.to(R,{x:330,y:430,scale:.42,duration:.45,ease:"power2.inOut"},V(1.05));
+gsap.set("#win",{y:-1300,rotation:-6});tl.to("#win",{opacity:1,y:0,rotation:0,duration:.45,ease:"back.out(1.4)"},V(1.2));
+stk("#ep",1.349);
+hop(2.0,50);
+words("#t2",[2.32,2.6,2.8,3.28,3.76]);
+var wd=mkDrops(document.getElementById("wdrops"),12,600,700,40);
+wd.forEach(function(d,i){var t0=V(3.28)+i*0.1;
+  tl.set(d,{opacity:1},t0);tl.fromTo(d,{y:0},{y:360,duration:.8,ease:"power1.in",repeat:1,immediateRender:false},t0);tl.set(d,{opacity:0},t0+1.6)});
+tl.to("#frost",{opacity:1,duration:.3},V(3.76));
+tl.to(B,{rotation:-6,duration:.05,yoyo:true,repeat:7},V(4.1));
+out(["#t2","#ep"],4.5);
+/* B3 : la vapeur d'eau (la fenêtre s'efface, le nuage naît) */
+tl.to("#win",{scale:.4,opacity:0,duration:.3,ease:"power2.in"},V(4.45));
+wipe("#w3",4.72,540,740);
+tl.to(R,{x:0,y:540,duration:.4,ease:"power2.inOut"},V(4.6));
+gsap.set("#cloud",{scale:.3});tl.to("#cloud",{opacity:1,scale:1,duration:.45,ease:"back.out(1.8)"},V(4.75));
+words("#t3",[4.8,5.2,5.6,6.16]);
+tl.to("#vap",{opacity:1,duration:.2},V(6.52));
+tl.fromTo("#cloud",{scale:1},{scale:1.08,duration:.15,yoyo:true,repeat:1,immediateRender:false},V(6.52));
+[[7.12,"#i1","#l1"],[8.04,"#i2","#l2"],[9.0,"#i3","#l3"]].forEach(function(a){
+  gsap.set(a[1],{y:500});tl.to(a[1],{opacity:1,y:0,duration:.35,ease:"back.out(1.8)"},V(a[0])-0.1);
+  tl.to(a[2],{opacity:1,duration:.2},V(a[0])+0.25);
+  var st=document.querySelectorAll(a[1]+" .st path");
+  st.forEach(function(p,k){tl.fromTo(p,{y:0,opacity:1},{y:-50,opacity:0,duration:.7,repeat:2,ease:"power1.out",immediateRender:false},V(a[0])+0.3+k*0.15)})});
+tl.fromTo("#i2 .wl",{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-240},duration:2,ease:"none",immediateRender:false},V(8.04));
+tl.to("#cloud",{scale:1.1,duration:.2},V(8.4));tl.to("#cloud",{scale:1.18,duration:.2},V(9.6));
+out(["#t3"],9.75);tl.to([".ico",".lab2"],{opacity:0,y:-150,duration:.3,ease:"power2.in"},V(9.75));
+/* B4 : plus c'est chaud, plus ça en porte */
+wipe("#w4",10.0,540,900);
+tl.to(R,{x:330,y:430,duration:.4,ease:"power2.inOut"},V(9.85));
+tl.to("#cloud",{x:170,scale:.75,duration:.4,ease:"power2.inOut"},V(9.9));
+tl.to("#vap",{opacity:0,duration:.15},V(9.9));
+gsap.set("#therm",{x:-500});tl.to("#therm",{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"},V(9.95));
+words("#t4",[10.08,10.2,10.3,10.52]);
+tl.to("#merc",{attr:{y:90,height:430},duration:.9,ease:"power2.out"},V(10.4));
+tl.to("#cloud",{scale:1.0,duration:.5,ease:"back.out(2)"},V(11.0));
+stk("#s4",11.6);
+tl.to("#cloud",{scale:1.1,duration:.15,yoyo:true,repeat:1},V(11.6));
+ring(11.7,1);
+out(["#t4","#s4"],12.1);tl.to("#therm",{x:-500,opacity:0,duration:.3,ease:"power2.in"},V(12.0));
+/* B5 : la vitre froide */
+wipe("#w5",12.25,800,900);
+tl.to("#cloud",{x:-240,y:0,scale:.7,duration:.35,ease:"power2.inOut"},V(12.15));
+gsap.set("#pane",{x:600});tl.to("#pane",{opacity:1,x:0,duration:.4,ease:"back.out(1.4)"},V(12.2));
+words("#t5",[12.32,12.6,12.987,13.32,13.64]);
+tl.to("#cloud",{x:-110,duration:.35,ease:"power3.in"},V(12.95));
+tl.to("#cloud",{scaleX:.62,duration:.1,yoyo:true,repeat:1},V(13.3));
+stk("#s5a",13.64);
+tl.to("#pane",{borderColor:"#BFE3FF",duration:.4},V(14.0));
+tl.to("#cl",{attr:{fill:"#BFE3FF"},duration:.3},V(14.32));
+tl.to("#cloud",{scale:.55,duration:.6,ease:"power2.in"},V(14.32));
+stk("#s5b",14.32);
+tl.fromTo("#cam",{x:0},{x:14,duration:.04,repeat:5,yoyo:true,ease:"none",immediateRender:false},V(14.88));
+out(["#t5","#s5a","#s5b"],15.35);
+words("#t5b",[15.5,15.6,16.08,16.72]);
+tl.to("#cloud",{opacity:0,x:-20,scale:.3,duration:.5,ease:"power2.in"},V(15.7));
+gsap.set("#fog",{opacity:0});
+var pd=mkDrops(document.getElementById("pdrops"),18,360,720,25);
+pd.forEach(function(d,i){var t0=V(15.6)+i*0.08;gsap.set(d,{scale:.2});tl.to(d,{opacity:1,scale:1,duration:.2,ease:"back.out(3)"},t0)});
+tl.to("#fog",{opacity:.7,duration:.4},V(17.12));
+stk("#bu",17.6);ring(17.6,2);
+pd.forEach(function(d,i){if(i%3==0)tl.to(d,{y:300,duration:.6,ease:"power1.in"},V(17.9)+i*0.02)});
+out(["#t5b","#bu"],18.2);
+/* B6 : le remède, aérer (la vitre redevient la fenêtre) */
+tl.to(["#pdrops","#fog"],{opacity:0,duration:.2},V(18.1));
+tl.to("#pane",{left:240,top:600,width:600,height:700,x:0,duration:.4,ease:"power2.inOut"},V(18.15));
+wipe("#w6",18.45,540,950);
+tl.set("#win",{scale:1,opacity:1,rotation:0,y:0},V(18.55));tl.set("#frost",{opacity:0},V(18.55));tl.set("#pane",{opacity:0},V(18.6));
+words("#t6",[18.3,18.44]);
+out("#t6",18.95);
+tl.set("#aer",{opacity:1},V(19.1));gsap.set("#aer span",{display:"inline-block"});
+tl.fromTo("#aer span",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)",immediateRender:false},V(19.227)-0.05);
+hop(19.3,60);
+tl.to("#sa",{scaleX:.12,svgOrigin:"40 350",duration:.9,ease:"power2.inOut"},V(19.893));
+tl.to("#sb",{scaleX:.12,svgOrigin:"560 350",duration:.9,ease:"power2.inOut"},V(19.893));
+tl.to("#win",{scale:1.05,duration:.2,yoyo:true,repeat:1},V(20.64));
+tl.set(["#wind1","#wind2"],{opacity:1},V(20.64));
+tl.fromTo(["#wind1","#wind2"],{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-880},duration:4,ease:"none",immediateRender:false},V(20.64));
+out("#aer",20.95);
+words("#mn",[21.24,21.64,21.76]);
+stk("#s6a",22.08);
+stk("#s6b",22.64);
+var fl=document.getElementById("flakes");
+for(var f=0;f<5;f++){var s=document.createElement("div");s.textContent="❄";s.style.cssText="position:absolute;font:700 60px/1 sans-serif;color:#FAFAFA;left:"+(300+f*110)+"px;top:640px;text-shadow:3px 3px 0 #111113";fl.appendChild(s);
+  gsap.set(s,{opacity:0});tl.to(s,{opacity:1,duration:.1},V(22.8+f*.12));tl.to(s,{y:520,x:(f%2?40:-40),rotation:180,duration:1.4,ease:"none"},V(22.8+f*.12));tl.to(s,{opacity:0,duration:.2},V(24.0+f*.12))}
+ring(22.7,1);
+out(["#s6a","#s6b"],23.6);
+stk("#s6c",23.76);
+tl.to("#src",{opacity:.8,duration:.3},V(24.107));
+tl.to("#mn",{scale:1.08,duration:.15,yoyo:true,repeat:1},V(24.4));
+out(["#mn","#s6c"],24.85);tl.to("#src",{opacity:0,duration:.2},V(24.85));
+/* B7 : ça ruisselle tous les matins ? -> ventilation */
+wipe("#w7",25.0,540,950);
+tl.to("#sa",{scaleX:1,svgOrigin:"40 350",duration:.35,ease:"power2.in"},V(24.85));
+tl.to("#sb",{scaleX:1,svgOrigin:"560 350",duration:.35,ease:"power2.in"},V(24.85));
+tl.to(["#wind1","#wind2"],{opacity:0,duration:.15},V(24.85));
+words("#t7",[24.95,25.24,25.84]);
+wd.forEach(function(d,i){var t0=V(25.24)+i*0.07;
+  tl.set(d,{opacity:1},t0);tl.fromTo(d,{y:0},{y:360,duration:.7,ease:"power1.in",repeat:3,immediateRender:false},t0);tl.set(d,{opacity:0},t0+2.8)});
+tl.to("#frost",{opacity:1,duration:.3},V(25.6));
+gsap.set("#pud",{scaleX:0,transformOrigin:"50% 50%"});tl.to("#pud",{opacity:1,scaleX:1,duration:.5,ease:"back.out(2)"},V(26.3));
+tl.to(B,{rotation:-10,duration:.12,yoyo:true,repeat:3},V(26.4));
+out("#t7",26.85);
+words("#t7b",[27.0,27.28,27.96]);
+tl.to("#win",{x:-190,scale:.72,duration:.45,ease:"power2.inOut"},V(27.5));
+out("#t7b",28.35);
+words("#t7c",[28.453,28.64,29.32]);
+gsap.set("#fan",{scale:.2});tl.to("#fan",{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},V(28.5));
+tl.fromTo("#blades",{rotation:0},{rotation:1440,svgOrigin:"170 170",duration:2.5,ease:"power1.in",immediateRender:false},V(28.6));
+tl.to("#frost",{opacity:0,duration:.6},V(29.5));
+tl.to("#pud",{scaleX:0,duration:.4},V(29.7));
+hop(29.6,50);
+out("#t7c",30.0);tl.to(["#win","#fan"],{opacity:0,y:200,duration:.25},V(30.0));
+/* B8 : dring dring ! */
+wipe("#w9",30.2,540,880);
+tl.to(R,{x:0,y:0,scale:1.1,duration:.3,ease:"back.out(2)"},V(30.0));
+gsap.set("#say span",{opacity:0});
+tl.set("#say",{opacity:1,scale:1},V(30.1));
+tl.fromTo("#say span:nth-child(1)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(30.309)-0.05);
+tl.fromTo("#say span:nth-child(2)",{opacity:0,y:50,scale:.7},{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)",immediateRender:false},V(30.56)-0.05);
+ring(30.309,4);
+var sp=document.getElementById("sparks");
+for(var m=0;m<8;m++){var s2=document.createElement("div");s2.style.cssText="position:absolute;width:42px;height:42px;background:#FAFAFA;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);left:"+(140+(m*157)%800)+"px;top:"+(520+(m*113)%480)+"px";sp.appendChild(s2);
+  gsap.set(s2,{opacity:0,scale:0});tl.to(s2,{opacity:1,scale:1.3,rotation:90,duration:.22,ease:"back.out(3)"},V(30.4+m*.08));tl.to(s2,{opacity:0,scale:0,duration:.18},V(30.75+m*.08))}
+/* fin : Dring s'envole, la carte s'ouvre par le bas */
+tl.to(R,{y:-1500,rotation:25,duration:.45,ease:"back.in(1.6)"},V(31.45));
+out("#say",31.55);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(31.65));
+gsap.set("#edr",{opacity:0,scale:.5});tl.to("#edr",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(31.8));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.25));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.75));
+tl.fromTo("#edr",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(33.4));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:3.5,ease:"none",immediateRender:false},V(31.65));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>

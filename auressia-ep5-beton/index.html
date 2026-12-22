@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Auressia · les petites pannes, épisode 5 : « Pourquoi la dalle fissure ». Style pop, SANS mascotte (demande de
+     l'utilisateur). Structure rétention : hook (dalle neuve fissurée) à 0 s, relance au milieu (« sauf si on lui dit où
+     casser »), réponse (joints de fractionnement + cure). Temps = voix + 0,3 s.
+     Faits : retrait du béton au séchage ; joints de fractionnement qui canalisent la fissuration ; cure du béton
+     (AQC, SMABTP, Febelcem). -->
+<style>
+@font-face{font-family:"G";font-weight:500;src:url("assets/fonts/Geist-Medium.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:700;src:url("assets/fonts/Geist-Bold.woff2") format("woff2")}
+@font-face{font-family:"G";font-weight:900;src:url("assets/fonts/Geist-Black.woff2") format("woff2")}
+@font-face{font-family:"M";font-weight:700;src:url("assets/fonts/GeistMono-Bold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#4ADE80}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"G",sans-serif;color:#111113;background:#4ADE80}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(17,17,19,.14) 4px,transparent 4.5px);background-size:44px 44px}
+.dotsw{position:absolute;inset:0;background-image:radial-gradient(rgba(250,250,250,.10) 4px,transparent 4.5px);background-size:44px 44px}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 108px/1.04 "G";letter-spacing:-.03em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .1em}
+.box{background:#111113;color:#FAFAFA;padding:0 .14em;border-radius:12px}
+.stk{position:absolute;padding:16px 30px;font:700 50px/1 "M";background:#111113;color:#FAFAFA;border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+.src{position:absolute;left:80px;right:80px;top:1470px;text-align:center;font:500 27px/1.3 "G";opacity:.8}
+#slab{position:absolute;left:140px;top:660px;width:800px;height:640px;overflow:visible}
+.big{position:absolute;left:0;right:0;text-align:center;font:900 170px/1 "G";letter-spacing:-.04em}
+#endc{position:absolute;inset:0;background:#111113;clip-path:circle(0px at 540px 1950px);color:#FAFAFA}
+#eep{position:absolute;left:0;right:0;top:600px;text-align:center;font:700 46px/1.3 "G";opacity:.85}
+#ebrand{position:absolute;left:0;right:0;top:820px;text-align:center}
+#ebrand b{display:block;font:900 170px/1 "G";letter-spacing:-.04em;background:linear-gradient(90deg,#4ADE80,#22C55E,#10B981);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ebrand i{display:block;margin-top:30px;font:500 48px/1.2 "G";font-style:normal;color:#FAFAFA;opacity:.85}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.9" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#FAFAFA"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#111113"><div class="dotsw"></div></div>
+  <div class="wipe" id="w5" style="background:#4ADE80"><div class="dots"></div></div>
+  <div class="wipe" id="w6" style="background:#FFD23F"><div class="dots"></div></div>
+  <svg id="slab" viewBox="0 0 800 640">
+   <g id="sl">
+    <rect x="16" y="16" width="800" height="640" rx="20" fill="#111113"/>
+    <rect id="sfc" x="0" y="0" width="800" height="640" rx="20" fill="#D4D4D4" stroke="#111113" stroke-width="10"/>
+    <g fill="#B5B5B5"><circle cx="90" cy="80" r="7"/><circle cx="260" cy="150" r="5"/><circle cx="610" cy="90" r="6"/><circle cx="700" cy="520" r="7"/><circle cx="330" cy="560" r="5"/><circle cx="520" cy="420" r="6"/><circle cx="150" cy="380" r="5"/><circle cx="460" cy="230" r="4"/></g>
+    <path id="j1" d="M400 0 L400 640" stroke="#8C8C8C" stroke-width="16" stroke-dasharray="640" stroke-dashoffset="640"/>
+    <path id="j2" d="M0 320 L800 320" stroke="#8C8C8C" stroke-width="16" stroke-dasharray="800" stroke-dashoffset="800"/>
+    <path id="jc1" d="M400 10 L403 160 L397 300 L402 470 L399 630" fill="none" stroke="#111113" stroke-width="5" stroke-dasharray="640" stroke-dashoffset="640"/>
+    <path id="jc2" d="M10 320 L200 323 L380 318 L600 322 L790 319" fill="none" stroke="#111113" stroke-width="5" stroke-dasharray="800" stroke-dashoffset="800"/>
+    <path id="k0" d="M150 0 L190 120 L150 220 L240 330 L205 440 L290 560 L265 640" fill="none" stroke="#111113" stroke-width="11" stroke-linejoin="round" stroke-dasharray="800" stroke-dashoffset="800"/>
+    <path id="k1" d="M800 170 L690 230 L620 195 L520 290 L420 265" fill="none" stroke="#111113" stroke-width="10" stroke-linejoin="round" stroke-dasharray="450" stroke-dashoffset="450"/>
+    <path id="k2" d="M0 440 L110 410 L180 475 L310 450" fill="none" stroke="#111113" stroke-width="10" stroke-linejoin="round" stroke-dasharray="360" stroke-dashoffset="360"/>
+    <path id="k3" d="M560 640 L590 540 L540 470 L600 400" fill="none" stroke="#111113" stroke-width="10" stroke-linejoin="round" stroke-dasharray="300" stroke-dashoffset="300"/>
+    <path id="cut" d="M60 320 L740 320" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-dasharray="30 26" opacity="0"/>
+   </g>
+   <g id="arin" fill="#FF5A5A" stroke="#111113" stroke-width="6" stroke-linejoin="round" opacity="0">
+    <path d="M400 -90 L440 -40 L420 -40 L420 20 L380 20 L380 -40 L360 -40 Z" transform="rotate(180 400 -35)"/>
+    <path d="M400 730 L440 680 L420 680 L420 620 L380 620 L380 680 L360 680 Z" transform="rotate(180 400 675)"/>
+    <path d="M-90 320 L-40 280 L-40 300 L20 300 L20 340 L-40 340 L-40 360 Z" transform="rotate(180 -35 320)"/>
+    <path d="M890 320 L840 280 L840 300 L780 300 L780 340 L840 340 L840 360 Z" transform="rotate(180 835 320)"/>
+   </g>
+   <g id="ten" fill="none" stroke="#FF5A5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0">
+    <path d="M300 200 L170 120 M195 115 L170 120 L180 145"/><path d="M500 200 L640 110 M612 105 L640 110 L632 138"/>
+    <path d="M300 440 L160 530 M168 502 L160 530 L188 532"/><path d="M500 440 L650 540 M620 540 L650 540 L645 512"/></g>
+   <g id="saw"><polygon points="0,-70 14,-50 35,-61 37,-37 61,-35 50,-14 70,0 50,14 61,35 37,37 35,61 14,50 0,70 -14,50 -35,61 -37,37 -61,35 -50,14 -70,0 -50,-14 -61,-35 -37,-37 -35,-61 -14,-50" fill="#D9D9D9" stroke="#111113" stroke-width="7" stroke-linejoin="round"/><circle r="22" fill="#FFD23F" stroke="#111113" stroke-width="7"/></g>
+   <path id="chk" d="M300 330 L380 410 L520 250" fill="none" stroke="#4ADE80" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="400" stroke-dashoffset="400"/>
+  </svg>
+  <div id="fx"></div>
+ </div>
+
+ <!-- textes -->
+ <div class="h" id="t1" style="top:240px;font-size:96px"><span>une&nbsp;dalle</span><span class="box">toute&nbsp;neuve…</span></div>
+ <div class="h" id="t1b" style="top:430px;font-size:96px"><span>et</span><span>déjà</span><span><span style="background:#FF5A5A;color:#111113;padding:0 .14em;border-radius:12px">fissurée&nbsp;?</span></span></div>
+ <div class="h" id="t2" style="top:240px;font-size:90px"><span>ce&nbsp;n'est</span><span>pas</span><span>forcément</span><span class="box">un&nbsp;béton&nbsp;raté</span></div>
+ <div class="h" id="t3" style="top:240px;font-size:90px"><span>en&nbsp;séchant,</span><span>le&nbsp;béton</span><span class="box">perd&nbsp;son&nbsp;eau</span></div>
+ <div class="h" id="t3b" style="top:260px;font-size:110px"><span>et&nbsp;il</span><span class="box">rétrécit</span></div>
+ <div class="h" id="t3c" style="top:240px;font-size:90px"><span>ça&nbsp;le&nbsp;tire</span><span>dans&nbsp;tous</span><span>les&nbsp;sens</span></div>
+ <div class="h" id="t3d" style="top:240px;font-size:90px"><span>alors&nbsp;il</span><span>se&nbsp;fend…</span><span>là&nbsp;où&nbsp;il</span><span class="box">veut</span></div>
+ <div class="h" id="t4" style="top:240px;font-size:120px;color:#FAFAFA"><span>sauf&nbsp;si</span><span>on&nbsp;lui&nbsp;dit</span><span class="boxg">où&nbsp;casser.</span></div>
+ <div class="h" id="t5" style="top:260px;font-size:120px"><span>le</span><span>secret</span></div>
+ <div class="h" id="t5b" style="top:240px;font-size:88px"><span>les</span><span>joints</span><span class="box">de&nbsp;fractionnement</span></div>
+ <div class="h" id="t5c" style="top:240px;font-size:90px"><span>des&nbsp;traits</span><span>sciés</span><span>dans&nbsp;la&nbsp;dalle</span></div>
+ <div class="h" id="t5d" style="top:240px;font-size:90px"><span>la</span><span>fissure</span><span>se&nbsp;fait</span><span class="box">dedans</span></div>
+ <div class="stk" id="s5a" style="left:120px;top:1360px;transform:rotate(-3deg);font-size:54px">✓ BIEN DROITE</div>
+ <div class="stk" id="s5b" style="left:430px;top:1460px;transform:rotate(2deg);font-size:46px;background:#FAFAFA;color:#111113">PRESQUE INVISIBLE</div>
+ <div class="src" id="src" style="top:1560px;left:80px;right:300px;text-align:left">Retrait du béton au séchage, joints de fractionnement, cure · Sources : AQC (Agence Qualité Construction) ; SMABTP ; Febelcem</div>
+ <div class="h" id="t6" style="top:260px;font-size:100px"><span>et&nbsp;les</span><span class="box">premiers&nbsp;jours</span></div>
+ <div class="h" id="t6b" style="top:240px;font-size:90px"><span>on</span><span>garde</span><span>la&nbsp;dalle</span><span class="box">humide</span></div>
+ <div class="stk" id="cure" style="left:230px;top:330px;transform:rotate(-5deg);font-size:130px;background:#3A86FF;color:#FAFAFA">LA CURE</div>
+ <div class="stk" id="s6" style="left:140px;top:1360px;transform:rotate(-2deg);font-size:46px">ELLE SÈCHE MOINS VITE</div>
+ <div class="h" id="t6c" style="top:260px;font-size:110px"><span>et</span><span>fissure</span><span class="box">moins.</span></div>
+
+ <div id="endc">
+  <div id="eep">Les petites pannes · épisode 5<br/><span style="color:#4ADE80">Pourquoi la dalle fissure</span></div>
+  <div id="ebrand"><b>Auressia</b><i>Les relances de devis,<br/>pour les artisans.</i></div>
+ </div>
+</div>
+<script>
+(function(){
+var D=26.9,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function stamp(sel,t){gsap.set(sel,{opacity:0,scale:2.4});tl.to(sel,{opacity:1,scale:1,duration:.18,ease:"power4.in"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||980;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+function shake(sel,t,a,n){tl.fromTo(sel,{x:0},{x:a||14,duration:.04,repeat:n||5,yoyo:true,ease:"none",immediateRender:false},V(t))}
+function draw(sel,t,d){tl.to(sel,{attr:{"stroke-dashoffset":0},duration:d||.4,ease:"power2.out"},V(t))}
+function undraw(sels,t,len){tl.to(sels,{opacity:0,duration:.2},V(t))}
+var fx=document.getElementById("fx");
+function drop(x,y,t,up,col){var d=document.createElement("div");d.style.cssText="position:absolute;left:"+x+"px;top:"+y+"px;width:30px;height:40px;background:"+(col||"#3A86FF")+";border:5px solid #111113;border-radius:50% 50% 50% 50%/60% 60% 40% 40%";fx.appendChild(d);
+  gsap.set(d,{opacity:0});tl.set(d,{opacity:1},V(t));tl.fromTo(d,{y:0},{y:up,duration:.7,ease:up<0?"power1.out":"power2.in",immediateRender:false},V(t));tl.to(d,{opacity:0,duration:.15},V(t)+.6)}
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:V(25.15),ease:"none",immediateRender:false},0);
+gsap.set(["#src","#saw"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* B1 (hook) : dalle neuve… fissurée */
+gsap.set("#slab",{scale:.85,transformOrigin:"50% 50%"});tl.to("#slab",{scale:1,duration:.6,ease:"back.out(1.6)"},0);
+words("#t1",[0.28,0.72]);
+tl.fromTo("#sfc",{attr:{fill:"#E6E6E6"}},{attr:{fill:"#D4D4D4"},duration:.4,immediateRender:false},V(0.96));
+words("#t1b",[1.76,1.92,2.2]);
+draw("#k0",2.15,.3);shake("#slab",2.2,18,7);
+tl.fromTo("#root",{filter:"brightness(1)"},{filter:"brightness(1.5)",duration:.05,yoyo:true,repeat:1,immediateRender:false},V(2.2));
+out(["#t1","#t1b"],2.95);
+/* B2 : ce n'est pas forcément un béton raté */
+wipe("#w2",3.15,540,980);
+words("#t2",[3.173,3.44,3.64,4.08]);
+tl.to("#slab",{rotation:-3,duration:.3,yoyo:true,repeat:1,ease:"sine.inOut"},V(3.5));
+tl.to("#k0",{attr:{"stroke-width":16},duration:.12,yoyo:true,repeat:1},V(4.6));
+out("#t2",4.95);
+/* B3 : il perd son eau, rétrécit, se fend où il veut */
+wipe("#w3",5.15,540,980);
+undraw("#k0",5.0);
+words("#t3",[5.24,5.8,6.28]);
+for(var i=0;i<8;i++)drop(200+i*90,900+(i%3)*90,6.2+i*.08,-380);
+out("#t3",6.85);
+words("#t3b",[7.093,7.36]);
+tl.to("#arin",{opacity:1,duration:.15},V(7.36));
+tl.to("#sl",{scale:.9,svgOrigin:"400 320",duration:.5,ease:"power2.inOut"},V(7.36));
+out("#t3b",7.9);tl.to("#arin",{opacity:0,duration:.15},V(7.9));
+words("#t3c",[8.2,8.613,9.08]);
+tl.to("#ten",{opacity:1,duration:.15},V(8.4));
+shake("#slab",8.5,8,11);
+out("#t3c",9.3);tl.to("#ten",{opacity:0,duration:.15},V(9.42));
+words("#t3d",[9.56,9.96,10.533,10.88]);
+tl.set("#k0",{opacity:1,attr:{"stroke-dashoffset":800}},V(9.5));
+draw("#k1",10.213,.3);draw("#k2",10.5,.3);draw("#k3",10.8,.3);draw("#k0",11.0,.3);
+shake("#slab",10.25,10,5);
+out("#t3d",11.25);
+/* B4 (relance) : sauf si on lui dit où casser */
+wipe("#w4",11.45,540,980);
+tl.to("#sl",{scale:1,svgOrigin:"400 320",duration:.4},V(11.3));
+undraw(["#k0","#k1","#k2","#k3"],11.3);
+words("#t4",[11.413,11.8,12.347]);
+tl.to("#cut",{opacity:1,duration:.1},V(12.35));
+tl.fromTo("#cut",{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-112},duration:.7,ease:"none",immediateRender:false},V(12.35));
+tl.to("#slab",{scale:1.05,duration:.2,yoyo:true,repeat:1},V(12.6));
+out("#t4",13.0);tl.to("#cut",{opacity:0,duration:.15},V(13.0));
+/* B5 (réponse 1) : les joints de fractionnement */
+wipe("#w5",13.15,540,980);
+words("#t5",[13.097,13.32]);
+tl.to("#src",{opacity:.8,duration:.3},V(13.5));
+out("#t5",13.72);
+words("#t5b",[13.813,14.0,14.4]);
+out("#t5b",14.95);
+words("#t5c",[15.16,15.6,15.88]);
+tl.set("#saw",{opacity:1,x:400,y:-60},V(15.2));
+tl.to("#saw",{y:700,duration:.6,ease:"none"},V(15.25));tl.to("#saw",{rotation:1440,svgOrigin:"0 0",duration:1.4,ease:"none"},V(15.25));
+draw("#j1",15.25,.6);
+tl.set("#saw",{x:-60,y:320},V(15.9));tl.to("#saw",{x:860,duration:.6,ease:"none"},V(15.9));
+draw("#j2",15.9,.6);
+tl.to("#saw",{opacity:0,duration:.1},V(16.5));
+out("#t5c",16.42);
+words("#t5d",[16.68,16.76,17.12,17.52]);
+draw("#jc1",17.04,.6);draw("#jc2",17.5,.6);
+tl.to("#slab",{scale:1.06,duration:.25,ease:"power2.out"},V(17.6));
+stk("#s5a",18.32);
+stk("#s5b",19.28);
+out(["#t5d","#s5a","#s5b"],19.72);tl.to("#src",{opacity:0,duration:.2},V(19.72));tl.to("#slab",{scale:1,duration:.3},V(19.72));
+/* B6 (réponse 2) : la cure */
+wipe("#w6",19.95,540,980);
+words("#t6",[19.88,20.12]);
+out("#t6",20.6);
+words("#t6b",[20.8,20.96,21.2,21.6]);
+for(var j=0;j<14;j++)drop(180+(j*61)%720,560,20.9+j*.11,300+(j%3)*60,"#7FC8FF");
+tl.to("#sfc",{attr:{fill:"#A9B7C6"},duration:.6},V(21.6));
+out("#t6b",22.25);
+stamp("#cure",22.4);shake("#cam",22.42,8,3);
+stk("#s6",23.04);
+out(["#cure"],23.95);
+words("#t6c",[24.12,24.2,24.6]);
+draw("#chk",24.6,.35);
+tl.to("#slab",{scale:1.05,duration:.15,yoyo:true,repeat:1},V(24.65));
+/* fin courte */
+out(["#t6c","#s6"],25.1);
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.4,ease:"power2.in"},V(25.15));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:.85,y:0,duration:.3,ease:"power3.out"},V(25.3));
+gsap.set("#ebrand",{opacity:0,scale:.6});tl.to("#ebrand",{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},V(25.4));
+tl.fromTo("#endc",{scale:1},{scale:1.04,duration:1.5,ease:"none",immediateRender:false},V(25.15));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>

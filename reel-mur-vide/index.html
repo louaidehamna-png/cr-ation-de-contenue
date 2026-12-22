@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"I";font-weight:500;src:url("assets/fonts/Inter-Medium.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2EBDF}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#2C2420}
+.sc{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:540px 1150px;background:radial-gradient(60% 40% at 50% 45%,#F8F3EA,#F2EBDF 60%,#E9E0D1)}
+.abs{position:absolute}
+.sofa{left:30px;top:1480px;width:1020px;height:480px;background:#B9A28A;border-radius:80px 80px 0 0;transform-origin:50% 100%}
+.arm{top:1600px;width:120px;height:360px;background:#A88F76;border-radius:50px 50px 0 0}
+.cush{top:1540px;width:400px;height:190px;background:#CDB79F;border-radius:40px}
+.pimg{position:absolute;filter:drop-shadow(0 24px 28px rgba(44,36,32,.25))}
+.pill{position:absolute;font:800 36px/1 "I";background:#2C2420;color:#F5F0E8;padding:16px 26px 18px;border-radius:44px;white-space:nowrap}
+.dash{position:absolute;height:0;border-top:5px dashed #C8A27C;transform-origin:0 50%}
+.dim{position:absolute;height:5px;background:#2C2420;transform-origin:50% 50%}
+.dim:before,.dim:after{content:"";position:absolute;top:-14px;width:5px;height:33px;background:#2C2420}
+.dim:before{left:0}.dim:after{right:0}
+.badge{position:absolute;width:130px;height:130px;border-radius:50%;background:#C8A27C;color:#2C2420;
+  display:flex;align-items:center;justify-content:center;font:900 76px/1 "I"}
+.cap{position:absolute;left:70px;right:140px;top:280px}
+.cap h1{font:900 112px/1.02 "I";letter-spacing:-.02em}
+.cap h1 span{display:inline-block;margin-right:.2em}
+.cap h1 .n{display:inline-flex;align-items:center;justify-content:center;width:110px;height:110px;border-radius:50%;
+  background:#C8A27C;font:900 66px/1 "I";margin-right:28px;vertical-align:middle;position:relative;top:-10px}
+.cap p{font:600 42px/1.22 "I";color:#7a5c40;margin-top:22px}
+#end{background:#2C2420;color:#F5F0E8}
+#endq{position:absolute;left:80px;right:120px;top:520px;font:900 112px/1.05 "I"}
+#endq span{display:inline-block;margin-right:.2em}
+#endlogo{position:absolute;left:80px;top:1100px;width:170px;height:170px}
+#endurl{position:absolute;left:280px;top:1160px;font:700 50px/1 "I";color:#C8A27C}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.96" data-width="1080" data-height="1920">
+  <div class="sc" id="A"><div class="cam" id="camA">
+    <div class="dash" id="lvA" style="left:120px;top:1330px;width:840px"></div>
+    <img class="pimg" id="pA" src="assets/img/ligne.png" style="left:170px;top:700px;width:740px" alt="" />
+    <div class="dim" id="dimA" style="left:200px;top:1395px;width:680px"></div>
+    <div class="pill" id="tA1" style="left:390px;top:1430px;opacity:0">80 cm chacune</div>
+  </div></div>
+  <div class="sc" id="B"><div class="cam" id="camB">
+    <img class="pimg" id="pB" src="assets/img/geo.png" style="left:260px;top:700px;height:720px" alt="" />
+    <div class="pill" id="tB1" style="left:70px;top:820px">lot de 4</div>
+    <div class="pill" id="tB2" style="left:700px;top:1180px">métal noir</div>
+  </div></div>
+  <div class="sc" id="C"><div class="cam" id="camC">
+    <img class="pimg" id="pC" src="assets/img/triangles.png" style="left:120px;top:780px;width:840px" alt="" />
+    <div class="pill" id="tC1" style="left:80px;top:700px">bois massif</div>
+    <div class="pill" id="tC2" style="left:620px;top:1390px">planches de 40 cm</div>
+  </div></div>
+  <div class="sc" id="end">
+    <div id="endq"><span>Tu</span><span>choisis</span><span>laquelle&nbsp;?</span><span style="color:#C8A27C">1,</span><span style="color:#C8A27C">2</span><span style="color:#C8A27C">ou&nbsp;3</span></div>
+    <img id="endlogo" src="assets/img/logo.png" alt="" /><div id="endurl">etageres-murales.fr</div>
+  </div>
+
+  <div class="badge" id="k2" style="left:880px;top:560px">2</div>
+  <div class="badge" id="k3" style="left:880px;top:560px">3</div>
+  <div class="badge" id="k4" style="left:880px;top:560px;background:#2C2420;color:#C8A27C">?</div>
+
+  <div class="cap" id="c0"><h1><span>Mur</span><span>vide</span><span>au-dessus</span><span>du&nbsp;canapé&nbsp;?</span></h1><p>3 idées pour l'habiller.</p></div>
+  <div class="cap" id="c1"><h1><span class="n">1</span><span>Le</span><span>trait</span></h1><p>Deux étagères alignées allongent le mur.</p></div>
+  <div class="cap" id="c2"><h1><span class="n">2</span><span>La</span><span>compo</span></h1><p>Plusieurs formats, un seul groupe.</p></div>
+  <div class="cap" id="c3"><h1><span class="n">3</span><span>Le</span><span>duo</span></h1><p>Du bois massif sur des triangles noirs.</p></div>
+
+  <audio id="sfx" src="assets/audio/mix.wav" data-start="0" data-duration="17.96" data-track-index="5"></audio>
+</div>
+<script>
+(function(){
+/* le même canapé dans les trois versions du mur */
+["camA","camB","camC"].forEach(function(id){var c=document.getElementById(id);
+  c.insertAdjacentHTML("afterbegin",'<div class="abs sofa"></div><div class="abs arm" style="left:30px"></div><div class="abs arm" style="left:930px"></div>'+
+   '<div class="abs cush" style="left:120px"></div><div class="abs cush" style="left:560px"></div>')});
+var D=16.6, tl=gsap.timeline({paused:true}); tl.to({},{duration:D},0);
+function hide(sel,v){gsap.set(sel,Object.assign({opacity:0},v||{}))}
+function pop(sel,t){hide(sel,{scale:.5});tl.to(sel,{opacity:1,scale:1,duration:.32,ease:"back.out(2.2)"},t)}
+function drop(sel,t){hide(sel,{y:-160});tl.to(sel,{opacity:1,y:0,duration:.42,ease:"back.out(1.3)"},t)}
+function cap(id,t0,step,tOut){var s=document.querySelectorAll("#"+id+" h1 > span");hide(s,{y:50});
+  s.forEach(function(e,i){tl.to(e,{opacity:1,y:0,duration:.3,ease:"back.out(2)"},t0+i*step)});
+  var p=document.querySelector("#"+id+" p");if(p){hide(p,{y:24});tl.to(p,{opacity:1,y:0,duration:.3,ease:"power3.out"},t0+s.length*step+.1)}
+  if(tOut)tl.to("#"+id,{opacity:0,y:-70,duration:.25,ease:"power2.in"},tOut)}
+/* pastille-pont : le numéro de l'idée suivante apparaît, puis s'ouvre en cercle et devient la scène suivante */
+function iris(badge,scene,t){pop(badge,t);
+  gsap.set(scene,{clipPath:"circle(0px at 945px 625px)"});
+  tl.to(scene,{clipPath:"circle(2300px at 945px 625px)",duration:.6,ease:"power3.in"},t+.45);
+  tl.to(badge,{scale:18,duration:.6,ease:"power3.in"},t+.45);
+  tl.set(badge,{opacity:0},t+1.05)}
+var T=[0,5.3,10.2,14.3];
+/* caméra : chaque mur pousse doucement, sans jamais s'arrêter */
+tl.fromTo("#camA",{scale:1},{scale:1.08,duration:T[1]+.1,ease:"none",immediateRender:false},0);
+tl.fromTo("#camB",{scale:1},{scale:1.08,duration:T[2]-T[1]+.6,ease:"none",immediateRender:false},T[1]-.6);
+tl.fromTo("#camC",{scale:1},{scale:1.08,duration:T[3]-T[2]+.6,ease:"none",immediateRender:false},T[2]-.6);
+gsap.set("#camB",{scale:1});gsap.set("#camC",{scale:1});
+
+/* intro + idée 1 */
+gsap.set("#camA .sofa,#camA .arm",{scaleY:0,transformOrigin:"50% 100%"});
+tl.to("#camA .sofa,#camA .arm",{scaleY:1,duration:.5,ease:"power3.out"},0);
+hide("#camA .cush",{y:40});tl.to("#camA .cush",{opacity:1,y:0,duration:.3,ease:"back.out(2)",stagger:.15},.35);
+cap("c0",0.15,0.25,1.75);
+cap("c1",1.9,0.2,T[1]-.75);
+gsap.set("#lvA",{scaleX:0});tl.to("#lvA",{scaleX:1,duration:.4,ease:"power2.out"},2.15);
+drop("#pA",2.55);
+tl.to("#lvA",{opacity:0,duration:.2},3.0);
+gsap.set("#dimA",{scaleX:0});tl.to("#dimA",{scaleX:1,duration:.35,ease:"power2.out"},3.1);
+pop("#tA1",3.45);
+tl.to("#camA .cush",{y:-14,duration:.18,yoyo:true,repeat:1,ease:"sine.out",stagger:.1},4.0);
+iris("#k2","#B",4.25);
+/* idée 2 */
+cap("c2",T[1]+.05,0.2,T[2]-.75);
+drop("#pB",T[1]+.35);
+pop("#tB1",T[1]+1.05);pop("#tB2",T[1]+1.55);
+tl.to("#pB",{rotation:-1.5,duration:.4,ease:"sine.inOut",transformOrigin:"50% 0"},T[1]+2.1);
+tl.to("#pB",{rotation:0,duration:.4,ease:"sine.inOut"},T[1]+2.5);
+tl.to("#camB .cush",{y:-14,duration:.18,yoyo:true,repeat:1,ease:"sine.out",stagger:.1},T[1]+3.0);
+iris("#k3","#C",T[2]-1.05);
+/* idée 3 */
+cap("c3",T[2]+.05,0.2,T[3]-.75);
+drop("#pC",T[2]+.35);
+pop("#tC1",T[2]+1.05);pop("#tC2",T[2]+1.55);
+tl.to("#pC",{y:-10,duration:.5,ease:"sine.inOut"},T[2]+2.1);
+tl.to("#camC .cush",{y:-14,duration:.18,yoyo:true,repeat:1,ease:"sine.out",stagger:.1},T[2]+2.7);
+iris("#k4","#end",T[3]-1.05);
+/* fin */
+var q=document.querySelectorAll("#endq span");hide(q,{y:50});
+q.forEach(function(e,i){tl.to(e,{opacity:1,y:0,duration:.3,ease:"back.out(2)"},T[3]+.05+i*.2)});
+pop("#endlogo",T[3]+1.35);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0,duration:.3,ease:"power3.out"},T[3]+1.6);
+gsap.set("#endq",{transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:D-T[3],ease:"none"},T[3]);
+tl.to("#endlogo",{rotation:-4,duration:.5,ease:"sine.inOut"},T[3]+1.9);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+/*RECALAGE*/var K=[[0, 0], [0.15, 0.1], [1.25, 1.78], [1.9, 2.8], [5.35, 6.69], [10.25, 10.25], [14.35, 14.09], [16.6, 17.96]],M=gsap.timeline({paused:true});M.to({},{duration:17.96},0);for(var i=0;i<K.length-1;i++)M.fromTo(tl,{time:K[i][0]},{time:K[i+1][0],duration:K[i+1][1]-K[i][1],ease:"none",immediateRender:false},K[i][1]);window.__timelines.main=M;M.seek(0);/*FIN-RECALAGE*/
+})();
+</script>
+</body>
+</html>

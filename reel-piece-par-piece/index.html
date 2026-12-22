@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"I";font-weight:500;src:url("assets/fonts/Inter-Medium.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#2C2420}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+.abs{position:absolute}
+/* le cadre accroché au mur : il montre déjà la pièce suivante */
+.frame{position:absolute;left:786px;top:586px;width:208px;height:348px;border:14px solid #2C2420;border-radius:4px;
+  box-shadow:0 18px 30px rgba(44,36,32,.3)}
+.pimg{position:absolute;filter:drop-shadow(0 26px 30px rgba(44,36,32,.28))}
+.pill{position:absolute;font:800 36px/1 "I";background:#2C2420;color:#F5F0E8;padding:16px 26px 18px;border-radius:44px;white-space:nowrap}
+.line{position:absolute;background:#2C2420;height:5px;transform-origin:0 50%;border-radius:3px}
+/* textes */
+.cap{position:absolute;left:70px;width:690px;top:270px}
+.cap h1{font:900 116px/1 "I";letter-spacing:-.02em}
+.cap h1 span{display:inline-block;margin-right:.2em}
+.cap .ul{display:block;width:220px;height:12px;background:#C8A27C;border-radius:6px;margin-top:18px;transform-origin:0 50%}
+.cap p{font:600 42px/1.22 "I";color:#7a5c40;margin-top:22px}
+#c0 h1{font-size:104px;line-height:1.04}
+#end{background:#2C2420;color:#F5F0E8}
+#endq{position:absolute;left:80px;right:120px;top:520px;font:900 112px/1.05 "I"}
+#endq span{display:inline-block;margin-right:.2em}
+#endlogo{position:absolute;left:80px;top:1100px;width:170px;height:170px}
+#endurl{position:absolute;left:280px;top:1160px;font:700 50px/1 "I";color:#C8A27C}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.1" data-width="1080" data-height="1920">
+
+  <!-- 1. salle de bain -->
+  <div class="sc" id="s1" style="background:#E3E9E7">
+    <div class="abs" id="tiles" style="left:0;top:1240px;width:1080px;height:680px;background:#EEF2F1;
+      background-image:linear-gradient(#fff 4px,transparent 4px),linear-gradient(90deg,#fff 4px,transparent 4px);background-size:135px 135px"></div>
+    <div class="frame"></div>
+    <img class="pimg" id="p1" src="assets/img/douche.png" style="left:70px;top:960px;width:720px" alt="" />
+    <div class="pill" id="t1a" style="left:560px;top:1350px">inox 304</div>
+    <div class="pill" id="t1b" style="left:120px;top:1460px">pour l'angle</div>
+  </div>
+  <!-- 2. entrée -->
+  <div class="sc" id="s2" style="background:#EFE4D4">
+    <div class="abs" id="door" style="left:-120px;top:620px;width:420px;height:1300px;border:16px solid #C8A27C;border-bottom:none;background:#E6D7C2"></div>
+    <div class="abs" id="knob" style="left:240px;top:1300px;width:34px;height:34px;border-radius:50%;background:#2C2420"></div>
+    <div class="frame"></div>
+    <img class="pimg" id="p2" src="assets/img/entree.png" style="left:380px;top:980px;height:700px" alt="" />
+    <div class="pill" id="t2a" style="left:430px;top:1700px">des crochets</div>
+    <div class="pill" id="t2b" style="left:60px;top:1060px">3 niveaux</div>
+  </div>
+  <!-- 3. chambre -->
+  <div class="sc" id="s3" style="background:#EADFD3">
+    <div class="abs" id="head" style="left:120px;top:1500px;width:840px;height:520px;background:#CDB79F;border-radius:60px 60px 0 0"></div>
+    <div class="abs" id="pil1" style="left:190px;top:1640px;width:320px;height:150px;background:#F5F0E8;border-radius:40px"></div>
+    <div class="abs" id="pil2" style="left:570px;top:1640px;width:320px;height:150px;background:#F5F0E8;border-radius:40px"></div>
+    <div class="frame"></div>
+    <img class="pimg" id="p3" src="assets/img/arche.png" style="left:300px;top:690px;height:780px" alt="" />
+    <div class="pill" id="t3a" style="left:600px;top:1140px">bois</div>
+    <div class="pill" id="t3b" style="left:60px;top:1330px">1 ou 2 niveaux</div>
+  </div>
+  <!-- 4. salon -->
+  <div class="sc" id="s4" style="background:#E2D8CA">
+    <div class="abs" id="sofa" style="left:40px;top:1540px;width:1000px;height:420px;background:#B9A28A;border-radius:70px 70px 0 0"></div>
+    <div class="abs" id="cush1" style="left:120px;top:1600px;width:390px;height:180px;background:#CDB79F;border-radius:36px"></div>
+    <div class="abs" id="cush2" style="left:570px;top:1600px;width:390px;height:180px;background:#CDB79F;border-radius:36px"></div>
+    <div class="frame"></div>
+    <img class="pimg" id="p4" src="assets/img/cases.png" style="left:90px;top:780px;width:660px" alt="" />
+    <div class="pill" id="t4a" style="left:60px;top:1470px">87,5 × 100 cm</div>
+    <div class="pill" id="t4b" style="left:600px;top:1470px">métal noir</div>
+  </div>
+  <!-- 5. fin -->
+  <div class="sc" id="end">
+    <div id="endq"><span>Et</span><span>chez</span><span>toi,</span><span>c'est</span><span>quelle</span><span>pièce&nbsp;?</span></div>
+    <img id="endlogo" src="assets/img/logo.png" alt="" /><div id="endurl">etageres-murales.fr</div>
+  </div>
+
+  <div class="cap" id="c0"><h1><span>Une</span><span>étagère</span><span>pour</span><span>chaque</span><span>pièce</span></h1></div>
+  <div class="cap" id="c1"><h1><span>Salle</span><span>de&nbsp;bain</span></h1><i class="ul"></i><p>Dans l'angle de la douche, en inox.</p></div>
+  <div class="cap" id="c2"><h1><span>Entrée</span></h1><i class="ul"></i><p>Les clés au crochet, le reste sur les planches.</p></div>
+  <div class="cap" id="c3"><h1><span>Chambre</span></h1><i class="ul"></i><p>Du bois clair et des courbes douces.</p></div>
+  <div class="cap" id="c4"><h1><span>Salon</span></h1><i class="ul"></i><p>9 cases pour les livres et la déco.</p></div>
+
+  <audio id="sfx" src="assets/audio/mix.wav" data-start="0" data-duration="18.1" data-track-index="5"></audio>
+</div>
+<script>
+(function(){
+var D=17.2, tl=gsap.timeline({paused:true}); tl.to({},{duration:D},0);
+var F={x:800,y:600,w:180}, S=1080/F.w, PA=0.07/(S-1);
+function hide(sel,v){gsap.set(sel,Object.assign({opacity:0},v||{}))}
+function pop(sel,t){hide(sel,{scale:.5});tl.to(sel,{opacity:1,scale:1,duration:.32,ease:"back.out(2.2)"},t)}
+function drop(sel,t){hide(sel,{y:-140});tl.to(sel,{opacity:1,y:0,duration:.4,ease:"back.out(1.3)"},t)}
+function slide(sel,t,dx){hide(sel,{x:dx});tl.to(sel,{opacity:1,x:0,duration:.45,ease:"power3.out"},t)}
+function grow(sel,t,o){gsap.set(sel,{scaleY:0,transformOrigin:o||"50% 100%"});tl.to(sel,{scaleY:1,duration:.4,ease:"power3.out"},t)}
+function cap(id,t0,step,tOut){var s=document.querySelectorAll("#"+id+" h1 span");hide(s,{y:50});
+  s.forEach(function(e,i){tl.to(e,{opacity:1,y:0,duration:.3,ease:"back.out(2)"},t0+i*step)});
+  var p=document.querySelector("#"+id+" p");if(p){hide(p,{y:24});tl.to(p,{opacity:1,y:0,duration:.3,ease:"power3.out"},t0+s.length*step+.1)}
+  var u=document.querySelector("#"+id+" .ul");if(u){gsap.set(u,{scaleX:0});tl.to(u,{scaleX:1,duration:.3,ease:"power2.out"},t0+.7)}
+  tl.to("#"+id,{opacity:0,y:-70,duration:.25,ease:"power2.in"},tOut)}
+/* passage dans le cadre : la pièce k plonge dans son cadre, la pièce k+1 (déjà visible dans le cadre) grandit jusqu'au plein écran.
+   Les deux suivent le même paramètre p, d'abord en poussée lente (0 -> PA), puis en plongée (PA -> 1). */
+function through(cur,nxt,t0,tA,t1){
+  function A(p){return {x:-F.x*S*p,y:-F.y*S*p,scale:1+(S-1)*p}}
+  function B(p){return {x:F.x*(1-p),y:F.y*(1-p),scale:1/S+(1-1/S)*p}}
+  tl.to(cur,Object.assign(A(PA),{duration:tA-t0,ease:"none"}),t0);
+  tl.to(nxt,Object.assign(B(PA),{duration:tA-t0,ease:"none"}),t0);
+  tl.to(cur,Object.assign(A(1),{duration:t1-tA,ease:"power3.in"}),tA);
+  tl.to(nxt,Object.assign(B(1),{duration:t1-tA,ease:"power3.in"}),tA);
+  tl.set(cur,{opacity:0},t1)}
+gsap.set(["#s2","#s3","#s4","#end"],{x:F.x,y:F.y,scale:1/S});
+hide(["#s3","#s4","#end"]);
+var T=[0,3.9,7.6,11.3,14.7];
+tl.set("#s3",{opacity:1},T[1]);tl.set("#s4",{opacity:1},T[2]);tl.set("#end",{opacity:1},T[3]);
+through("#s1","#s2",0,T[1]-.6,T[1]);
+through("#s2","#s3",T[1],T[2]-.6,T[2]);
+through("#s3","#s4",T[2],T[3]-.6,T[3]);
+through("#s4","#end",T[3],T[4]-.6,T[4]);
+
+/* 1. salle de bain */
+gsap.set("#tiles",{clipPath:"inset(0 100% 0 0)"});tl.to("#tiles",{clipPath:"inset(0 0% 0 0)",duration:.6,ease:"power2.out"},0);
+cap("c0",0.1,0.25,1.4);
+slide("#p1",0.95,-500);
+cap("c1",1.6,0.22,3.15);
+pop("#t1a",2.35);pop("#t1b",2.8);
+/* 2. entrée */
+grow("#door",T[1]+.05,"50% 100%");pop("#knob",T[1]+.35);
+cap("c2",T[1]+.15,0.2,T[2]-.75);
+drop("#p2",T[1]+.5);
+pop("#t2a",T[1]+1.05);pop("#t2b",T[1]+1.55);
+tl.to("#p2",{rotation:1.2,duration:.4,ease:"sine.inOut",transformOrigin:"50% 0"},T[1]+2.05);
+/* 3. chambre */
+grow("#head",T[2]+.05);pop("#pil1",T[2]+.3);pop("#pil2",T[2]+.45);
+cap("c3",T[2]+.15,0.2,T[3]-.75);
+drop("#p3",T[2]+.55);
+pop("#t3a",T[2]+1.05);pop("#t3b",T[2]+1.55);
+tl.to("#p3",{y:-12,duration:.6,ease:"sine.inOut"},T[2]+2.05);
+/* 4. salon */
+grow("#sofa",T[3]+.05);pop("#cush1",T[3]+.3);pop("#cush2",T[3]+.45);
+cap("c4",T[3]+.15,0.2,T[4]-.75);
+drop("#p4",T[3]+.55);
+pop("#t4a",T[3]+1.05);pop("#t4b",T[3]+1.55);
+tl.to("#p4",{y:-12,duration:.6,ease:"sine.inOut"},T[3]+2.05);
+["#s1","#s2","#s3","#s4"].forEach(function(id,k){tl.to(id+" .frame",{rotation:-3,duration:.18,ease:"sine.out",yoyo:true,repeat:1,transformOrigin:"50% 0"},T[k]+(k?2.6:2.95))});
+/* fin */
+var q=document.querySelectorAll("#endq span");hide(q,{y:50});
+q.forEach(function(e,i){tl.to(e,{opacity:1,y:0,duration:.3,ease:"back.out(2)"},T[4]+.1+i*.2)});
+pop("#endlogo",T[4]+1.45);hide("#endurl",{x:-30});tl.to("#endurl",{opacity:1,x:0,duration:.3,ease:"power3.out"},T[4]+1.7);
+gsap.set("#endq",{transformOrigin:"0 0"});tl.to("#endq",{scale:1.05,duration:D-T[4],ease:"none"},T[4]);
+tl.to("#endlogo",{rotation:-4,duration:.5,ease:"sine.inOut"},T[4]+2.0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+/*RECALAGE*/var K=[[0, 0], [0.1, 0.1], [1.6, 2.13], [4.05, 5.33], [7.75, 8.88], [11.45, 12.1], [14.8, 15.2], [17.2, 18.1]],M=gsap.timeline({paused:true});M.to({},{duration:18.1},0);for(var i=0;i<K.length-1;i++)M.fromTo(tl,{time:K[i][0]},{time:K[i+1][0],duration:K[i+1][1]-K[i][1],ease:"none",immediateRender:false},K[i][1]);window.__timelines.main=M;M.seek(0);/*FIN-RECALAGE*/
+})();
+</script>
+</body>
+</html>

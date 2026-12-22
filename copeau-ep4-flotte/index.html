@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Copeau & le bois, épisode 4 : « Pourquoi le bois flotte ». Style pop (charte de la série).
+     Copeau : chute de planche SANS visage. Temps = temps de la voix + 0,3 s.
+     Faits : le bois est fait de cellules creuses remplies d'air, d'où une masse volumique souvent inférieure à celle de l'eau ;
+     le gaïac (lignum vitae) sec fait environ 1 260 kg/m³ et coule (Wikipedia, « Lignum vitae »). -->
+<style>
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#1B1B1B;background:#FFF4E0}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px);background-size:44px 44px}
+#cop{position:absolute;left:540px;top:880px;width:0;height:0}
+#copb{position:absolute;left:-250px;top:-153px;width:500px;height:305px;transform-origin:50% 100%}
+#copb svg{position:absolute;inset:0;overflow:visible}
+.h{position:absolute;left:60px;right:60px;text-align:center;font:900 104px/1.03 "I";letter-spacing:-.02em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .12em}
+.stk{position:absolute;padding:16px 34px;font:900 58px/1 "I";background:#1B1B1B;color:#fff;border-radius:14px;text-transform:uppercase;box-shadow:8px 8px 0 rgba(0,0,0,.25);white-space:nowrap}
+.num{position:absolute;font:900 96px/1 "I";letter-spacing:-.03em;white-space:nowrap}
+.src{position:absolute;left:340px;right:60px;top:1500px;text-align:center;font:600 27px/1.3 "I";opacity:.8}
+#water{position:absolute;left:-200px;top:1000px;width:1480px;height:1100px}
+#lens{position:absolute;left:190px;top:420px;width:700px;height:700px}
+#scale{position:absolute;left:90px;top:640px;width:900px;height:620px;overflow:visible}
+#beam{transform-origin:450px 300px}
+#gaiac{position:absolute;left:390px;top:300px;width:300px;height:200px}
+.bub{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);border:6px solid #1B1B1B}
+.drop{position:absolute;width:30px;height:42px;background:#fff;border:6px solid #1B1B1B;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+#endc{position:absolute;inset:0;background:#1B1B1B;clip-path:circle(0px at 540px 1950px);color:#fff}
+#ecop{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em;color:#FFD23F}
+#eep{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 54px/1.2 "I"}
+#ebrand{position:absolute;left:0;right:0;top:1280px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px/1 "I";color:#F5F0E8}
+#ebrand img{width:110px;height:110px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w3" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#1B1B1B"></div>
+  <div class="wipe" id="w5" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w6" style="background:#3A86FF"><div class="dots"></div></div>
+  <div class="wipe" id="w7" style="background:#FFD23F"><div class="dots"></div></div>
+
+  <!-- la loupe : des milliers de petits tubes -->
+  <svg id="lens" viewBox="0 0 700 700" style="overflow:visible">
+   <path d="M600 600 L690 690" stroke="#1B1B1B" stroke-width="44" stroke-linecap="round"/>
+   <defs><clipPath id="lc"><circle cx="330" cy="330" r="300"/></clipPath></defs>
+   <circle cx="330" cy="330" r="300" fill="#C98A4D"/>
+   <g clip-path="url(#lc)"><g id="cells"></g></g>
+   <circle cx="330" cy="330" r="300" fill="none" stroke="#1B1B1B" stroke-width="18"/>
+  </svg>
+
+  <!-- la balance -->
+  <svg id="scale" viewBox="0 0 900 620">
+   <path d="M450 300 L380 600 L520 600 Z" fill="#fff" stroke="#1B1B1B" stroke-width="9" stroke-linejoin="round"/>
+   <rect x="320" y="590" width="260" height="26" rx="13" fill="#1B1B1B"/>
+   <g id="beam">
+    <rect x="60" y="288" width="780" height="26" rx="13" fill="#1B1B1B"/>
+    <circle cx="450" cy="300" r="24" fill="#FFD23F" stroke="#1B1B1B" stroke-width="8"/>
+    <g id="bL"><rect x="90" y="88" width="220" height="200" rx="18" fill="#1B1B1B" transform="translate(10 10)"/><rect id="bLr" x="90" y="88" width="220" height="200" rx="18" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+     <path id="bLg" d="M110 140 C170 130 230 150 290 138 M110 200 C170 190 230 210 290 198 M110 250 C170 242 230 262 290 250" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/></g>
+    <g id="bR"><rect x="590" y="88" width="220" height="200" rx="18" fill="#1B1B1B" transform="translate(10 10)"/><rect x="590" y="88" width="220" height="200" rx="18" fill="#7FC8FF" stroke="#1B1B1B" stroke-width="9"/>
+     <path d="M610 150 C650 130 690 170 730 150 S790 140 800 150" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+    <text id="lL" x="200" y="210" text-anchor="middle" font-family="I" font-weight="900" font-size="54" fill="#1B1B1B" opacity="0">1 L</text>
+    <text id="lR" x="700" y="210" text-anchor="middle" font-family="I" font-weight="900" font-size="54" fill="#1B1B1B" opacity="0">1 L</text>
+   </g>
+  </svg>
+
+  <!-- l'eau -->
+  <svg id="water" viewBox="0 0 1480 1100" preserveAspectRatio="none">
+   <path id="wv" d="M0 40 Q92 0 185 40 T370 40 T555 40 T740 40 T925 40 T1110 40 T1295 40 T1480 40 L1480 1100 L0 1100 Z" fill="#3A86FF" stroke="#1B1B1B" stroke-width="10"/>
+  </svg>
+  <!-- le gaïac (coule) -->
+  <svg id="gaiac" viewBox="0 0 300 200" style="overflow:visible">
+   <rect x="10" y="12" width="290" height="190" rx="18" fill="#1B1B1B"/>
+   <rect x="0" y="0" width="290" height="190" rx="18" fill="#5A3A20" stroke="#1B1B1B" stroke-width="9"/>
+   <path d="M20 50 C90 40 170 64 270 46 M20 100 C100 90 180 112 270 96 M20 150 C90 140 170 162 270 146" fill="none" stroke="#3E2814" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div id="bubs"></div><div id="drops"></div>
+
+  <!-- Copeau -->
+  <div id="cop"><div id="copb">
+   <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+    <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+    <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+    <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 74 C120 62 170 84 240 72" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 126 C130 116 190 136 270 124" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div></div>
+ </div>
+
+ <!-- textes -->
+ <div class="h" id="t1" style="top:300px"><span>pourquoi</span><span>je</span><span>flotte&nbsp;?</span></div>
+ <div class="stk" id="s2a" style="left:170px;top:1170px;transform:rotate(-3deg);font-size:50px">plein de petits trous</div>
+ <div class="stk" id="s2b" style="left:90px;top:250px;transform:rotate(-4deg);background:#fff;color:#1B1B1B">des milliers</div>
+ <div class="stk" id="s2c" style="left:560px;top:330px;transform:rotate(4deg);background:#3A86FF">de tubes</div>
+ <div class="stk" id="s2d" style="left:330px;top:1300px;transform:rotate(3deg);background:#7FC8FF;color:#1B1B1B;font-size:72px">remplis d'air</div>
+ <div class="stk" id="s3" style="left:300px;top:450px;transform:rotate(-3deg)">même volume</div>
+ <div class="h" id="t3" style="top:1300px;font-size:92px"><span>moins</span><span>lourd</span><span>que</span><span>l'eau</span></div>
+ <div class="h" id="t3b" style="top:280px;font-size:130px;color:#fff"><span>je</span><span>flotte&nbsp;!</span></div>
+ <div class="stk" id="s4" style="left:300px;top:640px;transform:rotate(-4deg);background:#FFD23F;color:#1B1B1B;font-size:72px">attention</div>
+ <div class="h" id="t4" style="top:860px;color:#fff;font-size:120px"><span>certains</span><span>bois</span><span>coulent.</span></div>
+ <div class="stk" id="s5" style="left:120px;top:450px;transform:rotate(-4deg);background:#5A3A20">le gaïac</div>
+ <div class="stk" id="s5s" style="left:640px;top:460px;transform:rotate(4deg);background:#fff;color:#1B1B1B;font-size:46px">sec</div>
+ <div class="num" id="n5a" style="left:100px;top:1300px">≈&nbsp;1,26&nbsp;kg</div>
+ <div class="num" id="n5b" style="left:640px;top:1300px;color:#3A86FF">1&nbsp;kg</div>
+ <div class="h" id="t6" style="top:280px;color:#fff;font-size:130px"><span>glou</span><span>glou.</span></div>
+ <div class="stk" id="s6" style="left:620px;top:1250px;transform:rotate(4deg);background:#fff;color:#1B1B1B">il coule</div>
+ <div class="src" id="src">Gaïac (« lignum vitae ») sec : environ 1 260 kg/m³ · eau : 1 000 kg/m³ · Source : Wikipedia (Lignum vitae)</div>
+ <div class="h" id="t7" style="top:300px;font-size:92px"><span>moi,</span><span>je</span><span>reste</span><span>à</span><span>la</span><span>surface</span></div>
+ <div class="stk" id="s7" style="left:340px;top:560px;transform:rotate(-3deg);background:#fff;color:#1B1B1B">tranquille</div>
+ <div class="stk" id="s7b" style="left:170px;top:1360px;transform:rotate(3deg);font-size:64px">je fais la planche</div>
+
+ <div id="endc">
+  <div id="ecop">COPEAU</div>
+  <div id="eep">& le bois · épisode 4<br/><span style="color:#FFD23F">Pourquoi le bois flotte</span></div>
+  <div id="ebrand"><img src="assets/img/logo.png" alt=""/>Étagères Murales</div>
+ </div>
+</div>
+<script>
+(function(){
+var D=30.5,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" > span");gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t,x,y){x=x||540;y=y||880;tl.fromTo(id,{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle(1900px at "+x+"px "+y+"px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+var C="#cop",B="#copb";
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.12,rotation:1,duration:27,ease:"none",immediateRender:false},0);
+gsap.set(["#lens","#scale","#gaiac","#src"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+/* vagues : défilement continu */
+tl.fromTo("#water",{x:0},{x:-370,duration:27,ease:"none",immediateRender:false},0);
+/* flottaison de Copeau (y relatif) */
+function bob(t0,t1){tl.fromTo(B,{y:0},{y:-18,duration:.7,repeat:Math.floor((t1-t0)/0.7),yoyo:true,ease:"sine.inOut",immediateRender:false},V(t0))}
+var dr=document.getElementById("drops");
+function splash(t,x,y){for(var i=0;i<6;i++){var d=document.createElement("div");d.className="drop";d.style.left=(x-15)+"px";d.style.top=(y-20)+"px";dr.appendChild(d);
+  var ang=-150+i*24,dx=Math.cos(ang*Math.PI/180)*220,dy=Math.sin(ang*Math.PI/180)*220;
+  gsap.set(d,{opacity:0});tl.set(d,{opacity:1},V(t));tl.fromTo(d,{x:0,y:0},{x:dx,y:dy,duration:.35,ease:"power2.out",immediateRender:false},V(t));
+  tl.to(d,{y:dy+160,opacity:0,duration:.3,ease:"power2.in"},V(t)+.35)}}
+
+/* B1 : pourquoi je flotte ? */
+gsap.set(C,{y:-1400});tl.to(C,{y:120,duration:.4,ease:"power3.in"},0.0);
+splash(0.12,540,990);
+tl.to(C,{y:60,duration:.4,ease:"back.out(2)"},0.45);
+bob(0.6,1.4);
+words("#t1",[0.08,0.48,0.64]);
+out("#t1",1.4);
+/* B2 : plein de petits trous, des milliers de tubes remplis d'air */
+wipe("#w2",1.5,540,940);
+tl.to("#water",{y:1000,duration:.35,ease:"power2.in"},V(1.4));
+tl.to(C,{x:-300,y:620,scale:.45,duration:.4,ease:"power2.inOut"},V(1.45));
+var cg=document.getElementById("cells"),cells=[];
+for(var r=0;r<12;r++)for(var c=0;c<12;c++){var e=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  e.setAttribute("x",-30+c*60+(r%2)*30);e.setAttribute("y",-20+r*58);e.setAttribute("width",46);e.setAttribute("height",44);e.setAttribute("rx",12);
+  e.setAttribute("fill","#FFF4E0");e.setAttribute("stroke","#8A5A2B");e.setAttribute("stroke-width",5);cg.appendChild(e);cells.push(e)}
+gsap.set(cells,{scale:0,transformOrigin:"50% 50%"});
+tl.set("#lens",{opacity:1},V(1.5));tl.fromTo("#lens",{scale:.1,transformOrigin:"330px 330px"},{scale:1,duration:.45,ease:"back.out(1.6)",immediateRender:false},V(1.5));
+cells.forEach(function(e,i){tl.to(e,{scale:1,duration:.15,ease:"back.out(3)"},V(2.0+((i*7)%144)/144*1.2))});
+stk("#s2a",2.56);
+out("#s2a",3.9);
+stk("#s2b",4.68);
+tl.to("#cells",{scale:.6,transformOrigin:"330px 330px",duration:.6,ease:"power2.inOut"},V(4.7));
+stk("#s2c",5.72);
+tl.to("#cells",{scaleY:1.5,scaleX:.6,duration:.4},V(5.75));
+tl.to(cells,{attr:{fill:"#7FC8FF"},duration:.4,stagger:{each:.003,from:"random"}},V(6.24));
+stk("#s2d",6.4);
+out(["#s2b","#s2c","#s2d"],7.15);tl.to("#lens",{opacity:0,scale:.2,duration:.25},V(7.15));
+/* B3 : même volume, moins lourd que l'eau, je flotte */
+wipe("#w3",7.25,540,940);
+tl.set("#scale",{opacity:1},V(7.3));tl.fromTo("#scale",{y:900},{y:0,duration:.4,ease:"back.out(1.5)",immediateRender:false},V(7.3));
+stk("#s3",8.0);
+tl.to(["#lL","#lR"],{opacity:1,duration:.2},V(8.28));
+tl.to("#beam",{rotation:12,duration:.6,ease:"elastic.out(1,.5)"},V(9.08));
+words("#t3",[9.08,9.24,9.48,9.56]);
+out(["#s3","#t3"],10.05);tl.to("#scale",{opacity:0,y:300,duration:.25},V(10.05));
+tl.to("#water",{y:0,duration:.4,ease:"power2.out"},V(10.1));
+tl.to(C,{x:0,y:60,scale:1,duration:.4,ease:"back.out(1.6)"},V(10.15));
+words("#t3b",[10.24,10.4]);
+bob(10.6,11.2);
+out("#t3b",11.15);
+/* B4 : attention, certains bois coulent */
+wipe("#w4",11.2,540,700);
+tl.to("#water",{y:1000,duration:.3},V(10.85));tl.to(C,{x:-300,y:620,scale:.45,duration:.3},V(11.15));
+stk("#s4",11.52);
+words("#t4",[12.16,12.4,12.68]);
+out(["#s4","#t4"],13.28);
+/* B5 : le gaïac, 1 L = 1,26 kg ; 1 L d'eau = 1 kg */
+wipe("#w5",13.32,540,940);
+tl.set("#scale",{opacity:1,y:0},V(13.35));tl.fromTo("#scale",{scale:.3},{scale:1,duration:.35,ease:"back.out(1.8)",immediateRender:false},V(13.35));
+tl.set("#beam",{rotation:0},V(13.3));tl.set(["#lL","#lR"],{opacity:0},V(13.3));
+tl.set("#bLr",{attr:{fill:"#5A3A20"}},V(13.3));tl.set("#bLg",{attr:{stroke:"#3E2814"}},V(13.3));tl.set("#lL",{attr:{fill:"#fff"}},V(13.3));
+stk("#s5",13.44);
+tl.to(["#lL","#lR"],{opacity:1,duration:.2},V(14.88));
+tl.fromTo("#bL",{scale:1},{scale:1.08,transformOrigin:"200px 190px",duration:.15,yoyo:true,repeat:1,immediateRender:false},V(15.28));
+stk("#s5s",15.76);
+gsap.set(["#n5a","#n5b"],{opacity:0,y:40});
+tl.to("#n5a",{opacity:1,y:0,duration:.3,ease:"back.out(2.5)"},V(16.64));
+tl.to("#n5a",{scale:1.12,duration:.12,yoyo:true,repeat:1},V(17.44));
+tl.fromTo("#bR",{scale:1},{scale:1.08,transformOrigin:"700px 190px",duration:.15,yoyo:true,repeat:1,immediateRender:false},V(18.4));
+tl.to("#n5b",{opacity:1,y:0,duration:.3,ease:"back.out(2.5)"},V(19.25));
+tl.to("#src",{opacity:.8,duration:.3},V(16.0));
+tl.to("#beam",{rotation:-12,duration:.6,ease:"elastic.out(1,.5)"},V(19.5));
+out(["#s5","#s5s","#n5a","#n5b"],20.0);tl.to("#scale",{opacity:0,duration:.2},V(20.0));
+/* B6 : plus lourd que l'eau... glou glou, il coule */
+wipe("#w6",20.05,540,700);
+tl.set("#gaiac",{opacity:1},V(20.2));
+tl.fromTo("#gaiac",{y:-700,rotation:-10},{y:300,rotation:6,duration:.6,ease:"power2.in",immediateRender:false},V(20.2));
+tl.to("#gaiac",{y:1100,rotation:20,duration:2.1,ease:"power1.in"},V(20.8));tl.to("#gaiac",{opacity:0,duration:.2},V(22.95));
+var bb=document.getElementById("bubs");
+for(var q=0;q<9;q++){var u=document.createElement("div");u.className="bub";u.style.left=(470+(q*53)%150)+"px";u.style.top=(900+(q*71)%300)+"px";bb.appendChild(u);
+  var t0=21.0+q*.18;gsap.set(u,{opacity:0,scale:.4});tl.to(u,{opacity:1,scale:1,y:-500,duration:.9,ease:"power1.out"},V(t0));tl.to(u,{opacity:0,duration:.15},V(t0+.85))}
+words("#t6",[21.26,21.44]);
+stk("#s6",22.32);
+tl.to("#src",{opacity:0,duration:.2},V(22.0));
+out(["#t6","#s6"],23.05);
+/* B7 : moi je reste à la surface, tranquille, je fais la planche */
+wipe("#w7",23.15,540,700);
+tl.to("#water",{y:0,duration:.4,ease:"power2.out"},V(23.1));
+tl.to(C,{x:0,y:60,scale:1,duration:.4,ease:"back.out(1.6)"},V(23.15));
+words("#t7",[23.2,23.6,23.8,23.947,24.0,24.08]);
+bob(23.6,26.9);
+stk("#s7",24.84);
+tl.to(C,{rotation:-6,duration:.8,yoyo:true,repeat:2,ease:"sine.inOut"},V(24.9));
+stk("#s7b",25.8);
+tl.to(B,{scaleX:1.12,scaleY:.9,duration:.4,ease:"sine.out"},V(26.0));
+/* fin */
+out(["#t7","#s7","#s7b"],26.85);
+tl.to(C,{y:-1400,rotation:20,duration:.45,ease:"back.in(1.6)"},V(26.85));
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(27.05));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(27.2));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(27.6));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(28.0));
+tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(28.6));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:3.2,ease:"none",immediateRender:false},V(27.05));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>

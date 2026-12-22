@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<!-- Copeau & le bois, épisode 1 : « Le bois qui travaille ». Style pop graphique.
+     Copeau : une chute de planche SANS visage, qui s'exprime par ses mouvements.
+     Temps = temps de la voix (timestamps ElevenLabs) + 0,3 s.
+     Chiffres sourcés : Wood Handbook (USDA Forest Products Laboratory) pour le retrait longitudinal
+     (0,1 à 0,2 %, du bois vert au bois anhydre) ; Oregon State University Extension, EM 8600, pour le
+     retrait tangentiel (environ 8 %). -->
+<style>
+@font-face{font-family:"I";font-weight:600;src:url("assets/fonts/Inter-SemiBold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:800;src:url("assets/fonts/Inter-Bold.otf") format("opentype")}
+@font-face{font-family:"I";font-weight:900;src:url("assets/fonts/Inter-Black.otf") format("opentype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFD23F}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"I",sans-serif;color:#1B1B1B;background:#FFD23F}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+.bg{position:absolute;inset:0}
+.wipe{position:absolute;inset:0;clip-path:circle(0px at 540px 880px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,27,.13) 4px,transparent 4.5px);background-size:44px 44px}
+#cop{position:absolute;left:540px;top:880px;width:0;height:0}
+#copb{position:absolute;left:-250px;top:-153px;width:500px;height:305px;transform-origin:50% 100%}
+#copb svg{position:absolute;inset:0;overflow:visible}
+.h{position:absolute;left:70px;right:70px;text-align:center;font:900 108px/1.02 "I";letter-spacing:-.02em;text-transform:uppercase}
+.h span{display:inline-block;margin:0 .12em}
+.stk{position:absolute;padding:16px 34px;font:900 58px/1 "I";background:#1B1B1B;color:#fff;border-radius:14px;text-transform:uppercase;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.num{position:absolute;left:0;right:0;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em}
+.src{position:absolute;left:70px;right:70px;top:1545px;text-align:center;font:600 28px/1.3 "I";opacity:.75}
+.arrow{position:absolute;height:14px;background:#1B1B1B;border-radius:7px}
+.arrow:before,.arrow:after{content:"";position:absolute;top:-15px;border:22px solid transparent}
+.arrow:before{left:-30px;border-right:30px solid #1B1B1B;border-left:0}
+.arrow:after{right:-30px;border-left:30px solid #1B1B1B;border-right:0}
+.drop{position:absolute;width:34px;height:46px;background:#fff;border:6px solid #1B1B1B;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+#sun{position:absolute;left:740px;top:300px;width:220px;height:220px;border-radius:50%;background:#FFD23F;border:8px solid #1B1B1B}
+#rays{position:absolute;left:690px;top:250px;width:320px;height:320px;border-radius:50%;
+  background:repeating-conic-gradient(#1B1B1B 0 6deg,transparent 6deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 59%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 58%,#000 59%,#000 70%,transparent 71%)}
+#cloud{position:absolute;left:150px;top:250px;width:420px;height:170px}
+.card{position:absolute;top:1180px;width:390px;padding:26px 16px;text-align:center;font:900 40px/1.1 "I";text-transform:uppercase;border:8px solid #1B1B1B;border-radius:24px;background:#fff;box-shadow:10px 10px 0 #1B1B1B}
+.brk{position:absolute;top:990px;width:0;height:0;border-left:70px solid transparent;border-top:110px solid #1B1B1B}
+.spark{position:absolute;width:40px;height:40px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#endc{position:absolute;inset:0;background:#1B1B1B;clip-path:circle(0px at 540px 1950px);color:#fff}
+#ecop{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 190px/1 "I";letter-spacing:-.03em;color:#FFD23F}
+#eep{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 54px/1.2 "I"}
+#ebrand{position:absolute;left:0;right:0;top:1280px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px/1 "I";color:#F5F0E8}
+#ebrand img{width:110px;height:110px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div class="bg" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w2" style="background:#1B1B1B"></div>
+  <div class="wipe" id="w3" style="background:#3A86FF"><div class="dots"></div></div>
+  <div class="wipe" id="w4" style="background:#FF7B29"><div class="dots"></div></div>
+  <div class="wipe" id="w5" style="background:#FFF4E0"><div class="dots"></div></div>
+  <div class="wipe" id="w8" style="background:#B8F35A"><div class="dots"></div></div>
+  <div class="wipe" id="w9" style="background:#FFD23F"><div class="dots"></div></div>
+  <div class="wipe" id="w10" style="background:#FF5AA8"><div class="dots"></div></div>
+
+  <!-- décors -->
+  <svg id="cloud" viewBox="0 0 420 170"><path d="M60 160 Q0 160 10 110 Q20 60 80 70 Q100 10 170 20 Q230 -10 270 50 Q330 20 370 70 Q420 80 410 125 Q405 160 360 160 Z" fill="#fff" stroke="#1B1B1B" stroke-width="8"/></svg>
+  <div id="rays"></div><div id="sun"></div>
+  <div id="drops"></div>
+  <div class="brk" id="bk1" style="left:300px;top:1032px"></div><div class="brk" id="bk2" style="left:710px;top:1032px;border-left:0;border-right:70px solid transparent"></div>
+  <div class="arrow" id="arL" style="left:175px;top:1085px;width:730px"></div>
+  <div class="arrow" id="arW" style="left:800px;top:880px;width:460px;transform:translate(-50%,-50%) rotate(90deg)"></div>
+  <div id="sparks"></div>
+
+  <!-- Copeau -->
+  <div id="cop"><div id="copb">
+   <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+    <rect x="10" y="20" width="350" height="200" rx="26" fill="#1B1B1B"/>
+    <rect x="0" y="0" width="350" height="200" rx="26" fill="#E3A866" stroke="#1B1B1B" stroke-width="9"/>
+    <path d="M24 48 C90 30 150 66 220 46 S310 40 330 56" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22 100 C80 86 140 118 210 98 S300 92 330 108" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 150 C100 136 160 166 230 148 S305 144 328 156" fill="none" stroke="#B9783E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 74 C120 62 170 84 240 72" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 126 C130 116 190 136 270 124" fill="none" stroke="#C98A4D" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div></div>
+ </div>
+
+ <!-- textes (hors caméra) -->
+ <div class="h" id="t1" style="top:330px"><span>Copeau</span></div>
+ <div class="stk" id="s1" style="left:330px;top:1160px;transform:rotate(-3deg)">un bout de bois</div>
+ <div class="h" id="t2" style="top:330px;color:#fff"><span>j'ai</span><span>un</span><span>secret…</span></div>
+ <div class="h" id="t2b" style="top:1170px;color:#FFD23F;font-size:150px"><span>je</span><span>bouge.</span></div>
+ <div class="stk" id="s3a" style="left:620px;top:470px;transform:rotate(4deg);background:#fff;color:#1B1B1B">humide</div>
+ <div class="h" id="t3" style="top:1170px;color:#fff"><span>je</span><span>bois</span><span>l'eau</span><span>de</span><span>l'air</span></div>
+ <div class="h" id="t3b" style="top:1400px;color:#FFD23F;font-size:130px"><span>je</span><span>gonfle</span></div>
+ <div class="stk" id="s4a" style="left:120px;top:470px;transform:rotate(-4deg)">sec</div>
+ <div class="h" id="t4" style="top:1170px"><span>je</span><span>la</span><span>rends</span></div>
+ <div class="h" id="t4b" style="top:1330px;color:#fff;font-size:120px"><span>je</span><span>rétrécis</span></div>
+ <div class="h" id="t5" style="top:300px"><span>pas</span><span>pareil</span><span>dans</span><span>tous</span><span>les</span><span>sens&nbsp;!</span></div>
+ <div class="stk" id="s6" style="left:290px;top:440px;transform:rotate(-2deg)">en longueur</div>
+ <div class="num" id="n6" style="top:1150px">0,1 à 0,2&nbsp;%</div>
+ <div class="stk" id="s6b" style="left:330px;top:1370px;transform:rotate(3deg);background:#fff;color:#1B1B1B">presque rien</div>
+ <div class="stk" id="s7" style="left:320px;top:440px;transform:rotate(2deg);background:#3A86FF">en largeur</div>
+ <div class="num" id="n7" style="top:1250px;font-size:230px">≈ 8&nbsp;%</div>
+ <div class="src" id="src">Retrait du bois vert au bois complètement sec · Sources : Wood Handbook (USDA Forest Products Laboratory) ; Oregon State University Extension (EM 8600)</div>
+ <div class="card" id="c8a" style="left:90px">bois<br/>tout frais</div>
+ <div class="card" id="c8b" style="left:600px;background:#FFD23F">bois<br/>complètement sec</div>
+ <div class="arrow" id="ar8" style="left:500px;top:1250px;width:80px"></div>
+ <div class="h" id="t9" style="top:330px"><span>chez</span><span>toi&nbsp;:</span></div>
+ <div class="h" id="t9b" style="top:460px;font-size:84px"><span>beaucoup</span><span>moins.</span></div>
+ <div class="stk" id="s9" style="left:300px;top:1200px;transform:rotate(-3deg);font-size:72px">mais je bouge</div>
+ <div class="h" id="t10" style="top:300px;font-size:84px"><span>on</span><span>dit&nbsp;:</span><span>le</span><span>bois</span><span>travaille.</span></div>
+ <div class="h" id="t10b" style="top:1220px;color:#fff;font-size:150px"><span>moi,</span><span>je</span><span>vibre.</span></div>
+
+ <!-- fin -->
+ <div id="endc">
+  <div id="ecop">COPEAU</div>
+  <div id="eep">& le bois · épisode 1<br/><span style="color:#FFD23F">Le bois qui travaille</span></div>
+  <div id="ebrand"><img src="assets/img/logo.png" alt=""/>Étagères Murales</div>
+ </div>
+</div>
+<script>
+(function(){
+var D=34,O=0.3,tl=gsap.timeline({paused:true});tl.to({},{duration:D},0);
+function V(t){return t+O}
+function words(sel,times){var w=document.querySelectorAll(sel+" span");
+  gsap.set(w,{opacity:0,y:50,scale:.7});
+  w.forEach(function(e,i){tl.to(e,{opacity:1,y:0,scale:1,duration:.26,ease:"back.out(2.5)"},V(times[i])-0.05)})}
+function stk(sel,t){gsap.set(sel,{opacity:0,scale:.2});tl.to(sel,{opacity:1,scale:1,duration:.3,ease:"back.out(2.6)"},V(t)-0.05)}
+function out(sels,t){tl.to(sels,{opacity:0,scale:.85,duration:.18,ease:"power2.in"},V(t))}
+function wipe(id,t){tl.fromTo(id,{clipPath:"circle(0px at 540px 880px)"},{clipPath:"circle(1500px at 540px 880px)",duration:.45,ease:"power3.in",immediateRender:false},V(t)-0.35)}
+/* caméra : poussée lente continue, légère dérive */
+tl.fromTo("#cam",{scale:1,rotation:-1},{scale:1.14,rotation:1,duration:30.6,ease:"none",immediateRender:false},0);
+var C="#cop",B="#copb";
+/* décor caché au départ */
+gsap.set(["#cloud","#sun","#rays","#bk1","#bk2","#arL","#arW","#ar8","#src","#c8a","#c8b"],{opacity:0});
+gsap.set("#endc",{clipPath:"circle(0px at 540px 1950px)"});
+
+/* B1 : Copeau tombe, se présente */
+gsap.set(C,{y:-1300});
+tl.to(C,{y:0,duration:.45,ease:"power3.in"},0.05);
+tl.fromTo(B,{scaleY:1,scaleX:1},{scaleY:.62,scaleX:1.3,duration:.1,ease:"power2.out",immediateRender:false},0.5);
+tl.to(B,{scaleY:1,scaleX:1,duration:.5,ease:"elastic.out(1.2,.35)"},0.6);
+words("#t1",[1.36]);
+tl.to(C,{y:-90,duration:.2,ease:"power2.out",yoyo:true,repeat:1},V(1.36));
+stk("#s1",2.08);
+tl.to(C,{rotation:-8,duration:.15,yoyo:true,repeat:1,ease:"sine.inOut"},V(2.28));
+out(["#t1","#s1"],2.85);
+/* B2 : le secret, lumière coupée */
+wipe("#w2",2.95);
+words("#t2",[2.88,3.013,3.44]);
+tl.to(C,{x:-40,duration:.4,ease:"power2.inOut"},V(3.1));
+words("#t2b",[4.16,4.4]);
+tl.to(B,{x:"+=10",duration:.04,repeat:15,yoyo:true,ease:"none"},V(4.4));
+tl.to(C,{x:0,duration:.3},V(4.9));
+out(["#t2","#t2b"],5.15);
+/* B3 : humide -> gonfle */
+wipe("#w3",5.35);
+gsap.set("#cloud",{y:-60});tl.to("#cloud",{opacity:1,y:0,duration:.4,ease:"back.out(2)"},V(5.35));
+stk("#s3a",5.84);
+words("#t3",[6.36,6.56,6.773,6.92,6.987]);
+var dr=document.getElementById("drops");
+for(var i=0;i<6;i++){var d=document.createElement("div");d.className="drop";d.style.left=(330+i*70)+"px";d.style.top="400px";dr.appendChild(d);
+  gsap.set(d,{opacity:0});tl.set(d,{opacity:1},V(6.2+i*.18));
+  tl.fromTo(d,{y:0},{y:400,duration:.45,ease:"power2.in",immediateRender:false},V(6.2+i*.18));tl.set(d,{opacity:0},V(6.65+i*.18));
+  tl.to(B,{scaleY:"+=0.03",duration:.08,yoyo:true,repeat:1},V(6.65+i*.18))}
+words("#t3b",[7.68,7.84]);
+tl.to(B,{scaleX:1.28,scaleY:1.12,duration:.5,ease:"elastic.out(1,.4)"},V(7.84));
+out(["#t3","#t3b","#s3a"],8.5);tl.to("#cloud",{opacity:0,y:-80,duration:.25},V(8.5));
+/* B4 : sec -> rétrécit */
+wipe("#w4",8.62);
+tl.to(["#sun","#rays"],{opacity:1,duration:.3},V(8.62));
+tl.fromTo("#rays",{rotation:0},{rotation:90,duration:3,ease:"none",immediateRender:false},V(8.62));
+stk("#s4a",9.16);
+words("#t4",[9.48,9.6,9.76]);
+for(var j=0;j<5;j++){var v=document.createElement("div");v.className="drop";v.style.left=(360+j*80)+"px";v.style.top="700px";v.style.background="#7FD1FF";dr.appendChild(v);
+  gsap.set(v,{opacity:0});tl.set(v,{opacity:1},V(9.76+j*.12));
+  tl.fromTo(v,{y:0,scale:1},{y:-420,scale:.4,duration:.5,ease:"power2.out",immediateRender:false},V(9.76+j*.12));tl.set(v,{opacity:0},V(10.26+j*.12))}
+words("#t4b",[10.36,10.48]);
+tl.to(B,{scaleX:.8,scaleY:.92,duration:.45,ease:"back.out(3)"},V(10.48));
+out(["#t4","#t4b","#s4a"],11.25);tl.to(["#sun","#rays"],{opacity:0,duration:.2},V(11.25));
+/* B5 : pas pareil dans tous les sens */
+wipe("#w5",11.36);
+tl.to(B,{scaleX:1,scaleY:1,duration:.4,ease:"elastic.out(1,.5)"},V(11.36));
+words("#t5",[11.36,11.68,11.84,12.04,12.187,12.507]);
+tl.to(C,{rotation:90,duration:.3,ease:"back.inOut(2)"},V(11.84));
+tl.to(C,{rotation:0,duration:.3,ease:"back.inOut(2)"},V(12.32));
+out("#t5",12.9);
+/* B6 : en longueur, presque rien */
+tl.to(B,{scaleX:1.45,scaleY:.75,duration:.45,ease:"power3.out"},V(13.17));
+stk("#s6",13.17);
+tl.fromTo("#arL",{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:.4,ease:"power3.out",immediateRender:false},V(13.3));
+stk("#s6b",14.08);
+tl.to("#src",{opacity:.75,duration:.3},V(14.6));
+gsap.set("#n6",{opacity:0,y:60});tl.to("#n6",{opacity:1,y:0,duration:.35,ease:"back.out(2)"},V(14.85));
+tl.to(B,{scaleX:1.465,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},V(15.5));
+out(["#s6","#s6b","#n6","#arL"],17.4);
+/* B7 : en largeur, autour de 8 % */
+tl.to(C,{rotation:90,duration:.35,ease:"back.inOut(2)"},V(17.48));
+stk("#s7",17.6);
+tl.fromTo("#arW",{opacity:0},{opacity:1,duration:.3,immediateRender:false},V(18.1));
+gsap.set("#n7",{opacity:0,scale:.4});tl.to("#n7",{opacity:1,scale:1,duration:.4,ease:"back.out(2.4)"},V(18.85));
+tl.to(B,{scaleY:.81,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},V(19.0));
+tl.to(C,{y:-30,duration:.12,yoyo:true,repeat:5,ease:"sine.inOut"},V(19.9));
+out(["#s7","#n7","#arW"],20.5);
+/* B8 : du bois tout frais au bois complètement sec */
+wipe("#w8",20.6);
+tl.to(C,{rotation:0,duration:.3},V(20.6));tl.to(B,{scaleX:1,scaleY:1,duration:.3},V(20.6));
+gsap.set(["#c8a","#c8b"],{y:80});
+tl.to("#c8a",{opacity:1,y:0,duration:.35,ease:"back.out(2)"},V(21.52));
+tl.fromTo("#ar8",{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:.35,immediateRender:false},V(22.3));
+tl.to("#c8b",{opacity:1,y:0,duration:.35,ease:"back.out(2)"},V(22.56));
+tl.to(C,{x:-200,duration:.5,ease:"power2.inOut"},V(21.6));
+tl.to(C,{x:200,duration:.7,ease:"power2.inOut"},V(22.5));
+tl.to(B,{scaleX:.85,duration:.7},V(22.5));
+out(["#c8a","#c8b","#ar8"],23.85);tl.to("#src",{opacity:0,duration:.2},V(23.85));
+/* B9 : chez toi, beaucoup moins : Copeau devient la planche d'une étagère */
+wipe("#w9",24.0);
+tl.to(C,{x:0,duration:.35,ease:"power2.out"},V(24.0));tl.to(B,{scaleX:1.25,scaleY:.7,duration:.35},V(24.0));
+gsap.set(["#bk1","#bk2"],{y:-60});tl.to(["#bk1","#bk2"],{opacity:1,y:0,duration:.3,ease:"back.out(2)",stagger:.1},V(24.1));
+words("#t9",[24,24.16]);words("#t9b",[25.08,25.36]);
+stk("#s9",25.96);
+tl.to(B,{scaleX:1.27,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"},V(26.2));
+out(["#t9","#t9b","#s9"],26.75);tl.to(["#bk1","#bk2"],{opacity:0,y:60,duration:.25},V(26.75));
+/* B10 : le bois travaille... moi je vibre (voix refaite : voix-fin-vibre.mp3, posée à 26,8 s) */
+words("#t10",[26.88,27.12,27.36,27.48,27.72]);
+tl.to(B,{scaleX:1,scaleY:1,duration:.3},V(26.9));
+words("#t10b",[28.64,30.08,30.24]);
+wipe("#w10",30.27);
+tl.to(B,{x:"+=16",duration:.035,repeat:25,yoyo:true,ease:"none"},V(30.27));
+tl.to(C,{rotation:3,duration:.05,repeat:17,yoyo:true,ease:"none"},V(30.27));
+tl.to(B,{x:0,duration:.05},V(31.2));
+
+var sp=document.getElementById("sparks");
+for(var m=0;m<10;m++){var s=document.createElement("div");s.className="spark";s.style.left=(140+(m*97)%800)+"px";s.style.top=(560+(m*173)%620)+"px";sp.appendChild(s);
+  gsap.set(s,{opacity:0,scale:0});tl.to(s,{opacity:1,scale:1.4,rotation:90,duration:.25,ease:"back.out(3)"},V(30.3+m*.1));tl.to(s,{opacity:0,scale:0,duration:.2},V(30.75+m*.1))}
+/* fin : carte de la série, ouverte depuis Copeau */
+tl.to(C,{y:-1400,rotation:20,duration:.45,ease:"back.in(1.6)"},V(31.4));
+tl.to("#endc",{clipPath:"circle(2300px at 540px 1950px)",duration:.55,ease:"power2.in"},V(31.6));
+gsap.set("#ecop",{opacity:0,scale:.5});tl.to("#ecop",{opacity:1,scale:1,duration:.4,ease:"back.out(2.5)"},V(31.75));
+gsap.set("#eep",{opacity:0,y:30});tl.to("#eep",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.2));
+gsap.set("#ebrand",{opacity:0,y:30});tl.to("#ebrand",{opacity:1,y:0,duration:.35,ease:"power3.out"},V(32.6));
+tl.fromTo("#ecop",{rotation:0},{rotation:-3,duration:.3,yoyo:true,repeat:1,immediateRender:false},V(33.1));
+tl.fromTo("#endc",{scale:1},{scale:1.05,duration:2.4,ease:"none",immediateRender:false},V(31.6));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+})();
+</script>
+</body>
+</html>
